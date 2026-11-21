@@ -279,6 +279,13 @@ class RickertDialogue(unittest.TestCase):
         f=Conversation();f.met();f.choose('ROAD','ROAD_LATER')
         self.assertEqual(f.values.get('n_berserk_rickert_recruit_refused',0),0)
         f.choose('ROAD','ROAD_MUTUAL');f.choose('ROAD_MUTUAL','ROAD_PLAN')
+        goal = 'EOC_BERSERK_RICKERT_HAS_KNOWN_GOAL'
+        for known in (False, True):
+            f.overrides[goal] = known
+            replies = [r for r in f.available(tid('ROAD_PLAN')) if r['topic'] == tid('ROAD_READY')]
+            self.assertEqual(len(replies), 1)
+            label = replies[0]['truefalsetext']
+            self.assertEqual(f.condition(label['condition']), known)
         f.choose('ROAD_PLAN','ROAD_READY');self.assertEqual(f.follow_calls,0)
         f.choose('ROAD_READY','JOINED');self.assertTrue(f.npc['following']);self.assertEqual(f.follow_calls,1)
         self.assertNotIn(tid('JOINED'),f.targets('ROAD_READY'))
@@ -372,7 +379,13 @@ class RickertDialogue(unittest.TestCase):
         f=Conversation()
         for id,row in f.topics.items():
             if not id.startswith(('TALK_BERSERK_RICKERT','TALK_BERSERK_APOSTOL_RICKERT')):continue
-            strings=[r['text'] for r in row['responses']]
+            strings = []
+            for reply in row['responses']:
+                if 'truefalsetext' in reply:
+                    label = reply['truefalsetext']
+                    strings.extend((label['true'], label['false']))
+                else:
+                    strings.append(reply['text'])
             def collect(x):
                 if isinstance(x,str):strings.append(x)
                 elif isinstance(x,dict):
