@@ -41,7 +41,7 @@
           "yes": "Quiet... I got out of the cell, but I still have to reach the gates. Who are you?",
           "no": {
             "test_eoc": "EOC_BERSERK_COUNT33_CELL_OPEN",
-            "yes": "I see you've opened it already. What now? It's still a long way to the gates, and not a straight one.",
+            "yes": "The door's open. Give me a moment to stand. When we go, keep where I can see you. I don't know who'll be waiting between here and the gate.",
             "no": "Quiet... keep it down.\n\nYou're not one of the ones bringing food. So who are you? What do you want?"
           }
         }
@@ -1364,7 +1364,7 @@
     "id": "TALK_BERSERK_COUNT_RESCUE_INTRO",
     "dynamic_line": {
       "test_eoc": "EOC_BERSERK_COUNT33_CELL_OPEN",
-      "yes": "I see you've opened it already. What now? It's still a long way to the gates, and not a straight one.",
+      "yes": "The door's open. Give me a moment to stand. When we go, keep where I can see you. I don't know who'll be waiting between here and the gate.",
       "no": "I want to believe you. I do. First, see how this thing opens. Then I will know you mean more than words."
     },
     "responses": [
@@ -2050,7 +2050,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_COUNT_ROUTE_OPEN",
-    "dynamic_line": "Good. One less obstacle. That's something.\n\nWhat's farther on? What's happening along the way?",
+    "dynamic_line": "The grille is open, then. Can you still get from there to the execution hall? I can follow your steps. I can't see who is waiting beyond the turn.",
     "responses": [
       {
         "text": "What will it take to get you out?",

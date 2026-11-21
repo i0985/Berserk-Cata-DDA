@@ -1291,7 +1291,7 @@
         }
       },
       {
-        "text": "I've finished preparing. Let's continue.",
+        "text": "I'm ready. If the wards break, I'll head for the road.",
         "topic": "TALK_DONE",
         "condition": {
           "and": [
@@ -2878,7 +2878,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_ARMOR_REASON_REVENGE",
-    "dynamic_line": "I hear your resolve. But I won't call revenge a protection from the armor's price. Those are different things, however much you wish to make them one.",
+    "dynamic_line": "Revenge may steady your hand long enough to draw the sword. What will make you put it down when the armor wants another throat?",
     "responses": [
       {
         "text": "I understand.",
@@ -2924,7 +2924,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_ARMOR_CONFIRM",
-    "dynamic_line": "All right. I will help you with the armor. Don't leave before you're sure you know how to handle it.",
+    "dynamic_line": "I'll give you the armor when you say the word. Settle what you need before then. I can already feel something pressing against the wards. When I hand you the armor, be ready to move.",
     "responses": [
       {
         "text": "I'm ready to accept it.",
@@ -2965,7 +2965,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_PARTIAL",
-    "dynamic_line": "You brought a piece of the armor. Let me see what's missing.\n\nI can help with what you still lack. And we'll discuss the whole suit before you decide to rely on it.",
+    "dynamic_line": "Lay out what you already have. I'll give you the pieces you're missing. Get your gear in order before you accept them. If the wards give way, you'll have little time to spare.",
     "responses": [
       {
         "text": "I'm ready to accept the missing pieces.",
@@ -3026,7 +3026,7 @@
                 "u_berserk_flora33_motive == 2"
               ],
               "yes": "Hold on to those words. Especially on the day your enemy seems more important than those you're protecting.",
-              "no": "I hear your resolve. But I won't call revenge a protection from the armor's price. Those are different things, however much you wish to make them one."
+              "no": "Revenge may steady your hand long enough to draw the sword. What will make you put it down when the armor wants another throat?"
             }
           },
           "no": ""
@@ -3443,7 +3443,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_HOME_OUTSIDE",
-    "dynamic_line": "That makes it all the more important to find a cup, a dry towel and a place by the fire here. That difference offers a kind of protection too.",
+    "dynamic_line": "That is why I keep a fire and a clean cup. With the things that roam outside, a quiet meal takes some work to keep.",
     "responses": [
       {
         "text": "I wanted to ask about something else.",
@@ -3944,7 +3944,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_SIEGE_WHAT",
-    "dynamic_line": "They've passed the first boundary. The guardians are holding, for now. Don't spend that time on questions.",
+    "dynamic_line": "The wards are breaking. Take the west road or go through the south garden. Keep going when you reach the trees.",
     "responses": [
       {
         "text": "Which way should I go?",
@@ -4015,7 +4015,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_SIEGE_WAY",
-    "dynamic_line": "Through the garden to the west, or through the south exit. Watch where you can still get through. The fire won't wait.",
+    "dynamic_line": "Take the west road or go through the south garden. Keep going past the outer trees. The doors of the house are only the first step.",
     "responses": [
       {
         "text": "What else can I do?",
@@ -4247,11 +4247,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_SIEGE_SAVE_NO",
-    "dynamic_line": "Then think no more of it. Paper is paper. You are not.",
+    "dynamic_line": "Leave the manuscript. I'd sooner lose every page than hear your footsteps stop in the smoke.",
     "responses": [
       {
-        "text": "I wanted to ask about something else.",
-        "topic": "TALK_BERSERK_FLORA"
+        "text": "I know the way.",
+        "topic": "TALK_DONE"
       }
     ]
   },
@@ -4363,7 +4363,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FLORA_RECEIVED",
-    "dynamic_line": "All right. I will help you with the armor. Don't leave before you're sure you know how to handle it.",
+    "dynamic_line": "I'll give you the armor when you say the word. Settle what you need before then. I can already feel something pressing against the wards. When I hand you the armor, be ready to move.",
     "responses": [
       {
         "text": "I'm ready to accept it.",

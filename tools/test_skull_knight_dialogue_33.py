@@ -73,9 +73,12 @@ class Knight(unittest.TestCase):
         f.values['u_berserk_godo_personally_met']=1
         self.assertIn('yet to meet him',f.line('MASTERS'))
 
-    def test_help_is_exactly_one_reply_and_no_practical_category(self):
-        f=Conversation();self.assertIn('saving your life',f.line('HELP'))
-        self.assertEqual(f.targets('HELP'),[tid('AFTER')])
+    def test_help_offers_the_next_route_only_after_an_ordinary_rescue(self):
+        f = Conversation()
+        self.assertIn('Which road you take is yours', f.line('HELP'))
+        self.assertEqual(f.targets('HELP'), [tid('NOW'), tid('AFTER')])
+        f.values['u_berserk_eclipse_route'] = 2
+        self.assertEqual(f.targets('HELP'), [tid('AFTER')])
         self.assertNotIn(tid('PRACTICAL'),f.targets('AFTER'))
 
     def test_now_never_opens_the_book_or_calls_a_locator(self):

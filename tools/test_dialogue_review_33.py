@@ -17,8 +17,13 @@ from validate_mod_assets import validate_dynamic_lines
 
 ROOT = MOD.parents[1]
 SPEC = json.loads((ROOT/'docs/dialogue_sources/dialogue-review-2026-10-29.json').read_text())
-# These two lines were deliberately rewritten in the 3.4 editorial pass.
+# These lines were deliberately rewritten in the 3.4 editorial passes.
 REVISED = {
+    ('TALK_BERSERK_ROAD_CAMP',
+     '&The bedding and supplies have already been sorted. The traveler’s message remains beside the cold ashes.'): (
+        '&Someone has already opened the bundle. A folded note still lies by the dead fire, weighed down with a stone.',
+        '&Свёрток уже раскрыли. Возле остывшего костра под камнем ещё лежит сложенная записка.',
+    ),
     ('TALK_BERSERK_GODO_WEAPON_REASONABLE',
      'That I can forge. Bring the steel and charcoal; I am too old to fetch them for you.'): (
         "I can make that. You bring the steel and charcoal; I'll see to the blade.",

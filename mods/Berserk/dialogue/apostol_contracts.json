@@ -509,7 +509,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_APOSTOL_COUNT_PAWN_PAID",
-    "dynamic_line": "Put it down.\n\nGood. I see you remember your place.",
+    "dynamic_line": {
+      "test_eoc": "EOC_BERSERK_APOSTOL_COUNT_PAWN_FAVOR",
+      "yes": "Leave the leather. You have the strength I promised until six hours have passed.",
+      "no": "The bargain hasn't been fulfilled. Come back when you can meet the terms."
+    },
     "responses": [
       {
         "text": "I wanted to ask about something else.",
@@ -1094,7 +1098,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_APOSTOL_WYALD_PAWN_PAID",
-    "dynamic_line": "Yeah! Better already. Someone like that is worth talking to.",
+    "dynamic_line": {
+      "test_eoc": "EOC_BERSERK_APOSTOL_WYALD_PAWN_FAVOR",
+      "yes": "Twelve pieces. Good. You've got six hours to make some noise. Try not to waste them.",
+      "no": "The bargain hasn't been fulfilled. Come back when you can meet the terms."
+    },
     "responses": [
       {
         "text": "I wanted to ask about something else.",
@@ -1670,7 +1678,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_APOSTOL_ROSINE_PAWN_PAID",
-    "dynamic_line": "Yes, that will do.\n\nStay close.",
+    "dynamic_line": {
+      "test_eoc": "EOC_BERSERK_APOSTOL_ROSINE_PAWN_FAVOR",
+      "yes": "That will feed the nest. For six hours you'll be quick enough to slip out of reach. Don't go looking for trouble just to try it.",
+      "no": "The bargain hasn't been fulfilled. Come back when you can meet the terms."
+    },
     "responses": [
       {
         "text": "I wanted to ask about something else.",
@@ -2278,7 +2290,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_APOSTOL_GRUNBELD_PAWN_PAID",
-    "dynamic_line": "Present what you have brought.\n\nAccepted. You will receive the promised aid.",
+    "dynamic_line": {
+      "test_eoc": "EOC_BERSERK_APOSTOL_GRUNBELD_PAWN_FAVOR",
+      "yes": "The steel will serve. For six hours, the strength I promised is yours. See that the time is put to use.",
+      "no": "The bargain hasn't been fulfilled. Come back when you can meet the terms."
+    },
     "responses": [
       {
         "text": "I wanted to ask about something else.",

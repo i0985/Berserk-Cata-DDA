@@ -74,6 +74,7 @@ class FloraDialogue(unittest.TestCase):
         f.bionics.add('bio_berserk_brand_of_sacrifice');self.assertIn(tid('BRAND'),f.targets('TALK_BERSERK_FLORA'))
     def test_grant_schedules_three_seconds_closes_dialogue_and_fires_once(self):
         f=Flora();self.assertIn('TALK_DONE',f.targets('ARMOR_CONFIRM'))
+        self.assertIn('Когда возьмёшь доспех, будь готов идти.', f.text('ARMOR_CONFIRM'))
         f.pick('ARMOR_CONFIRM','TALK_DONE')
         self.assertEqual(sum(f.inventory[x] for x in ['berserk_helmet','berserk_chestplate','berserk_gloves','berserk_armguards','berserk_legguards','berserk_boots']),6)
         self.assertEqual(f.values['u_berserk_flora33_due'],f.now+3)
@@ -81,6 +82,12 @@ class FloraDialogue(unittest.TestCase):
         f.now+=2;f.run(E+'DUE');self.assertFalse(f.fires)
         f=copy.deepcopy(f);f.now+=1;f.run(E+'DUE');self.assertEqual(f.fires,1)
         f.run(E+'DUE');self.assertEqual(f.fires,1)
+
+    def test_flora_names_the_two_exits_and_ends_the_abandoned_manuscript_branch(self):
+        f = Flora()
+        self.assertIn('западной дороге или через южный сад', f.text('SIEGE_WAY'))
+        self.assertIn('рощу позади', f.text('SIEGE_WAY'))
+        self.assertEqual(f.targets('SIEGE_SAVE_NO'), ['TALK_DONE'])
     def test_partial_kit_gets_only_missing_pieces_and_no_repeat(self):
         f=Flora();f.inventory.update(berserk_helmet=1,berserk_boots=1)
         f.run('EOC_BERSERK_FLORA_GIVE_ARMOR');self.assertEqual(f.inventory['berserk_helmet'],1)

@@ -205,8 +205,10 @@ class NamedApostles(unittest.TestCase):
         for k,(item,count) in zip(STEMS,[('leather',2),('scrap',12),('meat',4),('steel_lump',4)]):
             f=Contract(k);f.accept();f.inventory[item]=count-1
             f.run(OLD+k+'_PAWN_PAY');self.assertNotIn('u_berserk_apostol_pawn_favor_until',f.values)
+            self.assertIn("hasn't been fulfilled", f.line(f.topic('PAID'), 'en'))
             f.inventory[item]=count;f.run(OLD+k+'_PAWN_PAY')
             self.assertEqual(f.inventory[item],0);self.assertEqual(f.values['u_berserk_apostol_pawn_favor_until'],f.now+21600)
+            self.assertIn('six hours', f.line(f.topic('PAID'), 'en'))
             f.inventory[item]=count;f.run(OLD+k+'_PAWN_PAY');self.assertEqual(f.inventory[item],count)
             f.now+=21601;f.run(OLD+k+'_PAWN_PAY');self.assertEqual(f.inventory[item],0)
     def test_old_growth_based_favor_is_capped_once_without_extending_short_support(self):

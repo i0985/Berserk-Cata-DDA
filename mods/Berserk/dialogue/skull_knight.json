@@ -336,8 +336,15 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_SKULL_KNIGHT_HELP",
-    "dynamic_line": "Was saving your life not help enough?",
+    "dynamic_line": "I can tell you what I know of the roads and the things that hunt them. Which road you take is yours to decide.",
     "responses": [
+      {
+        "text": "Where should I go first?",
+        "topic": "TALK_BERSERK_SKULL_KNIGHT_NOW",
+        "condition": {
+          "test_eoc": "EOC_BERSERK_KNIGHT_LINE_04063134DBD9"
+        }
+      },
       {
         "text": "I wanted to ask about something else.",
         "topic": "TALK_BERSERK_SKULL_KNIGHT_AFTER"
@@ -613,7 +620,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_SKULL_KNIGHT_RESIST",
-    "dynamic_line": "If I thought your struggle useless, I would not have carried you out of that hell.",
+    "dynamic_line": "The thing you can reach is worth striking. Find the passages their servants use. Close one, and someone you will never meet may live to see the dawn.",
     "responses": [
       {
         "text": "Where should I look for this evil now?",

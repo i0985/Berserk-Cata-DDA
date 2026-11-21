@@ -1172,7 +1172,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_GODO_HOME",
-    "dynamic_line": "There is a place for a traveler. Rickert can show you. No sleeping in the workshop, and leave the tools alone.",
+    "dynamic_line": "There's straw upstairs. Rickert can show you. Keep clear of the anvil while I'm working and leave the tools where you find them.",
     "responses": [
       {
         "text": "Understood. Thank you.",
@@ -3720,7 +3720,13 @@
     "dynamic_line": "Then tell me where you want to go first.",
     "responses": [
       {
-        "text": "First, supplies and a safe road.",
+        "truefalsetext": {
+          "condition": {
+            "test_eoc": "EOC_BERSERK_RICKERT_HAS_KNOWN_GOAL"
+          },
+          "true": "We'll scout the trail before we commit to it.",
+          "false": "First we find provisions and a road we can get back along."
+        },
         "topic": "TALK_BERSERK_RICKERT_ROAD_READY",
         "condition": {
           "and": [
@@ -3734,32 +3740,6 @@
               "math": [
                 "n_berserk_rickert_recruit_refused != 1"
               ]
-            }
-          ]
-        }
-      },
-      {
-        "text": "We will follow the lead we know and scout the approaches first.",
-        "topic": "TALK_BERSERK_RICKERT_ROAD_READY",
-        "condition": {
-          "and": [
-            {
-              "and": [
-                {
-                  "test_eoc": "EOC_BERSERK_GODO_AT_RICKERT"
-                },
-                {
-                  "not": "npc_following"
-                },
-                {
-                  "math": [
-                    "n_berserk_rickert_recruit_refused != 1"
-                  ]
-                }
-              ]
-            },
-            {
-              "test_eoc": "EOC_BERSERK_RICKERT_HAS_KNOWN_GOAL"
             }
           ]
         }
@@ -6962,7 +6942,7 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_GODO_INTRO_REST",
-    "dynamic_line": "There is a place for a traveler. Rickert can show you. No sleeping in the workshop, and leave the tools alone.",
+    "dynamic_line": "There's straw upstairs. Rickert can show you. Keep clear of the anvil while I'm working and leave the tools where you find them.",
     "responses": [
       {
         "text": "Understood. Thank you.",
@@ -14602,8 +14582,8 @@
     "id": "TALK_BERSERK_RICKERT_RECOVERY_SUPPLIES",
     "dynamic_line": {
       "test_eoc": "EOC_BERSERK_FORGE_RECOVERY_NEEDS_BLADE",
-      "yes": "The straw beds are upstairs. Take the water, dried meat and clean dressings by your feet. I left a short blade there too. Try that in your good hand while we work on the other one.",
-      "no": "The straw beds are upstairs. Take the water, dried meat and clean dressings by your feet. Rest here before you set out again."
+      "yes": "Water, dried meat and dressings. There's a short blade for your good hand, too. If the Brand starts troubling you after dark, stay under the workshop roof downstairs. Until you seal the ashen breach, the Brand's summons pass this room by.",
+      "no": "Water, dried meat and dressings. Eat and rest before you leave. If the Brand troubles you after dark, stay in the workshop downstairs. The Brand's summons pass this room by until you seal the ashen breach."
     },
     "speaker_effect": { "effect": { "run_eocs": "EOC_BERSERK_FORGE_RECOVERY_GIVE_HELP" } },
     "responses": [ { "text": "Back to the main topics.", "topic": "TALK_BERSERK_RICKERT" } ]

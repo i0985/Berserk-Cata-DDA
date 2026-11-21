@@ -110,7 +110,7 @@
     "dynamic_line": "&Boot prints end beside a slippery slope. The scout tied his pack to a root before descending, but never returned. A rope would let you recover the whole pack; without it, you can reach only the outer bundle.",
     "responses": [
       {
-        "text": "Use a rope to recover the pack. Keep the rope.",
+        "text": "Lower a rope and haul the pack up.",
         "topic": "TALK_DONE",
         "effect": {
           "run_eocs": "EOC_BERSERK_ROAD_SCOUT_PACK"
@@ -179,7 +179,7 @@
     "dynamic_line": {
       "test_eoc": "EOC_BERSERK_GODO_ROAD_CAMP_INTACT",
       "yes": "&The travelers left a dry windbreak and their last blanket. A water skin and a folded message lie beside it. You can prepare a bed here or take the blanket for the road.",
-      "no": "&The bedding and supplies have already been sorted. The traveler’s message remains beside the cold ashes."
+      "no": "&Someone has already opened the bundle. A folded note still lies by the dead fire, weighed down with a stone."
     },
     "responses": [
       {
