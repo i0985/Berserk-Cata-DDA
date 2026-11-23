@@ -118,8 +118,8 @@ class ChapelRepair(unittest.TestCase):
         self.assertEqual(f.furniture[first_plaque],'f_berserk_chapel_record_v2')
 
     def test_project_v2_removes_the_thin_stroke_wall_only(self):
-        old=json.loads((ROOT/'docs/location_projects/chapel-3.3-01.json').read_text())
-        new=json.loads((ROOT/'docs/location_projects/chapel-3.3-02.json').read_text())
+        old=json.loads((ROOT/'tools/fixtures/location_projects/chapel-3.3-01.json').read_text())
+        new=json.loads((ROOT/'tools/fixtures/location_projects/chapel-3.3-02.json').read_text())
         changed={(x,y) for y in range(48) for x in range(24) if old['rows'][y][x]!=new['rows'][y][x]}
         self.assertEqual(changed,{(7,y) for y in range(31,35)})
         self.assertEqual([f for f in new['furniture'] if f['furn']!='f_berserk_chapel_record_v2'],old['furniture'])

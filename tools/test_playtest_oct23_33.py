@@ -13,7 +13,7 @@ from test_godo_dialogue_33 import Conversation
 
 ROOT=Path(__file__).resolve().parents[1]
 MOD=ROOT/'mods/Berserk'
-PROJECT=json.loads((ROOT/'docs/location_projects/flora-3.3-05.json').read_text())
+PROJECT=json.loads((ROOT/'tools/fixtures/location_projects/flora-3.3-05.json').read_text())
 
 
 def load(p):return json.loads((MOD/p).read_text())
@@ -120,7 +120,7 @@ class Oct23PlaytestFix(unittest.TestCase):
 
     def test_reviewed_fallbacks_are_absent_but_matching_furniture_stays(self):
         objects={x.get('id'):x for p in MOD.rglob('*.json') for x in (lambda d:d if isinstance(d,list) else [d])(json.loads(p.read_text()))}
-        policy=json.loads((ROOT/'docs/visual-fallbacks-2026-10-23.json').read_text())
+        policy=json.loads((ROOT/'tools/fixtures/visual-fallbacks-2026-10-23.json').read_text())
         for x in policy['removed']:self.assertFalse(objects[x['id']].get('looks_like'),x['id'])
         for id_,look in [('t_berserk_flora_living_wall','t_wall_log'),('f_berserk_flora_wooden_chair','f_chair'),('f_berserk_flora_cosmology_shelf','f_bookcase'),('true_guts_early_sword','mc_zweihander')]:
             self.assertEqual(objects[id_]['looks_like'],look)

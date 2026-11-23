@@ -16,7 +16,7 @@ from test_rickert_dialogue_33 import Conversation as Rickert
 
 P='EOC_BERSERK_FIX25_'
 ROOT=MOD.parents[1]
-PROJECT=json.loads((ROOT/'docs/location_projects/chapel-3.3-03.json').read_text())
+PROJECT=json.loads((ROOT/'tools/fixtures/location_projects/chapel-3.3-03.json').read_text())
 
 
 class World(StrictActors):
@@ -158,7 +158,7 @@ class Discovery(unittest.TestCase):
 
 class GraphicsAndChapel(unittest.TestCase):
     def test_all_five_authored_pngs_unchanged_and_bound_for_supported_tilesets(self):
-        policy=json.loads((ROOT/'docs/authored-common-sprites-2026-10-25.json').read_text())
+        policy=json.loads((ROOT/'tools/fixtures/authored-common-sprites-2026-10-25.json').read_text())
         for entry in policy['sheets']:
             self.assertEqual(hashlib.sha256((MOD/entry['file']).read_bytes()).hexdigest(),entry['sha256'])
             obj=json.loads((MOD/entry['definition']).read_text())[0]

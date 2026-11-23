@@ -1,13 +1,9 @@
-"""Bindings for the owner's complete, approved reference-book manuscript.
-
-Only quoted prose is published. Author notes stay in docs/dialogue_sources.
-All predicates are native CDDA conditions; no knowledge is stored on the item.
-"""
+"""Bind reference journal text to the campaign flags used by the tests."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = json.loads((ROOT / 'docs/dialogue_sources/road-journal-2026-10-22.json').read_text())
+SOURCE = json.loads((ROOT / 'tools/fixtures/dialogue_sources/road-journal-2026-10-22.json').read_text())
 MANUSCRIPT = {x['code']: x for x in SOURCE['entries']}
 
 
@@ -288,7 +284,7 @@ def body():
               (allof(eq('u_berserk_apostol_path', 3), eq('u_berserk_apostol_pawn_master_dead')), p('Т17', 1)),
               (allof(anyof(test('APOSTOL_GIFT_COMPLETE'), test('APOSTOL_FLESH_COMPLETE')), fact('body_changed')), p('Т18', 0))]
     # The accepted patron's death is personal knowledge, not a new quest/menu.
-    source = ROOT / 'docs/dialogue_sources/named-apostles-2026-10-23.json'
+    source = ROOT / 'tools/fixtures/dialogue_sources/named-apostles-2026-10-23.json'
     if source.exists():
         paragraphs = json.loads(source.read_text())['paragraphs']
         for number, indices in enumerate([(1232,1234),(1240,1242),(1248,1250),(1256,1258)],10):

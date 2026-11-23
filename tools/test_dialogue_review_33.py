@@ -16,7 +16,7 @@ from test_skull_knight_dialogue_33 import Conversation as Knight
 from validate_mod_assets import validate_dynamic_lines
 
 ROOT = MOD.parents[1]
-SPEC = json.loads((ROOT/'docs/dialogue_sources/dialogue-review-2026-10-29.json').read_text())
+SPEC = json.loads((ROOT/'tools/fixtures/dialogue_sources/dialogue-review-2026-10-29.json').read_text())
 # These lines were deliberately rewritten in the 3.4 editorial passes.
 REVISED = {
     ('TALK_BERSERK_ROAD_CAMP',

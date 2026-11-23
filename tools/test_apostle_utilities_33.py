@@ -14,7 +14,7 @@ from test_reference_journal_33 import EOCS, RUSSIAN
 from validate_mod_assets import underlying_object_id
 
 P = 'EOC_BERSERK_UTILITY29_'
-SPEC = json.loads((ROOT/'docs/apostol-native-utilities-33.json').read_text())
+SPEC = json.loads((ROOT/'tools/fixtures/apostol-native-utilities-33.json').read_text())
 
 
 def form(stem):
@@ -267,15 +267,15 @@ class NativeSprites(unittest.TestCase):
                              'NO_SUCH_MUTATION')
 
     def test_source_sheet_and_authored_sprites_match_their_saved_hashes(self):
-        manifest=json.loads((ROOT/'docs/apostol-native-sprite-sources-33.json').read_text())
+        manifest=json.loads((ROOT/'tools/fixtures/apostol-native-sprite-sources-33.json').read_text())
         self.assertEqual(hashlib.sha256((MOD/manifest['sheet']).read_bytes()).hexdigest(),manifest['sha256'])
-        policy=json.loads((ROOT/'docs/authored-common-sprites-2026-10-25.json').read_text())
+        policy=json.loads((ROOT/'tools/fixtures/authored-common-sprites-2026-10-25.json').read_text())
         for entry in policy['sheets']:
             self.assertEqual(hashlib.sha256((MOD/entry['file']).read_bytes()).hexdigest(),entry['sha256'])
 
     def test_early_project_reuses_the_approved_wagon_geometry(self):
-        approved=json.loads((ROOT/'docs/location_projects/road-stories-3.3-01.json').read_text())['maps'][0]['object']
-        new=json.loads((ROOT/'docs/location_projects/early-caravan-3.3-01.json').read_text())['maps'][0]['object']
+        approved=json.loads((ROOT/'tools/fixtures/location_projects/road-stories-3.3-01.json').read_text())['maps'][0]['object']
+        new=json.loads((ROOT/'tools/fixtures/location_projects/early-caravan-3.3-01.json').read_text())['maps'][0]['object']
         self.assertEqual(approved['rows'],new['rows']); self.assertEqual(approved['place_furniture'],new['place_furniture'])
         self.assertIn({'item':'berserk_road_caravan_note','x':16,'y':10,'amount':1},new['place_item'])
 

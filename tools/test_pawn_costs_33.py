@@ -90,7 +90,7 @@ class PawnCosts(unittest.TestCase):
 
 class CanineArt(unittest.TestCase):
     def test_both_wyald_bodies_use_real_native_muzzle_and_ear_layers(self):
-        manifest=json.loads((ROOT/'docs/apostol-native-sprite-sources-33.json').read_text())
+        manifest=json.loads((ROOT/'tools/fixtures/apostol-native-sprite-sources-33.json').read_text())
         for body in ['WYALD_PAWN','WYALD_FLESH']:
             for sex in ['male','female']:
                 layers=[s['native_overlay'] for s in manifest['sources'] if s['target']==body and s['sex']==sex]

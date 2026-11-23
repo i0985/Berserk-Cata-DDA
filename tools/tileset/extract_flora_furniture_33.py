@@ -6,7 +6,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--native-dir',required=True,type=Path);args=p.parse_args()
- d=json.loads((ROOT/'docs/flora-native-furniture-2026-11-02.json').read_text());images={}
+ d=json.loads((ROOT/'tools/fixtures/flora-native-furniture-2026-11-02.json').read_text());images={}
  for file,sha in d['source_hashes'].items():
   raw=(args.native_dir/file).read_bytes()
   if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError(file)

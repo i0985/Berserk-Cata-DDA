@@ -101,7 +101,7 @@ class BodyRules(unittest.TestCase):
             self.assertEqual(forms[id]['restricts_gear'],['torso']);self.assertFalse(forms[id]['allow_soft_gear'])
 
     def test_sprite_manifest_has_one_permanent_body_overlay_per_line(self):
-        manifest=json.loads((MOD.parents[1]/'docs/apostol_sprite_manifest.json').read_text())
+        manifest=json.loads((MOD.parents[1]/'tools/fixtures/apostol_sprite_manifest.json').read_text())
         self.assertEqual(len(manifest),13)
         for r in manifest:
             self.assertEqual(r['overlay'],'overlay_mutation_'+r['mutation'])

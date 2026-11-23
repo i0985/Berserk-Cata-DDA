@@ -4,7 +4,7 @@ from pathlib import Path
 from test_reference_journal_33 import MOD,EOCS,TOPICS,walk
 from test_flora_dialogue_33 import Flora,tid
 ROOT=MOD.parents[1]
-D=json.loads((ROOT/'docs/location_projects/flora-3.3-05.json').read_text())
+D=json.loads((ROOT/'tools/fixtures/location_projects/flora-3.3-05.json').read_text())
 class Home(unittest.TestCase):
  def test_notes_and_rooms_match_owner_coordinates(self):
   f={(x,y):k for k,x,y in D['furniture']}

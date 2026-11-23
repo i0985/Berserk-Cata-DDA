@@ -84,7 +84,7 @@ class GodHand(unittest.TestCase):
     def test_every_ceremony_page_has_an_exit_after_attack_or_outcome(self):
         f=Ceremony();f.values['u_berserk_apostol_godhand_attacked']=1
         for id_,obj in TOPICS.items():
-            if id_ in json.loads((MOD.parents[1]/'docs/dialogue_sources/godhand-bindings-33.json').read_text())['topics']:
+            if id_ in json.loads((MOD.parents[1]/'tools/fixtures/dialogue_sources/godhand-bindings-33.json').read_text())['topics']:
                 self.assertTrue(any(r['topic']=='TALK_DONE' for r in f.available(id_)),id_)
     def test_asking_pausing_and_others_do_not_choose(self):
         f=Ceremony()

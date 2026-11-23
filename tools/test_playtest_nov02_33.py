@@ -89,7 +89,7 @@ class CountAndChoices(unittest.TestCase):
    self.assertFalse(any(n.get('run_eocs')==P+k+'_OPEN' for n in walk(o['effect']['else'])))
 class FurnitureAndItems(unittest.TestCase):
  def test_papers_are_items_on_real_tables_and_keep_the_original_readers(self):
-  source=json.loads((ROOT/'docs/location_projects/flora-3.3-05.json').read_text());f={(x,y):k for k,x,y in source['furniture']}
+  source=json.loads((ROOT/'tools/fixtures/location_projects/flora-3.3-05.json').read_text());f={(x,y):k for k,x,y in source['furniture']}
   maps=load('mapgen/flora_manor.json');all_items=[]
   for i,o in enumerate(maps):
    all_items.extend((x['item'],x['x']+(i%2)*24,x['y']+(i//2)*24) for x in o['object']['place_item'])
@@ -103,7 +103,7 @@ class FurnitureAndItems(unittest.TestCase):
   self.assertFalse(any(x['item']=='dry_meat' for x in items));self.assertTrue(any(x['item']=='dry_veggy' for x in items))
   self.assertTrue({'textbook_botany','fairy_tales','isherwood_herbal_remedies'}<={x['item'] for x in items})
  def test_cardinal_native_sprites_are_pinned_and_do_not_rotate_again(self):
-  spec=json.loads((ROOT/'docs/flora-native-furniture-2026-11-02.json').read_text())
+  spec=json.loads((ROOT/'tools/fixtures/flora-native-furniture-2026-11-02.json').read_text())
   self.assertEqual(hashlib.sha256((MOD/spec['sheet']).read_bytes()).hexdigest(),spec['sha256'])
   tile=load('flora_oriented_tileset.json')[0]['tiles-new'][0];self.assertTrue(all(t.get('rotates') is False for t in tile['tiles']))
   self.assertEqual(len(tile['tiles']),7)

@@ -64,8 +64,8 @@ class Missions(unittest.TestCase):
 
 class OwnerArt(unittest.TestCase):
     def test_all_removed_art_has_registered_matching_native_appearance(self):
-        policy = json.loads((ROOT/'docs/owner-art-scope-2026-10-30.json').read_text())
-        native = json.loads((ROOT/'docs/owner-art-native-ids-2026-10-30.json').read_text())['ids']
+        policy = json.loads((ROOT/'tools/fixtures/owner-art-scope-2026-10-30.json').read_text())
+        native = json.loads((ROOT/'tools/fixtures/owner-art-native-ids-2026-10-30.json').read_text())['ids']
         objects = {o.get('id'):o for p in MOD.rglob('*.json')
                    for o in validator.top_level_objects(p) if o.get('id')}
         self.assertEqual(len(policy['ordinary_appearances']),40)

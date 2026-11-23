@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-sheet', required=True, type=Path)
     args = parser.parse_args()
-    data = json.loads((ROOT/'docs/apostol-native-sprite-sources-33.json').read_text())
+    data = json.loads((ROOT/'tools/fixtures/apostol-native-sprite-sources-33.json').read_text())
     raw = args.source_sheet.read_bytes()
     if hashlib.sha256(raw).hexdigest() != data['source_sha256']:
         raise ValueError('Source sheet differs from the reviewed CDDA 0.I UltiCa sheet')

@@ -11,11 +11,7 @@ Sources:
 - [tall.png](https://github.com/CleverRaven/Cataclysm-DDA/blob/0.I/gfx/UltimateCataclysm/tall.png)
 - [Upstream tileset and attribution](https://github.com/CleverRaven/Cataclysm-DDA/tree/0.I/gfx/UltimateCataclysm)
 
-The frames were extracted and repacked to pin their intended facing in Flora's
-house. No pixels were repainted. Short frames are bottom-aligned in 32x64 cells.
-The atlas remains under CC-BY-SA-3.0. Source hashes, source rectangles, original
-sprite indices and the output SHA-256 are recorded in the adjacent JSON manifest.
-Reproduce with `tools/tileset/extract_flora_furniture_33.py --native-dir DIR`.
-
-These are ordinary native furniture images, not a replacement for the owner's
-drawn enemies, objects, weapons or transformation overlays.
+The atlas repacks the original sprites at fixed orientations for Flora's house.
+Short frames are bottom-aligned in 32×64 cells. The output remains under
+CC BY-SA 3.0. The source hashes, rectangles, sprite indices and output SHA-256
+are recorded in the [source manifest](../tools/fixtures/flora-native-furniture-2026-11-02.json).

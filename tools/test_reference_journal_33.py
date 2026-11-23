@@ -19,8 +19,8 @@ T = 'TALK_BERSERK_REF_'
 EOCS = {x['id']: x for p in (MOD / 'effects').glob('*.json') for x in json.loads(p.read_text())
         if x.get('type') == 'effect_on_condition'}
 TOPICS = {x['id']: x for p in (MOD / 'dialogue').glob('*.json') for x in json.loads(p.read_text())}
-CATALOG = json.loads((MOD.parents[1] / 'docs/dialogue_sources/road-journal-legacy-33.json').read_text())
-MANIFEST = json.loads((MOD.parents[1] / 'docs/dialogue_sources/reference-journal-bindings-33.json').read_text())
+CATALOG = json.loads((MOD.parents[1] / 'tools/fixtures/dialogue_sources/road-journal-legacy-33.json').read_text())
+MANIFEST = json.loads((MOD.parents[1] / 'tools/fixtures/dialogue_sources/reference-journal-bindings-33.json').read_text())
 with open(MOD / 'lang/mo/ru/LC_MESSAGES/Berserk.mo', 'rb') as stream:
     RUSSIAN = gettext.GNUTranslations(stream)
 
