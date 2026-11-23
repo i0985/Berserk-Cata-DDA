@@ -17,11 +17,17 @@ WORLD = "BerserkCI"
 SEED = "EarlyGuts34"
 ENGINE = "7b2efa5cea38e4d4d97dd0e63b28b9148623da59"
 PACKAGES = ("Berserk", "Berserk_chibi_tileset")
+START_POPUPS = ("You begin after the Eclipse:", "The Skull Knight waits nearby.", "Achievement completed!")
+FORGE = ("MISSION_BERSERK_GODO", "berserk_godo_workshop")
+HOLLOW = ("MISSION_BERSERK_FIRST_HUNT", "berserk_first_hunt_lair")
+MISSION_TARGETS = {"suite": (FORGE, HOLLOW), "late": (HOLLOW,), "compact": (HOLLOW,)}
 TESTS = {
     "suite": (
         ("early-start", "new world, early Guts, base STR/DEX 10/10"),
+        ("forge-marked", "early Guts has an active mission to the woodland forge"),
         ("rescue-pending", "normal rescue pending, safe arrival unconfirmed"),
         ("rescue-complete", "normal rescue pending, safe arrival confirmed"),
+        ("hollow-after-rescue", "normal rescue assigns the first hunt at a valid hollow"),
         ("flora-escaped", "active siege, outside boundary at 29 seconds"),
         ("flora-ruins", "escape complete, fire timer aged to 600 seconds"),
         ("breach-retry", "ashen seal commit on a tile without closed furniture"),
@@ -31,8 +37,10 @@ TESTS = {
         ("alternate-pending", "ordinary survivor, route 2 refusal, landing unconfirmed"),
         ("alternate-complete", "ordinary survivor, route 2 refusal, safe surface landing confirmed"),
     ),
+    "late": (("late-start", "new world, late Guts, base STR/DEX 12/12"),
+             ("hollow-at-start", "late Guts starts with the first hunt at a valid hollow")),
+    "compact": (("compact-hollow", "the second placement variant assigns the first hunt"),),
 }
-LOCATION_FALLBACKS = ("berserk_godo_workshop", "berserk_first_hunt_lair")
 
 
 def math(expression):
@@ -65,12 +73,19 @@ def target(name, terrain, special):
     }}
 
 
+def hollow_marked(label):
+    return probe(label, {"u_has_mission": HOLLOW[0]}, "u_berserk_first_hunt_marked == 1",
+                 {"overmap_at_point": HOLLOW[1], "point": {"u_val": "berserk_first_hunt_location"}})
+
+
 def suite():
     breach = {"context_val": "pos"}
     return [
         probe("early-start", {"u_profession": "berserk_before_eclipse"},
               {"u_has_item": "true_guts_early_sword"}, "u_val('strength') == 10",
               "u_val('dexterity') == 10", "berserk_eclipse_era == 0"),
+        probe("forge-marked", {"u_has_mission": FORGE[0]},
+              {"overmap_at_point": FORGE[1], "point": location("berserk_godo_location")}),
         math("u_berserk_eclipse_rescue_state = 1"), math("u_berserk_rescue_safety_schema = 1"),
         math("u_berserk_eclipse_trial_active = 1"),
         math("u_berserk_rescue_safe_arrival = 0"), invoke("ECLIPSE_RESCUE_COMMIT_IF_RETURNED"),
@@ -80,6 +95,7 @@ def suite():
         probe("rescue-complete", "u_berserk_eclipse_rescue_state == 2",
               "u_berserk_eclipse_trial_active == 0", "u_berserk_hand_recipes_learned == 1",
               {"u_has_bionics": "bio_berserk_brand_of_sacrifice"}),
+        hollow_marked("hollow-after-rescue"),
         {"u_location_variable": location("berserk_flora_location")},
         {"u_location_variable": location("berserk_flora_center"), "x_adjust": -40},
         math("berserk_flora_treehouse_layout = 4"), math("berserk_flora_siege_state = 2"),
@@ -115,6 +131,23 @@ def alternate():
         math("u_berserk_apostol_landing_ok = 1"), invoke("APOSTOL_RETURN_COMMIT"),
         probe("alternate-complete", "u_berserk_apostol_return_state == 2",
               "u_berserk_eclipse_trial_active == 0", "u_berserk_apostol_continuation_started == 1"),
+    ]
+
+
+def late():
+    return [
+        probe("late-start", {"u_profession": "berserk"}, {"u_has_item": "true_guts_sword"},
+              "u_val('strength') == 12", "u_val('dexterity') == 12", "berserk_eclipse_era == 1",
+              "u_berserk_eclipse_rescue_state == 2", {"u_has_bionics": "bio_berserk_arm_cannon"}),
+        hollow_marked("hollow-at-start"),
+    ]
+
+
+def compact():
+    return [
+        math("berserk_eclipse_era = 1"), math("u_berserk_eclipse_rescue_state = 2"),
+        math("u_berserk_first_hunt_placement_v34 = 1"), math("u_berserk_first_hunt_search_attempts = 1"),
+        invoke("FIRST_HUNT_REQUEST"), hollow_marked("compact-hollow"),
     ]
 
 
@@ -161,16 +194,20 @@ def prepare(user, mode):
     ]))
     probe_dir = user / "mods" / "BerserkCIProbe"
     probe_dir.mkdir()
+    give_probe = [{"u_spawn_item": "berserk_ci_probe"}]
+    if mode == "late":
+        give_probe.insert(0, {"u_spawn_item": "backpack", "force_equip": True, "suppress_message": True})
+    test_effects = {"suite": suite, "alternate": alternate, "late": late, "compact": compact}
     records = [
         {"type": "MOD_INFO", "id": "BerserkCIProbe", "name": "Berserk CI Probe",
          "description": "Isolated native test fixture", "category": "content", "dependencies": ["Berserk"]},
         {"type": "effect_on_condition", "id": "EOC_BERSERK_CI_GIVE_PROBE", "eoc_type": "EVENT",
-         "required_event": "game_start", "condition": "u_is_avatar", "effect": {"u_spawn_item": "berserk_ci_probe"}},
+         "required_event": "game_start", "condition": "u_is_avatar", "effect": give_probe},
         {"type": "ITEM", "id": "berserk_ci_probe", "copy-from": "paper", "name": {"str": "campaign probe"},
          "volume": "1 ml", "use_action": {"type": "effect_on_conditions", "description": "Run campaign test",
                                          "effect_on_conditions": ["EOC_BERSERK_CI_PROBE"]}},
         {"type": "effect_on_condition", "id": "EOC_BERSERK_CI_PROBE",
-         "effect": {"suite": suite, "alternate": alternate}[mode]() if mode in TESTS else benchmark(mode)},
+         "effect": test_effects[mode]() if mode in TESTS else benchmark(mode)},
     ]
     if mode not in TESTS:
         records.append({"type": "effect_on_condition", "id": "EOC_BERSERK_CI_BENCH_END",
@@ -183,12 +220,12 @@ def prepare(user, mode):
 
 
 class Terminal:
-    def __init__(self, game, user):
+    def __init__(self, game, user, seed):
         self.screen = pyte.Screen(173, 75)
         self.stream = pyte.ByteStream(self.screen)
         env = dict(os.environ, TERM="xterm-256color", LC_ALL="C.UTF-8", LANGUAGE="en")
         self.child = pexpect.spawn(str(game / "cataclysm"),
-            ["--userdir", str(user), "--seed", SEED, "--disable-ascii-art"], cwd=str(game),
+            ["--userdir", str(user), "--seed", seed, "--disable-ascii-art"], cwd=str(game),
             env=env, dimensions=(75, 173))
 
     def drain(self, seconds):
@@ -204,18 +241,14 @@ class Terminal:
 
     def wait(self, label, timeout=20, width=None, dismiss=()):
         until = time.monotonic() + timeout
-        while label not in self.screen_text():
+        while True:
             full_view = self.screen_text()
+            if "DEBUG :" in full_view or "not found in mods folder" in full_view or "FAIL " in full_view:
+                raise RuntimeError(f"Missing {label!r}:\n{full_view}")
+            if label in full_view:
+                return
             if time.monotonic() >= until:
                 raise RuntimeError(f"Timed out waiting for {label!r}:\n{full_view}")
-            fallback = next((target for target in LOCATION_FALLBACKS
-                             if f"DEBUG : Unable to find and assign mission target {target}" in full_view), None)
-            if fallback:
-                print(f"CDDA fixture: {fallback} not found; continuing through the native fallback", flush=True)
-                self.send(" ")
-                continue
-            if "DEBUG :" in full_view or "not found in mods folder" in full_view or "FAIL " in full_view:
-                raise RuntimeError(f"Missing {label!r}:\n{self.screen_text()}")
             # Keep narrative popups distinct from their copies in the sidebar log.
             if any(note in self.screen_text(width) for note in dismiss):
                 self.send(" ")
@@ -226,7 +259,7 @@ class Terminal:
         self.child.send(keys.encode())
         self.drain(.30)
 
-    def start(self, early):
+    def start(self, start):
         self.wait("Dark Days Ahead")
         self.send("n")
         self.wait("Custom Character")
@@ -234,18 +267,24 @@ class Terminal:
         self.wait("POINTS", 120)
         self.send("\t")
         self.wait("sort")
-        if early:
+        if start in ("early", "late"):
             self.send("/")
             self.send("Guts\r")
             self.wait("Berserk: Guts")
             self.send("\r")
             self.send("\t")
             self.wait("Berserk: Guts before the Eclipse")
+            increases = 2
+            if start == "late":
+                self.send("/")
+                self.send("after the Eclipse\r")
+                self.wait("Berserk: Guts after the Eclipse")
+                increases = 4
             self.send("\r")
             self.send("\t")
             self.send("\t")
             self.wait("Dexterity")
-            for key in ("l", "l", "j", "l", "l"):
+            for key in ["l"] * increases + ["j"] + ["l"] * increases:
                 self.send(key)
         else:
             self.send("\t")
@@ -256,7 +295,7 @@ class Terminal:
         for _ in range(4):
             self.send("\t")
         self.send("Y")
-        self.wait("Wield:", 120)
+        self.wait("Wield:", 120, width=125, dismiss=START_POPUPS)
 
     def use_probe(self):
         self.send("a")
@@ -269,37 +308,67 @@ class Terminal:
         fields = Path(f"/proc/{self.child.pid}/stat").read_text().rsplit(")", 1)[1].split()
         return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
 
+    def save_and_quit(self):
+        self.send("S")
+        self.wait("Save and quit?")
+        self.send("Y")
+        self.wait("Dark Days Ahead", 60)
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("game", type=Path)
-    parser.add_argument("--mode", default="suite", choices=(*TESTS, "normal", "eclipse", "siege"))
-    args = parser.parse_args()
-    game = args.game.resolve()
-    version = (game / "VERSION.txt").read_text()
-    if f"commit sha: {ENGINE}\n" not in version:
-        raise SystemExit("Wrong CDDA revision for the pinned native fixture")
-    print(f"engine={ENGINE} seed={SEED} packages={','.join(PACKAGES)} mode={args.mode}", flush=True)
+
+def read_save(path):
+    with path.open() as stream:
+        stream.readline()  # CDDA save format version header.
+        return json.load(stream)
+
+
+def check_saved_targets(world, expected):
+    # CDDA 0.I-1 stores surface tiles in layer 10 of each 180×180 overmap.
+    missions = read_save(world / "master.gsav")["active_missions"]
+    for mission_id, expected_terrain in expected:
+        (mission,) = [entry for entry in missions if entry["type_id"] == mission_id]
+        x, y, z = mission["target"]
+        if z != 0:
+            raise RuntimeError(f"{mission_id} has no surface target: {mission['target']}")
+        om_x, tile_x = divmod(x, 180)
+        om_y, tile_y = divmod(y, 180)
+        tile_index = 180 * tile_y + tile_x
+        surface = read_save(world / f"o.{om_x}.{om_y}")["layers"][10]
+        for terrain, count in surface:
+            if tile_index < count:
+                if terrain != expected_terrain:
+                    raise RuntimeError(f"{mission_id} points to {terrain}, expected {expected_terrain}")
+                print(f"PASS saved-mission-target: {mission_id} -> {expected_terrain} at {(x, y, z)}", flush=True)
+                break
+            tile_index -= count
+        else:
+            raise RuntimeError(f"{mission_id} target is outside its saved overmap")
+
+
+def run_campaign(game, mode, seed):
+    print(f"engine={ENGINE} seed={seed} packages={','.join(PACKAGES)} mode={mode}", flush=True)
     with tempfile.TemporaryDirectory(prefix="berserk-native-") as folder:
         user = Path(folder)
-        prepare(user, args.mode)
-        terminal = Terminal(game, user)
+        prepare(user, mode)
+        terminal = Terminal(game, user, seed)
         try:
-            terminal.start(early=args.mode != "alternate")
-            if args.mode not in TESTS and "Safe: On" in terminal.screen_text():
+            terminal.start({"alternate": "survivor", "compact": "survivor", "late": "late"}.get(mode, "early"))
+            if mode not in TESTS and "Safe: On" in terminal.screen_text():
                 terminal.send("!")  # Prevent safe mode from stopping the timed wait.
             terminal.use_probe()
-            if args.mode in TESTS:
-                for label, state in TESTS[args.mode]:
+            if mode in TESTS:
+                for label, state in TESTS[mode]:
                     terminal.wait("PASS " + label, 45, width=125, dismiss=(
                         "You returned human.", "The Skull Knight waits nearby.",
                         "Smoke stings your eyes", "The seal did not take hold.",
                     ))
                     print(f"PASS {label}: {state}", flush=True)
                     terminal.send(" ")
+                if mode in MISSION_TARGETS:
+                    terminal.save_and_quit()
+                    check_saved_targets(user / "save" / WORLD, MISSION_TARGETS[mode])
             else:
-                if args.mode != "normal":
-                    terminal.wait("PASS benchmark-" + args.mode, 75, width=125)
+                if mode != "normal":
+                    terminal.wait("PASS benchmark-" + mode, 75, width=125)
                     terminal.send(" ")
                 terminal.wait("BENCH READY", width=125)
                 before_cpu = terminal.cpu_seconds()
@@ -307,11 +376,28 @@ def main():
                 # Dismiss the probe to start the native waiting activity.
                 terminal.child.send(b" ")
                 terminal.wait("BENCH 100", 45, width=125, dismiss=("The smoke thickens.",))
-                print(json.dumps({"scene": args.mode, "turns": 100,
+                print(json.dumps({"scene": mode, "turns": 100,
                                   "wall_seconds": round(time.perf_counter() - start, 4),
                                   "engine_cpu_seconds": round(terminal.cpu_seconds() - before_cpu, 4)}), flush=True)
         finally:
             terminal.child.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", type=Path)
+    parser.add_argument("--mode", default="suite", choices=(*TESTS, "normal", "eclipse", "siege"))
+    parser.add_argument("--seed", help="Run only the selected mode with this seed")
+    args = parser.parse_args()
+    game = args.game.resolve()
+    version = (game / "VERSION.txt").read_text()
+    if f"commit sha: {ENGINE}\n" not in version:
+        raise SystemExit("Wrong CDDA revision for the pinned native fixture")
+    run_campaign(game, args.mode, args.seed or SEED)
+    if args.mode == "suite" and args.seed is None:
+        for seed in (SEED, "ForestCrossing341"):
+            run_campaign(game, "late", seed)
+        run_campaign(game, "compact", SEED)
 
 
 if __name__ == "__main__":

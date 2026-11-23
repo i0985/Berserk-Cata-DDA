@@ -32,8 +32,8 @@ class Discovery(unittest.TestCase):
   self.assertNotIn('connections',s);self.assertIn('GLOBALLY_UNIQUE',s['flags']);self.assertEqual(s['occurrences'],[0,0])
   self.assertNotIn('reveal_map',json.dumps(EOCS[P+'WAGON_NEW_AREA']))
   self.assertNotIn('assign_mission',json.dumps(EOCS[P+'WAGON_NEW_AREA']))
- def test_oak_and_first_lair_have_real_forest_between_them_and_other_sites(self):
-  for file,id_,radius in [('behelit_sites','berserk_cursed_oak_special',2),('behelit_sites','berserk_echo_cave_special',2),('first_hunt','berserk_first_hunt_special',3),('godo_workshop','berserk_godo_workshop_special',3)]:
+ def test_woodland_landmarks_have_forest_around_their_main_tile(self):
+  for file,id_,radius in [('behelit_sites','berserk_cursed_oak_special',2),('behelit_sites','berserk_echo_cave_special',2),('godo_workshop','berserk_godo_workshop_special',3)]:
    s=special(file,id_);parts={tuple(p['point']):p for p in s['overmaps']}
    for x in range(-radius,radius+1):
     for y in range(-radius,radius+1):

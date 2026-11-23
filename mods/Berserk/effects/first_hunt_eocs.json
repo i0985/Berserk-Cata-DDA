@@ -37,7 +37,7 @@
           "or": [
             {
               "math": [
-                "u_berserk_first_hunt_placement_v31 != 1"
+                "u_berserk_first_hunt_placement_v34 != 1"
               ]
             },
             {
@@ -110,7 +110,7 @@
       {
         "if": {
           "math": [
-            "u_berserk_first_hunt_placement_v31 != 1"
+            "u_berserk_first_hunt_placement_v34 != 1"
           ]
         },
         "then": [
@@ -126,10 +126,56 @@
           },
           {
             "math": [
-              "u_berserk_first_hunt_placement_v31 = 1"
+              "u_berserk_first_hunt_placement_v34 = 1"
             ]
           }
         ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "and": [
+                {
+                  "math": [
+                    "has_var(berserk_first_hunt_world_site)"
+                  ]
+                },
+                {
+                  "overmap_at_point": "berserk_first_hunt_lair",
+                  "point": {
+                    "global_val": "berserk_first_hunt_world_site"
+                  }
+                }
+              ]
+            },
+            {
+              "not": {
+                "and": [
+                  {
+                    "math": [
+                      "has_var(u_berserk_first_hunt_location)"
+                    ]
+                  },
+                  {
+                    "overmap_at_point": "berserk_first_hunt_lair",
+                    "point": {
+                      "u_val": "berserk_first_hunt_location"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "then": {
+          "copy_var": {
+            "global_val": "berserk_first_hunt_world_site"
+          },
+          "target_var": {
+            "u_val": "berserk_first_hunt_location"
+          }
+        }
       },
       {
         "if": {
@@ -303,6 +349,14 @@
     "id": "EOC_BERSERK_FIRST_HUNT_FOUND",
     "effect": [
       {
+        "copy_var": {
+          "u_val": "berserk_first_hunt_location"
+        },
+        "target_var": {
+          "global_val": "berserk_first_hunt_world_site"
+        }
+      },
+      {
         "math": [
           "u_berserk_first_hunt_marked = 1"
         ]
@@ -412,7 +466,7 @@
     "type": "effect_on_condition",
     "id": "EOC_BERSERK_FIRST_HUNT_NOT_FOUND",
     "effect": {
-      "u_message": "These directions do not yet reveal the road. The record has been kept.",
+      "u_message": "The apostle's hollow has yet to turn up. The journal will keep looking while you are on the surface; you can ask it to check the trail again.",
       "type": "info",
       "popup": false
     }

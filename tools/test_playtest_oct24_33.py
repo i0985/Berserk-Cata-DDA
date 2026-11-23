@@ -212,9 +212,14 @@ class WorldAndConversations(unittest.TestCase):
     def test_new_single_omt_sites_use_native_special_placement(self):
         calls=[x for x in walk(EOCS[P+'FIRST_CREATE']) if 'target_params' in x]
         calls += [x for x in walk(EOCS['EOC_BERSERK_BREACH_FIND']) if 'target_params' in x]
+        self.assertEqual(
+            {x['target_params']['om_special']: x['target_params']['search_range'] for x in calls},
+            {'berserk_first_hunt_special': 192, 'berserk_first_hunt_compact_special': 216,
+             'berserk_local_breach_special': 96},
+        )
         for x in calls:
             params=x['target_params']
-            self.assertEqual(params['min_distance'],0);self.assertEqual(params['search_range'],96)
+            self.assertEqual(params['min_distance'],0)
             self.assertIn('om_special',params);self.assertNotIn('om_terrain_replace',params)
             self.assertNotIn('cant_see',params);self.assertTrue(params['random'])
             maps=[m for p in (MOD/'mapgen').glob('*.json') for m in json.loads(p.read_text()) if m.get('om_terrain')]

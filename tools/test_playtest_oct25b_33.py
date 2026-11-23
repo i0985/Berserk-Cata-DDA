@@ -65,10 +65,11 @@ class NativeSpecialPlacement(unittest.TestCase):
         f.run('EOC_BERSERK_FIRST_HUNT_REQUEST')
         self.assertEqual(f.missions['MISSION_BERSERK_FIRST_HUNT'],far)
         self.assertEqual(f.land[near],'forest')
-        for id_ in ['berserk_first_hunt_special','berserk_local_breach_special']:
+        for id_, radius in [('berserk_first_hunt_special', 24), ('berserk_first_hunt_compact_special', 24),
+                            ('berserk_local_breach_special', 48)]:
             special=f.specials[id_]
             self.assertEqual(special['spawns']['population'],[0,0])
-            self.assertEqual(special['spawns']['radius'],[48,48])
+            self.assertEqual(special['spawns']['radius'],[radius, radius])
             self.assertIn('SAFE_AT_WORLDGEN',special['flags'])
 
     def test_debug_reveal_never_allows_overwriting_generated_local_map(self):

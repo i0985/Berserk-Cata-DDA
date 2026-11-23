@@ -45,9 +45,12 @@ class World(StrictActors):
             for p,owner in self.special_at.items():
                 if owner==id_ and self.land.get(p)==kind:return p,False
             radius=special['spawns']['radius'][1]
+            suitable_terrain = {'forest', 'forest_thick', 'forest_trail'}
+            if 'wilderness' in special.get('locations', []):
+                suitable_terrain.add('field')
             for p,t in self.land.items():
                 d=max(abs(p[i]//24-origin[i]//24) for i in [0,1])
-                if t not in ['forest','forest_thick'] or d>params['search_range'] or p in self.local_maps:continue
+                if t not in suitable_terrain or d>params['search_range'] or p in self.local_maps:continue
                 if any('SAFE_AT_WORLDGEN' in self.specials[owner].get('flags',[]) and
                     max(abs(p[i]//24-safe[i]//24) for i in [0,1])<=radius for safe,owner in self.special_at.items()):continue
                 self.land[p]=kind;self.special_at[p]=id_;return p,True
@@ -88,6 +91,22 @@ class World(StrictActors):
 
 
 class NativePlacement(unittest.TestCase):
+    def test_compact_lair_is_used_when_the_first_search_fails_and_is_reused(self):
+        f = World()
+        lair = (249 * 24, 30 * 24, 0)
+        f.land = {lair: 'field'}
+        f.run('EOC_BERSERK_FIRST_HUNT_REQUEST')
+        self.assertEqual(f.special_at[lair], 'berserk_first_hunt_compact_special')
+        self.assertEqual(f.local_maps[lair], 'berserk_first_hunt_lair')
+        self.assertEqual(f.missions['MISSION_BERSERK_FIRST_HUNT'], lair)
+        self.assertEqual(len(f.searches), 2)
+        other = World()
+        other.values['berserk_first_hunt_world_site'] = f.values['berserk_first_hunt_world_site']
+        other.land = f.land.copy()
+        other.run('EOC_BERSERK_FIRST_HUNT_REQUEST')
+        self.assertEqual(other.missions['MISSION_BERSERK_FIRST_HUNT'], lair)
+        self.assertFalse(other.searches)
+
     def test_cold_native_replace_can_return_unconverted_forest(self):
         f=World();f.land={(219*24,30*24,0):'forest'};params={'om_terrain':'berserk_first_hunt_lair','om_terrain_replace':'forest','min_distance':24,'search_range':48,'cant_see':True,'random':True}
         p,changed=f.native_target(params)

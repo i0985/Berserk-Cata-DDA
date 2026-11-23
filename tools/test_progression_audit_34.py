@@ -34,6 +34,22 @@ class Field(Book):
 
 
 class ProgressionAudit(unittest.TestCase):
+    def test_known_forge_trail_retries_after_cooldown_on_the_surface(self):
+        f = Field()
+        f.overrides[P + "GODO_KNOWN"] = False
+        f.values.update(u_berserk_journal_knows_godo=1, u_berserk_forge_search_after=f.now + 1800)
+        retry, seek = P + "GODO_RETRY_KNOWN_TRAIL", P + "GODO_SEEK"
+
+        f.run(retry)
+        self.assertNotIn(seek, f.calls)
+        f.now += 1800
+        f.pos = (0, 0, -1)
+        f.run(retry)
+        self.assertNotIn(seek, f.calls)
+        f.pos = (0, 0, 0)
+        f.run(retry)
+        self.assertEqual(f.calls.count(seek), 1)
+
     def test_completed_refusal_survives_every_later_transformation(self):
         f = Field()
         f.values.update(berserk_eclipse_era=1, u_berserk_eclipse_route=2,
