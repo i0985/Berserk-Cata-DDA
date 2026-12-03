@@ -34,6 +34,23 @@
                   }
                 }
               ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_breach == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_BREACH"
+                }
+              ]
             }
           ]
         },
@@ -65,6 +82,23 @@
                   "not": {
                     "u_has_mission": "MISSION_BERSERK_COUNT"
                   }
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_count == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_COUNT"
                 }
               ]
             }
@@ -101,6 +135,23 @@
                   }
                 }
               ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_wyald == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_WYALD"
+                }
+              ]
             }
           ]
         },
@@ -133,6 +184,23 @@
                   "not": {
                     "u_has_mission": "MISSION_BERSERK_ROSINE"
                   }
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_rosine == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_ROSINE"
                 }
               ]
             }
@@ -169,6 +237,23 @@
                   }
                 }
               ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_flora == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_FLORA"
+                }
+              ]
             }
           ]
         },
@@ -200,6 +285,23 @@
                   "not": {
                     "u_has_mission": "MISSION_BERSERK_GRUNBELD"
                   }
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                  }
+                },
+                {
+                  "math": [
+                    "u_berserk_godo_road_grunbeld == 1"
+                  ]
+                },
+                {
+                  "u_has_mission": "MISSION_BERSERK_GRUNBELD"
                 }
               ]
             }

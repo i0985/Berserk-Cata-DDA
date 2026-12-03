@@ -344,7 +344,28 @@
       }
     ],
     "condition": {
-      "test_eoc": "EOC_BERSERK_FLORA_ROUTE_AVAILABLE"
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_FLORA_ROUTE_AVAILABLE"
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_flora == 1"
+              ]
+            },
+            {
+              "u_has_mission": "MISSION_BERSERK_FLORA"
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -691,7 +712,7 @@
         ]
       },
       {
-        "u_message": "You begin after the Eclipse: the Brand, lost eye and prosthetic arm are already part of your body, and the new era has begun. The Eclipse cannot be entered again. Speak to the Skull Knight and prepare for your first hunt.",
+        "u_message": "You begin after the Eclipse: the Brand, lost eye and prosthetic arm are already part of this life. Speak to the Skull Knight. Then find Godot at his forge and ask what he has heard from the roads.",
         "type": "warning",
         "popup": true
       },

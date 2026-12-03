@@ -48,8 +48,8 @@
         },
         {
           "monster": "mon_berserk_eclipse_wretch",
-          "x": 21,
-          "y": 19
+          "x": 20,
+          "y": 20
         }
       ],
       "place_furniture": [
@@ -109,9 +109,14 @@
           "y": 4
         },
         {
-          "furn": "f_bench",
+          "furn": "f_null",
           "x": 5,
           "y": 21
+        },
+        {
+          "x": 6,
+          "y": 20,
+          "furn": "f_crate_o"
         }
       ],
       "place_item": [
@@ -120,6 +125,18 @@
           "x": 4,
           "y": 20,
           "amount": 1
+        },
+        {
+          "item": "scrap",
+          "x": 6,
+          "y": 20,
+          "amount": 8
+        },
+        {
+          "item": "pipe",
+          "x": 6,
+          "y": 20,
+          "amount": 2
         }
       ],
       "place_loot": [
@@ -151,6 +168,1706 @@
           "y": 16,
           "intensity": 1,
           "age": 0
+        }
+      ],
+      "set": [
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 14,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 15,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 19,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 20,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 0
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 15,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 16,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 22,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 1
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 14,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 15,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 18,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 20,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 2
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 18,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 19,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 20,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 3
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 20,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 21,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 4
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 5
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 16,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 22,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 6
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 16,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 18,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 20,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 7
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 23,
+          "y": 8
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 18,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 23,
+          "y": 9
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 16,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 18,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 23,
+          "y": 10
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 16,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 18,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 19,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 20,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 22,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 23,
+          "y": 11
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 18,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 12
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 8,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 9,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 22,
+          "y": 13
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 3,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 8,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 9,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 16,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 20,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 22,
+          "y": 14
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 1,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 2,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 3,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 4,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 8,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 9,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 11,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 15,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 16,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 1,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 11,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 13,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 14,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 15,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 16
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 1,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 5,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 7,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 10,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 11,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 12,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 13,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 16,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 17
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 1,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 2,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 5,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 6,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 12,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 13,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 14,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 16,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 18
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 4,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 5,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 6,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 7,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 12,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 18,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 22,
+          "y": 19
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 4,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 7,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 10,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 11,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 12,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 15,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_underbrush",
+          "x": 17,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 18,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 20
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 2,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 3,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 4,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 5,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 6,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 7,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 8,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 9,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 10,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 11,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 12,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 13,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 14,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 15,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 16,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 17,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 18,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 19,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 20,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 22,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 21
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 0,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 1,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 3,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow",
+          "x": 4,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 5,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 9,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_tree",
+          "x": 21,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 23,
+          "y": 22
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 0,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 2,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 5,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 6,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 7,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 10,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 11,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 12,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 13,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_rock",
+          "x": 14,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 15,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 16,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 17,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 20,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 21,
+          "y": 23
+        },
+        {
+          "point": "terrain",
+          "id": "t_grass",
+          "x": 22,
+          "y": 23
+        },
+        {
+          "x": 17,
+          "y": 6,
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow"
+        },
+        {
+          "x": 6,
+          "y": 17,
+          "point": "terrain",
+          "id": "t_berserk_hunt_hollow"
         }
       ]
     }

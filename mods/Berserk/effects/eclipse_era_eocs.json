@@ -4,7 +4,74 @@
     "id": "EOC_BERSERK_ECLIPSE_ERA_ENTER_OMT",
     "eoc_type": "EVENT",
     "required_event": "avatar_enters_omt",
-    "//": "v5: each target OMT gets one world-seeding attempt across all four approaches. v4 source history is preserved; its already-treated neighbors are not seeded again. No density increase or deletion of existing monsters.",
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "berserk_eclipse_era == 1"
+          ]
+        },
+        {
+          "math": [
+            "u_val('pos_z') == 0"
+          ]
+        },
+        {
+          "math": [
+            "u_berserk_eclipse_trial_active != 1"
+          ]
+        },
+        {
+          "math": [
+            "berserk_godhand_defeated != 1"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BERSERK_ERA_SCAN_ZOMBIES"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_ERA_PERIODIC_SCAN",
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "berserk_eclipse_era == 1"
+          ]
+        },
+        {
+          "math": [
+            "u_val('pos_z') == 0"
+          ]
+        },
+        {
+          "math": [
+            "u_berserk_eclipse_trial_active != 1"
+          ]
+        },
+        {
+          "math": [
+            "berserk_godhand_defeated != 1"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BERSERK_ERA_SCAN_ZOMBIES"
+      }
+    ],
+    "global": true,
+    "recurrence": "30 seconds"
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_ERA_SCAN_ZOMBIES",
     "condition": {
       "and": [
         {
@@ -25,474 +92,275 @@
               ]
             },
             {
-              "not": {
-                "and": [
-                  {
-                    "math": [
-                      "u_berserk_breach_sealed == 1"
-                    ]
-                  },
-                  {
-                    "u_near_om_location": "berserk_local_breach",
-                    "range": 2
-                  },
-                  {
-                    "math": [
-                      "u_berserk_first_breach_registered != 1"
-                    ]
-                  }
-                ]
-              }
+              "math": [
+                "berserk_godhand_defeated != 1"
+              ]
             }
           ]
         },
         {
-          "not": {
-            "math": [
-              "berserk_godhand_defeated == 1"
-            ]
-          }
+          "math": [
+            "time('now') >= berserk_era_next_scan"
+          ]
         }
       ]
     },
     "effect": [
       {
-        "set_string_var": "g_berserk_eclipse_era_omt_v4_<context_val:pos>",
-        "target_var": {
-          "context_val": "berserk_era_omt_key"
+        "math": [
+          "berserk_era_next_scan = time('now') + 30"
+        ]
+      },
+      {
+        "math": [
+          "berserk_era_spawned_this_scan = 0"
+        ]
+      },
+      {
+        "u_location_variable": {
+          "context_val": "berserk_era_avatar"
+        }
+      },
+      {
+        "u_run_monster_eocs": [
+          "EOC_BERSERK_ERA_INSPECT_ZOMBIE"
+        ],
+        "mtype_ids": [],
+        "monster_range": 44
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_ERA_INSPECT_ZOMBIE",
+    "condition": {
+      "and": [
+        {
+          "u_has_species": "ZOMBIE"
         },
-        "parse_tags": true
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "math": [
+            "u_mon_species_nearby('ZOMBIE', 'radius': 0) > 0"
+          ]
+        },
+        {
+          "math": [
+            "u_berserk_era_accounted != 1"
+          ]
+        },
+        {
+          "math": [
+            "berserk_era_spawned_this_scan < 8"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "context_val": "berserk_era_zombie"
+        }
+      },
+      {
+        "copy_var": {
+          "context_val": "berserk_era_zombie"
+        },
+        "target_var": {
+          "context_val": "berserk_era_neighbor"
+        }
+      },
+      {
+        "copy_var": {
+          "context_val": "berserk_era_zombie"
+        },
+        "target_var": {
+          "context_val": "berserk_quiet_target"
+        }
       },
       {
         "if": {
-          "not": {
-            "compare_string": [
-              "1",
-              {
-                "var_val": "berserk_era_omt_key"
+          "and": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
               }
+            },
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_ECLIPSE_ERA_SCRIPTED_TARGET"
+              }
+            }
+          ]
+        },
+        "then": {
+          "if": {
+            "math": [
+              "berserk_era_pending_zombie == 0"
+            ]
+          },
+          "then": [
+            {
+              "run_eocs": "EOC_BERSERK_ERA_MARK_ZOMBIE"
+            },
+            {
+              "math": [
+                "berserk_era_pending_zombie = 1"
+              ]
+            }
+          ],
+          "else": {
+            "u_location_variable": {
+              "context_val": "berserk_era_cell"
+            },
+            "min_radius": 4,
+            "max_radius": 12,
+            "outdoor_only": true,
+            "passable_only": true,
+            "true_eocs": [
+              "EOC_BERSERK_ERA_TRY_CELL"
             ]
           }
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_ERA_TRY_CELL",
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "distance(_berserk_era_avatar, _berserk_era_cell) >= 18"
+          ]
         },
-        "then": [
-          {
-            "set_string_var": "g_berserk_eclipse_era_source_v5_<context_val:pos>",
+        {
+          "math": [
+            "distance(_berserk_era_zombie, _berserk_era_cell) <= 12"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "copy_var": {
+          "context_val": "berserk_era_cell"
+        },
+        "target_var": {
+          "context_val": "berserk_era_neighbor"
+        }
+      },
+      {
+        "copy_var": {
+          "context_val": "berserk_era_cell"
+        },
+        "target_var": {
+          "context_val": "berserk_quiet_target"
+        }
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
+              }
+            },
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_ECLIPSE_ERA_SCRIPTED_TARGET"
+              }
+            }
+          ]
+        },
+        "then": {
+          "if": {
+            "map_in_city": {
+              "context_val": "berserk_era_cell"
+            }
+          },
+          "then": {
+            "u_spawn_monster": "GROUP_BERSERK_ECLIPSE_ERA_CITY",
+            "group": true,
+            "real_count": 1,
+            "min_radius": 0,
+            "max_radius": 0,
+            "outdoor_only": true,
             "target_var": {
-              "context_val": "berserk_era_source_v5_key"
+              "context_val": "berserk_era_cell"
             },
-            "parse_tags": true
+            "mon_variables": {
+              "berserk_spawn_source": "world"
+            },
+            "true_eocs": [
+              "EOC_BERSERK_ERA_SPAWN_DONE"
+            ]
           },
-          {
-            "set_string_var": "1",
+          "else": {
+            "u_spawn_monster": "GROUP_BERSERK_ECLIPSE_ERA_WILDS",
+            "group": true,
+            "real_count": 1,
+            "min_radius": 0,
+            "max_radius": 0,
+            "outdoor_only": true,
             "target_var": {
-              "var_val": "berserk_era_source_v5_key"
-            }
-          },
-          {
-            "set_string_var": "1",
-            "target_var": {
-              "var_val": "berserk_era_omt_key"
-            }
-          },
-          {
-            "u_location_variable": {
-              "context_val": "berserk_era_neighbor"
+              "context_val": "berserk_era_cell"
             },
-            "x_adjust": {
-              "math": [
-                "floor(u_val('pos_x') / 24) * 24 - u_val('pos_x')"
-              ]
+            "mon_variables": {
+              "berserk_spawn_source": "world"
             },
-            "y_adjust": {
-              "math": [
-                "floor(u_val('pos_y') / 24) * 24 - u_val('pos_y')"
-              ]
-            },
-            "z_override": true,
-            "z_adjust": 0
-          },
-          {
-            "location_variable_adjust": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "overmap_tile": true,
-            "x_adjust": 1
-          },
-          {
-            "copy_var": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "target_var": {
-              "context_val": "berserk_quiet_target"
-            }
-          },
-          {
-            "run_eocs": "EOC_BERSERK_ECLIPSE_ERA_TARGET_ONCE",
-            "variables": {
-              "berserk_era_seed_eoc": "EOC_BERSERK_ECLIPSE_ERA_SEED_EAST"
-            }
-          },
-          {
-            "u_location_variable": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "x_adjust": {
-              "math": [
-                "floor(u_val('pos_x') / 24) * 24 - u_val('pos_x')"
-              ]
-            },
-            "y_adjust": {
-              "math": [
-                "floor(u_val('pos_y') / 24) * 24 - u_val('pos_y')"
-              ]
-            },
-            "z_override": true,
-            "z_adjust": 0
-          },
-          {
-            "location_variable_adjust": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "overmap_tile": true,
-            "x_adjust": -1
-          },
-          {
-            "copy_var": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "target_var": {
-              "context_val": "berserk_quiet_target"
-            }
-          },
-          {
-            "run_eocs": "EOC_BERSERK_ECLIPSE_ERA_TARGET_ONCE",
-            "variables": {
-              "berserk_era_seed_eoc": "EOC_BERSERK_ECLIPSE_ERA_SEED_WEST"
-            }
-          },
-          {
-            "u_location_variable": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "x_adjust": {
-              "math": [
-                "floor(u_val('pos_x') / 24) * 24 - u_val('pos_x')"
-              ]
-            },
-            "y_adjust": {
-              "math": [
-                "floor(u_val('pos_y') / 24) * 24 - u_val('pos_y')"
-              ]
-            },
-            "z_override": true,
-            "z_adjust": 0
-          },
-          {
-            "location_variable_adjust": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "overmap_tile": true,
-            "y_adjust": 1
-          },
-          {
-            "copy_var": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "target_var": {
-              "context_val": "berserk_quiet_target"
-            }
-          },
-          {
-            "run_eocs": "EOC_BERSERK_ECLIPSE_ERA_TARGET_ONCE",
-            "variables": {
-              "berserk_era_seed_eoc": "EOC_BERSERK_ECLIPSE_ERA_SEED_SOUTH"
-            }
-          },
-          {
-            "u_location_variable": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "x_adjust": {
-              "math": [
-                "floor(u_val('pos_x') / 24) * 24 - u_val('pos_x')"
-              ]
-            },
-            "y_adjust": {
-              "math": [
-                "floor(u_val('pos_y') / 24) * 24 - u_val('pos_y')"
-              ]
-            },
-            "z_override": true,
-            "z_adjust": 0
-          },
-          {
-            "location_variable_adjust": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "overmap_tile": true,
-            "y_adjust": -1
-          },
-          {
-            "copy_var": {
-              "context_val": "berserk_era_neighbor"
-            },
-            "target_var": {
-              "context_val": "berserk_quiet_target"
-            }
-          },
-          {
-            "run_eocs": "EOC_BERSERK_ECLIPSE_ERA_TARGET_ONCE",
-            "variables": {
-              "berserk_era_seed_eoc": "EOC_BERSERK_ECLIPSE_ERA_SEED_NORTH"
-            }
+            "true_eocs": [
+              "EOC_BERSERK_ERA_SPAWN_DONE"
+            ]
           }
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_ERA_MARK_ZOMBIE",
+    "effect": [
+      {
+        "math": [
+          "u_berserk_era_accounted = 1"
+        ]
+      },
+      {
+        "math": [
+          "berserk_era_accounted_zombies_total += 1"
         ]
       }
     ]
   },
   {
     "type": "effect_on_condition",
-    "id": "EOC_BERSERK_ECLIPSE_ERA_SEED_EAST",
-    "condition": {
-      "and": [
-        {
-          "map_in_city": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "not": {
-            "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-          }
-        }
-      ]
-    },
+    "id": "EOC_BERSERK_ERA_SPAWN_DONE",
     "effect": [
       {
-        "math": [
-          "berserk_era_patch_requests_total += 1"
-        ]
+        "run_eocs": "EOC_BERSERK_ERA_MARK_ZOMBIE"
       },
-      {
-        "mapgen_update": "berserk_eclipse_era_city_east",
-        "target_var": {
-          "context_val": "berserk_era_neighbor"
-        }
-      }
-    ],
-    "false_effect": {
-      "if": {
-        "and": [
-          {
-            "not": {
-              "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-            }
-          },
-          {
-            "x_in_y_chance": {
-              "x": 1,
-              "y": 15
-            }
-          }
-        ]
-      },
-      "then": [
-        {
-          "math": [
-            "berserk_era_patch_requests_total += 1"
-          ]
-        },
-        {
-          "mapgen_update": "berserk_eclipse_era_wild_east",
-          "target_var": {
-            "context_val": "berserk_era_neighbor"
-          }
-        }
-      ]
-    }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_BERSERK_ECLIPSE_ERA_SEED_WEST",
-    "condition": {
-      "and": [
-        {
-          "map_in_city": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "not": {
-            "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-          }
-        }
-      ]
-    },
-    "effect": [
       {
         "math": [
-          "berserk_era_patch_requests_total += 1"
+          "berserk_era_pending_zombie = 0"
         ]
       },
-      {
-        "mapgen_update": "berserk_eclipse_era_city_west",
-        "target_var": {
-          "context_val": "berserk_era_neighbor"
-        }
-      }
-    ],
-    "false_effect": {
-      "if": {
-        "and": [
-          {
-            "not": {
-              "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-            }
-          },
-          {
-            "x_in_y_chance": {
-              "x": 1,
-              "y": 15
-            }
-          }
-        ]
-      },
-      "then": [
-        {
-          "math": [
-            "berserk_era_patch_requests_total += 1"
-          ]
-        },
-        {
-          "mapgen_update": "berserk_eclipse_era_wild_west",
-          "target_var": {
-            "context_val": "berserk_era_neighbor"
-          }
-        }
-      ]
-    }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_BERSERK_ECLIPSE_ERA_SEED_SOUTH",
-    "condition": {
-      "and": [
-        {
-          "map_in_city": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "not": {
-            "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-          }
-        }
-      ]
-    },
-    "effect": [
       {
         "math": [
-          "berserk_era_patch_requests_total += 1"
+          "berserk_era_spawned_this_scan += 1"
         ]
       },
-      {
-        "mapgen_update": "berserk_eclipse_era_city_south",
-        "target_var": {
-          "context_val": "berserk_era_neighbor"
-        }
-      }
-    ],
-    "false_effect": {
-      "if": {
-        "and": [
-          {
-            "not": {
-              "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-            }
-          },
-          {
-            "x_in_y_chance": {
-              "x": 1,
-              "y": 15
-            }
-          }
-        ]
-      },
-      "then": [
-        {
-          "math": [
-            "berserk_era_patch_requests_total += 1"
-          ]
-        },
-        {
-          "mapgen_update": "berserk_eclipse_era_wild_south",
-          "target_var": {
-            "context_val": "berserk_era_neighbor"
-          }
-        }
-      ]
-    }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_BERSERK_ECLIPSE_ERA_SEED_NORTH",
-    "condition": {
-      "and": [
-        {
-          "map_in_city": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "not": {
-            "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-          }
-        }
-      ]
-    },
-    "effect": [
       {
         "math": [
-          "berserk_era_patch_requests_total += 1"
+          "berserk_era_world_spawned_total += 1"
         ]
-      },
-      {
-        "mapgen_update": "berserk_eclipse_era_city_north",
-        "target_var": {
-          "context_val": "berserk_era_neighbor"
-        }
       }
-    ],
-    "false_effect": {
-      "if": {
-        "and": [
-          {
-            "not": {
-              "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-            }
-          },
-          {
-            "x_in_y_chance": {
-              "x": 1,
-              "y": 15
-            }
-          }
-        ]
-      },
-      "then": [
-        {
-          "math": [
-            "berserk_era_patch_requests_total += 1"
-          ]
-        },
-        {
-          "mapgen_update": "berserk_eclipse_era_wild_north",
-          "target_var": {
-            "context_val": "berserk_era_neighbor"
-          }
-        }
-      ]
-    }
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -653,344 +521,12 @@
   },
   {
     "type": "effect_on_condition",
-    "id": "EOC_BERSERK_ECLIPSE_ERA_TARGET_ONCE",
-    "//": "Native mapgen density is stochastic and groups can materialize later. This is a loaded-nearby gate, not a hard global monster cap. Mark an attempted target even if quiet or busy; never refill it by circling.",
-    "effect": [
-      {
-        "copy_var": {
-          "context_val": "berserk_era_neighbor"
-        },
-        "target_var": {
-          "context_val": "berserk_era_target_omt"
-        }
-      },
-      {
-        "math": [
-          "_berserk_era_target_omt.x = floor(_berserk_era_target_omt.x / 24)"
-        ]
-      },
-      {
-        "math": [
-          "_berserk_era_target_omt.y = floor(_berserk_era_target_omt.y / 24)"
-        ]
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_target_v5_<context_val:berserk_era_target_omt>",
-        "target_var": {
-          "context_val": "berserk_era_target_key"
-        },
-        "parse_tags": true
-      },
-      {
-        "copy_var": {
-          "context_val": "berserk_era_target_omt"
-        },
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_0"
-        }
-      },
-      {
-        "location_variable_adjust": {
-          "context_val": "berserk_era_legacy_source_0"
-        },
-        "x_adjust": 1,
-        "y_adjust": 0
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_omt_v4_<context_val:berserk_era_legacy_source_0>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_0_v4"
-        },
-        "parse_tags": true
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_source_v5_<context_val:berserk_era_legacy_source_0>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_0_v5"
-        },
-        "parse_tags": true
-      },
-      {
-        "copy_var": {
-          "context_val": "berserk_era_target_omt"
-        },
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_1"
-        }
-      },
-      {
-        "location_variable_adjust": {
-          "context_val": "berserk_era_legacy_source_1"
-        },
-        "x_adjust": -1,
-        "y_adjust": 0
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_omt_v4_<context_val:berserk_era_legacy_source_1>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_1_v4"
-        },
-        "parse_tags": true
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_source_v5_<context_val:berserk_era_legacy_source_1>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_1_v5"
-        },
-        "parse_tags": true
-      },
-      {
-        "copy_var": {
-          "context_val": "berserk_era_target_omt"
-        },
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_2"
-        }
-      },
-      {
-        "location_variable_adjust": {
-          "context_val": "berserk_era_legacy_source_2"
-        },
-        "x_adjust": 0,
-        "y_adjust": 1
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_omt_v4_<context_val:berserk_era_legacy_source_2>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_2_v4"
-        },
-        "parse_tags": true
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_source_v5_<context_val:berserk_era_legacy_source_2>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_2_v5"
-        },
-        "parse_tags": true
-      },
-      {
-        "copy_var": {
-          "context_val": "berserk_era_target_omt"
-        },
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_3"
-        }
-      },
-      {
-        "location_variable_adjust": {
-          "context_val": "berserk_era_legacy_source_3"
-        },
-        "x_adjust": 0,
-        "y_adjust": -1
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_omt_v4_<context_val:berserk_era_legacy_source_3>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_3_v4"
-        },
-        "parse_tags": true
-      },
-      {
-        "set_string_var": "g_berserk_eclipse_era_source_v5_<context_val:berserk_era_legacy_source_3>",
-        "target_var": {
-          "context_val": "berserk_era_legacy_source_3_v5"
-        },
-        "parse_tags": true
-      },
-      {
-        "if": {
-          "not": {
-            "compare_string": [
-              "1",
-              {
-                "var_val": "berserk_era_target_key"
-              }
-            ]
-          }
-        },
-        "then": [
-          {
-            "set_string_var": "1",
-            "target_var": {
-              "var_val": "berserk_era_target_key"
-            }
-          },
-          {
-            "if": {
-              "not": {
-                "or": [
-                  {
-                    "and": [
-                      {
-                        "compare_string": [
-                          "1",
-                          {
-                            "var_val": "berserk_era_legacy_source_0_v4"
-                          }
-                        ]
-                      },
-                      {
-                        "not": {
-                          "compare_string": [
-                            "1",
-                            {
-                              "var_val": "berserk_era_legacy_source_0_v5"
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      {
-                        "compare_string": [
-                          "1",
-                          {
-                            "var_val": "berserk_era_legacy_source_1_v4"
-                          }
-                        ]
-                      },
-                      {
-                        "not": {
-                          "compare_string": [
-                            "1",
-                            {
-                              "var_val": "berserk_era_legacy_source_1_v5"
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      {
-                        "compare_string": [
-                          "1",
-                          {
-                            "var_val": "berserk_era_legacy_source_2_v4"
-                          }
-                        ]
-                      },
-                      {
-                        "not": {
-                          "compare_string": [
-                            "1",
-                            {
-                              "var_val": "berserk_era_legacy_source_2_v5"
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      {
-                        "compare_string": [
-                          "1",
-                          {
-                            "var_val": "berserk_era_legacy_source_3_v4"
-                          }
-                        ]
-                      },
-                      {
-                        "not": {
-                          "compare_string": [
-                            "1",
-                            {
-                              "var_val": "berserk_era_legacy_source_3_v5"
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "then": [
-              {
-                "run_eocs": "EOC_BERSERK_ECLIPSE_ERA_COUNT_NEARBY"
-              },
-              {
-                "if": {
-                  "and": [
-                    {
-                      "math": [
-                        "berserk_era_nearby_count < 8"
-                      ]
-                    },
-                    {
-                      "not": {
-                        "test_eoc": "EOC_BERSERK_APOSTLE_REGION_QUIET"
-                      }
-                    },
-                    {
-                      "not": {
-                        "test_eoc": "EOC_BERSERK_ECLIPSE_ERA_SCRIPTED_TARGET"
-                      }
-                    }
-                  ]
-                },
-                "then": {
-                  "run_eocs": {
-                    "context_val": "berserk_era_seed_eoc"
-                  }
-                }
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "condition": {
-      "not": {
-        "math": [
-          "berserk_godhand_defeated == 1"
-        ]
-      }
-    }
-  },
-  {
-    "type": "effect_on_condition",
     "id": "EOC_BERSERK_ECLIPSE_ERA_SCRIPTED_TARGET",
-    "//": "Only protects the target of world seeding. Existing monsters, the Brand and armor shadows remain independent.",
+    "//": "Protect every authored Berserk overmap terrain from background demons.",
     "condition": {
       "or": [
         {
-          "overmap_at_point": "berserk_first_hunt_lair",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_local_breach",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_godo_workshop",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_count_prison",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_count_hall",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_count_west_yard",
+          "overmap_at_point": "berserk_count_dungeon",
           "point": {
             "context_val": "berserk_era_neighbor"
           }
@@ -1002,7 +538,391 @@
           }
         },
         {
-          "overmap_at_point": "berserk_count_dungeon",
+          "overmap_at_point": "berserk_count_hall",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_count_prison",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_count_west_yard",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_cursed_oak",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_desecrated_chapel_nave",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_desecrated_chapel_reliquary",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_early_caravan",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_echo_cave_depth",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_echo_cave_entrance",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_echo_cave_gallery",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_echo_cave_passage",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_echo_cave_relic_chamber",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_approach",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_arrival",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_cache",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_ceremony",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_crossroads",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_feast",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_hunt",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_laststand",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_ravine",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_threshold",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_torn",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_apostol_traces",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_altar",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_descent",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_entry",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_gallery",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_procession",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_dungeon_warrens",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_approach",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_arrival",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_cache",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_ceremony",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_crossroads",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_feast",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_hunt",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_laststand",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_ravine",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_threshold",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_torn",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_expanded_traces",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_trial",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_eclipse_trial_flesh",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_first_hunt_lair",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_flora_garden",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_flora_manor",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_godo_loft",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_godo_roof",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_godo_workshop",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_approach",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_barracks",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_crucible",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_quarry",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_ramparts",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_grunbeld_ruins",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_local_breach",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_lost_expedition",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_road_camp",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_road_caravan",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_road_scout",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_rosine_cocoons",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_rosine_gully",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_rosine_nest",
+          "point": {
+            "context_val": "berserk_era_neighbor"
+          }
+        },
+        {
+          "overmap_at_point": "berserk_rosine_trail",
           "point": {
             "context_val": "berserk_era_neighbor"
           }
@@ -1027,78 +947,6 @@
         },
         {
           "overmap_at_point": "berserk_wyald_ring",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_rosine_trail",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_rosine_cocoons",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_rosine_gully",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_rosine_nest",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_approach",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_ramparts",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_quarry",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_barracks",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_ruins",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_grunbeld_crucible",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_flora_manor",
-          "point": {
-            "context_val": "berserk_era_neighbor"
-          }
-        },
-        {
-          "overmap_at_point": "berserk_flora_garden",
           "point": {
             "context_val": "berserk_era_neighbor"
           }

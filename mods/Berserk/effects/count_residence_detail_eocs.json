@@ -435,5 +435,63 @@
         "result": "f_berserk_count_breach_sealed"
       }
     ]
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "berserk_count_boss_gate_unlocked",
+    "terrain": [
+      {
+        "valid_terrain": [
+          "t_berserk_count_boss_gate_c"
+        ],
+        "result": "t_door_bar_o"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_COUNT_BOSS_GATE_OPEN",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        {
+          "math": [
+            "distance('u', _pos) <= 1"
+          ]
+        },
+        {
+          "map_terrain_id": "t_berserk_count_boss_gate_c",
+          "loc": {
+            "context_val": "pos"
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "u_has_item": "berserk_count_boss_key"
+        },
+        "then": [
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "berserk_count_boss_gate_unlocked",
+            "target_var": {
+              "context_val": "pos"
+            }
+          },
+          {
+            "u_message": "The Count’s key turns. The door to the lower hall opens.",
+            "type": "info",
+            "popup": false
+          }
+        ],
+        "else": {
+          "u_message": "The door is locked. Look for the key at the clerk’s desk.",
+          "type": "warning",
+          "popup": false
+        }
+      }
+    ]
   }
 ]

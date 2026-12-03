@@ -1680,8 +1680,18 @@
         ]
       },
       "else": {
-        "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
-        "type": "neutral"
+        "if": {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        "then": {
+          "u_message": "You turn the flesh over in your hand and refuse to eat it.",
+          "type": "warning",
+          "popup": false
+        },
+        "else": {
+          "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
+          "type": "neutral"
+        }
       }
     },
     "condition": {
@@ -1760,8 +1770,18 @@
         ]
       },
       "else": {
-        "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
-        "type": "neutral"
+        "if": {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        "then": {
+          "u_message": "You turn the flesh over in your hand and refuse to eat it.",
+          "type": "warning",
+          "popup": false
+        },
+        "else": {
+          "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
+          "type": "neutral"
+        }
       }
     },
     "condition": {
@@ -1840,8 +1860,18 @@
         ]
       },
       "else": {
-        "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
-        "type": "neutral"
+        "if": {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        "then": {
+          "u_message": "You turn the flesh over in your hand and refuse to eat it.",
+          "type": "warning",
+          "popup": false
+        },
+        "else": {
+          "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
+          "type": "neutral"
+        }
       }
     },
     "condition": {
@@ -1920,8 +1950,18 @@
         ]
       },
       "else": {
-        "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
-        "type": "neutral"
+        "if": {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        "then": {
+          "u_message": "You turn the flesh over in your hand and refuse to eat it.",
+          "type": "warning",
+          "popup": false
+        },
+        "else": {
+          "u_message": "The flesh remains in your hands. Your body cannot accept this path, or another change has already taken root.",
+          "type": "neutral"
+        }
       }
     },
     "condition": {

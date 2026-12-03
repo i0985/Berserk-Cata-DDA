@@ -44,5 +44,18 @@
       "berserk_eclipse_demons",
       "berserk_flora_attackers"
     ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "berserk_count_household",
+    "base_faction": "berserk_eclipse_demons",
+    "hate": [
+      "human",
+      "player",
+      "zombie"
+    ],
+    "friendly": [
+      "berserk_count_household"
+    ]
   }
 ]

@@ -728,6 +728,20 @@
               ]
             }
           ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_grunbeld == 1"
+              ]
+            }
+          ]
         }
       ]
     },

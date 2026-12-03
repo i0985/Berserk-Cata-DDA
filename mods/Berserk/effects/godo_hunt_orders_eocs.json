@@ -1,0 +1,303 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_ROAD_READY",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        {
+          "test_eoc": "EOC_BERSERK_FORGE_AFTER_ECLIPSE"
+        },
+        {
+          "test_eoc": "EOC_BERSERK_APOSTOL_HUMAN_ROUTE"
+        },
+        {
+          "math": [
+            "u_berserk_eclipse_rescue_state == 2"
+          ]
+        },
+        {
+          "math": [
+            "u_berserk_eclipse_trial_active != 1"
+          ]
+        }
+      ]
+    },
+    "effect": []
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_FIRST",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "u_berserk_first_hunt_done == 1"
+            ]
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_first = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_FIRST_HUNT_REQUEST"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_BREACH",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "u_berserk_breach_sealed == 1"
+            ]
+          }
+        },
+        {
+          "math": [
+            "u_berserk_first_hunt_done == 1"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_breach = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_BREACH"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_BREACH_LOCATE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_COUNT",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "berserk_hunt_count_state >= 4"
+            ]
+          }
+        },
+        {
+          "math": [
+            "u_berserk_breach_sealed == 1"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_count = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_COUNT"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_COUNT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_WYALD",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "berserk_hunt_wyald_state >= 4"
+            ]
+          }
+        },
+        {
+          "math": [
+            "berserk_hunt_count_state >= 4"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_wyald = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_WYALD"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_WYALD"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_ROSINE",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "berserk_hunt_rosine_state >= 4"
+            ]
+          }
+        },
+        {
+          "math": [
+            "berserk_hunt_wyald_state >= 4"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_rosine = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_ROSINE"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_ROSINE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_FLORA",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "u_berserk_flora_escaped == 1"
+            ]
+          }
+        },
+        {
+          "math": [
+            "berserk_hunt_rosine_state >= 4"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_flora = 1"
+        ]
+      },
+      {
+        "math": [
+          "u_berserk_flora_referral_heard = 1"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_FLORA"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_FLORA"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_GODO_HUNT_TAKE_GRUNBELD",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        {
+          "not": {
+            "math": [
+              "berserk_hunt_grunbeld_state >= 4"
+            ]
+          }
+        },
+        {
+          "math": [
+            "u_berserk_flora_escaped == 1"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_berserk_godo_road_grunbeld = 1"
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "test_eoc": "EOC_BERSERK_JOURNAL_VALID_GRUNBELD"
+          }
+        },
+        "then": [
+          {
+            "math": [
+              "u_berserk_grunbeld_search_after = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_grunbeld_retry_at = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_grunbeld_attempts02 = 0"
+            ]
+          }
+        ]
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LEARN_GRUNBELD"
+      },
+      {
+        "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_GRUNBELD"
+      }
+    ]
+  }
+]

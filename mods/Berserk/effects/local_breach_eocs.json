@@ -123,8 +123,29 @@
       }
     ],
     "condition": {
-      "math": [
-        "berserk_eclipse_era == 1"
+      "and": [
+        {
+          "math": [
+            "berserk_eclipse_era == 1"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_breach == 1"
+              ]
+            },
+            {
+              "u_has_mission": "MISSION_BERSERK_BREACH"
+            }
+          ]
+        }
       ]
     }
   },
@@ -362,7 +383,7 @@
         "run_eocs": "EOC_BERSERK_CAMPAIGN_GIVE_JOURNAL"
       },
       {
-        "u_message": "The ashen breach has closed. There is nothing else to examine here. Check your mission list for the next trails.",
+        "u_message": "The ashen breach has closed. The ground falls quiet.",
         "type": "good",
         "popup": false
       },
@@ -397,6 +418,16 @@
       },
       {
         "run_eocs": "EOC_BERSERK_REF_SYNC"
+      },
+      {
+        "if": {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        "then": {
+          "u_message": "Back to the forge. Godot may have heard about the next breach.",
+          "type": "info",
+          "popup": false
+        }
       }
     ],
     "false_effect": {

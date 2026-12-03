@@ -11,31 +11,52 @@
         {
           "and": [
             {
-              "math": [
-                "berserk_eclipse_era == 1"
+              "and": [
+                {
+                  "math": [
+                    "berserk_eclipse_era == 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "u_berserk_eclipse_trial_active != 1"
+                  ]
+                }
               ]
             },
             {
               "math": [
-                "u_berserk_eclipse_trial_active != 1"
+                "u_val('pos_z') == 0"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_berserk_first_hunt_done == 1"
+                  ]
+                },
+                {
+                  "test_eoc": "EOC_BERSERK_APOSTOL_CONTINUATION_READY"
+                }
               ]
             }
           ]
         },
         {
-          "math": [
-            "u_val('pos_z') == 0"
-          ]
-        },
-        {
           "or": [
             {
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
+            },
+            {
               "math": [
-                "u_berserk_first_hunt_done == 1"
+                "u_berserk_godo_road_count == 1"
               ]
             },
             {
-              "test_eoc": "EOC_BERSERK_APOSTOL_CONTINUATION_READY"
+              "u_has_mission": "MISSION_BERSERK_COUNT"
             }
           ]
         }
@@ -448,6 +469,16 @@
     "effect": [
       {
         "run_eocs": "EOC_BERSERK_COUNT_REGISTER_SEAL"
+      },
+      {
+        "if": {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        "then": {
+          "u_message": "Back to the forge. Godot may have heard about the next breach.",
+          "type": "info",
+          "popup": false
+        }
       }
     ]
   },

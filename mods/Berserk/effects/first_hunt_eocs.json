@@ -87,22 +87,45 @@
     "condition": {
       "and": [
         {
-          "math": [
-            "berserk_eclipse_era == 1"
+          "and": [
+            {
+              "math": [
+                "berserk_eclipse_era == 1"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_eclipse_rescue_state == 2"
+              ]
+            },
+            {
+              "math": [
+                "u_val('pos_z') == 0"
+              ]
+            },
+            {
+              "test_eoc": "EOC_BERSERK_APOSTOL_HUMAN_ROUTE"
+            }
           ]
         },
         {
-          "math": [
-            "u_berserk_eclipse_rescue_state == 2"
+          "or": [
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_first == 1"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_first_hunt_marked == 1"
+              ]
+            }
           ]
-        },
-        {
-          "math": [
-            "u_val('pos_z') == 0"
-          ]
-        },
-        {
-          "test_eoc": "EOC_BERSERK_APOSTOL_HUMAN_ROUTE"
         }
       ]
     },
@@ -577,7 +600,7 @@
         "run_eocs": "EOC_BERSERK_FIRST_HUNT_FINISH_MISSION"
       },
       {
-        "u_message": "Search the apostle’s remains and read the scorched scrap. If it is missing, examine the revealed ashen trail in the hollow.",
+        "u_message": "The apostle lies still. Search its body for the scorched scrap. If it is missing, inspect the trail in the hollow.",
         "type": "good",
         "popup": false
       },
@@ -586,6 +609,16 @@
       },
       {
         "run_eocs": "EOC_BERSERK_REF_SYNC"
+      },
+      {
+        "if": {
+          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+        },
+        "then": {
+          "u_message": "Back to the forge. Godot may have heard about the next breach.",
+          "type": "info",
+          "popup": false
+        }
       }
     ]
   },

@@ -59,72 +59,93 @@
         {
           "and": [
             {
+              "and": [
+                {
+                  "math": [
+                    "berserk_eclipse_era == 1"
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "math": [
+                        "u_berserk_eclipse_rescue_state == 2"
+                      ]
+                    },
+                    {
+                      "test_eoc": "EOC_BERSERK_APOSTOL_CONTINUATION_READY"
+                    }
+                  ]
+                },
+                {
+                  "math": [
+                    "u_berserk_eclipse_trial_active != 1"
+                  ]
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "test_eoc": "EOC_BERSERK_EARLY_HUNTS_CLOSED"
+                },
+                {
+                  "math": [
+                    "berserk_apostle_grunbeld_dead == 1"
+                  ]
+                }
+              ]
+            },
+            {
               "math": [
-                "berserk_eclipse_era == 1"
+                "u_val('pos_z') == 0"
+              ]
+            },
+            {
+              "math": [
+                "berserk_flora_stage != 2"
               ]
             },
             {
               "or": [
                 {
                   "math": [
-                    "u_berserk_eclipse_rescue_state == 2"
+                    "u_berserk_flora_escaped == 1"
                   ]
                 },
                 {
-                  "test_eoc": "EOC_BERSERK_APOSTOL_CONTINUATION_READY"
+                  "math": [
+                    "berserk_flora_siege_state >= 5"
+                  ]
+                },
+                {
+                  "math": [
+                    "berserk_flora_stage == 3"
+                  ]
+                },
+                {
+                  "math": [
+                    "berserk_hunt_grunbeld_site_registered == 1"
+                  ]
                 }
               ]
-            },
-            {
-              "math": [
-                "u_berserk_eclipse_trial_active != 1"
-              ]
             }
           ]
         },
         {
           "or": [
             {
-              "test_eoc": "EOC_BERSERK_EARLY_HUNTS_CLOSED"
+              "not": {
+                "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+              }
             },
             {
               "math": [
-                "berserk_apostle_grunbeld_dead == 1"
-              ]
-            }
-          ]
-        },
-        {
-          "math": [
-            "u_val('pos_z') == 0"
-          ]
-        },
-        {
-          "math": [
-            "berserk_flora_stage != 2"
-          ]
-        },
-        {
-          "or": [
-            {
-              "math": [
-                "u_berserk_flora_escaped == 1"
+                "u_berserk_godo_road_grunbeld == 1"
               ]
             },
             {
-              "math": [
-                "berserk_flora_siege_state >= 5"
-              ]
-            },
-            {
-              "math": [
-                "berserk_flora_stage == 3"
-              ]
-            },
-            {
-              "math": [
-                "berserk_hunt_grunbeld_site_registered == 1"
-              ]
+              "u_has_mission": "MISSION_BERSERK_GRUNBELD"
             }
           ]
         }
@@ -146,102 +167,22 @@
         ]
       },
       {
-        "math": [
-          "u_berserk_site_grunbeld_tries = 0"
-        ]
-      },
-      {
-        "if": {
-          "math": [
-            "u_berserk_site_grunbeld_locator_schema != 2"
-          ]
+        "u_location_variable": {
+          "context_val": "berserk_site_grunbeld_candidate"
         },
-        "then": [
-          {
-            "math": [
-              "u_berserk_site_grunbeld_tries = 0"
-            ]
-          },
-          {
-            "math": [
-              "u_berserk_site_grunbeld_locator_schema = 2"
-            ]
-          }
-        ]
-      },
-      {
-        "if": {
-          "or": [
-            {
-              "math": [
-                "u_berserk_site_grunbeld_placement_v31 != 1"
-              ]
-            },
-            {
-              "math": [
-                "has_var(u_berserk_site_grunbeld_search_origin) == 0"
-              ]
-            },
-            {
-              "math": [
-                "distance('u', u_berserk_site_grunbeld_search_origin) >= 24"
-              ]
-            }
-          ]
+        "target_params": {
+          "om_terrain": "berserk_grunbeld_crucible",
+          "random": true,
+          "z": 0,
+          "om_special": "berserk_grunbeld_stronghold_special",
+          "search_range": 150
         },
-        "then": [
-          {
-            "math": [
-              "u_berserk_site_grunbeld_tries = 0"
-            ]
-          },
-          {
-            "math": [
-              "u_berserk_site_grunbeld_placement_v31 = 1"
-            ]
-          },
-          {
-            "u_location_variable": {
-              "u_val": "berserk_site_grunbeld_search_origin"
-            }
-          }
-        ]
-      },
-      {
-        "if": {
-          "math": [
-            "u_berserk_site_grunbeld_tries < 2"
-          ]
-        },
-        "then": [
-          {
-            "math": [
-              "u_berserk_site_grunbeld_tries = u_berserk_site_grunbeld_tries + 1"
-            ]
-          },
-          {
-            "u_location_variable": {
-              "context_val": "berserk_site_grunbeld_candidate"
-            },
-            "target_params": {
-              "om_terrain": "berserk_grunbeld_crucible",
-              "random": true,
-              "min_distance": 0,
-              "z": 0,
-              "om_special": "berserk_grunbeld_stronghold_special",
-              "search_range": 128
-            },
-            "true_eocs": [
-              "EOC_BERSERK_SITE_GRUNBELD_VALIDATE"
-            ],
-            "false_eocs": [
-              "EOC_BERSERK_SITE_GRUNBELD_FAILED"
-            ]
-          }
+        "true_eocs": [
+          "EOC_BERSERK_SITE_GRUNBELD_VALIDATE"
         ],
-        "else": {
-          "run_eocs": "EOC_BERSERK_SITE_GRUNBELD_MESSAGE"
-        }
+        "false_eocs": [
+          "EOC_BERSERK_SITE_GRUNBELD_FAILED"
+        ]
       }
     ],
     "condition": {
@@ -1743,8 +1684,12 @@
         "run_eocs": "EOC_BERSERK_GRUNBELD_TAG_LOADED"
       },
       {
-        "u_run_monster_eocs": [ "EOC_BERSERK_GRUNBELD_TRANSFORM_RECOVERY" ],
-        "mtype_ids": [ "mon_berserk_grunbeld_dragon" ],
+        "u_run_monster_eocs": [
+          "EOC_BERSERK_GRUNBELD_TRANSFORM_RECOVERY"
+        ],
+        "mtype_ids": [
+          "mon_berserk_grunbeld_dragon"
+        ],
         "monster_range": 1000
       },
       {

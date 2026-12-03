@@ -120,7 +120,6 @@
         {
           "test_eoc": "EOC_BERSERK_GODO_AT_SMITH"
         },
-        "u_at_safe_space",
         {
           "math": [
             "u_berserk_godo_sparks_closed != 1"
@@ -146,6 +145,16 @@
             {
               "math": [
                 "u_berserk_godo_sword_delivered == 1"
+              ]
+            },
+            {
+              "and": [
+                {
+                  "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                },
+                {
+                  "test_eoc": "EOC_BERSERK_FORGE_BEFORE_ECLIPSE"
+                }
               ]
             }
           ]

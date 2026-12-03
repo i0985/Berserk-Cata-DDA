@@ -1,0 +1,21 @@
+[
+  {
+    "type": "scenario",
+    "id": "berserk_evacuee_after_eclipse",
+    "name": "Berserk: Evacuee after the Eclipse",
+    "points": 0,
+    "description": "You survived the first wave of panic and found shelter. The Eclipse has already passed: demons now roam the world alongside the undead. Your profession and supplies are yours to choose.",
+    "allowed_locs": [
+      "sloc_shelter_a",
+      "sloc_shelter_b",
+      "sloc_shelter_c"
+    ],
+    "start_name": "Evac Shelter",
+    "flags": [
+      "CITY_START"
+    ],
+    "eoc": [
+      "EOC_BERSERK_EVACUEE_AFTER_ECLIPSE"
+    ]
+  }
+]

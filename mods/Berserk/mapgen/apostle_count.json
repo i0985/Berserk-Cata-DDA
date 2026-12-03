@@ -98,36 +98,12 @@
           "unique_id": "BERSERK_COUNT_PRISONER"
         }
       ],
-      "set": [
+      "place_item": [
         {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 10,
-          "y": 14
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 17,
-          "y": 14
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 5,
-          "y": 17
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 11,
-          "y": 18
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
+          "item": "berserk_count_boss_key",
           "x": 18,
-          "y": 21
+          "y": 9,
+          "amount": 1
         }
       ]
     }
@@ -233,7 +209,7 @@
           "y": 12
         },
         {
-          "furn": "f_berserk_count_service_grate",
+          "furn": "f_berserk_count_service_grate_open",
           "x": 3,
           "y": 16
         },
@@ -266,32 +242,6 @@
           "furn": "f_rubble",
           "x": 20,
           "y": 6
-        }
-      ],
-      "set": [
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 7,
-          "y": 13
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 15,
-          "y": 13
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 12,
-          "y": 21
-        },
-        {
-          "point": "terrain",
-          "id": "t_door_bar_locked",
-          "x": 13,
-          "y": 21
         }
       ]
     }
@@ -495,11 +445,11 @@
         "#______________________#",
         "#______________________#",
         "#______________________#",
-        "#______________________#",
+        "#_______L_______L______#",
         "#_____##_________##____#",
         "#_____##_________##____#",
         "#______________________#",
-        "#______##########______#",
+        "############K###########",
         "#______________________#",
         "#______________________#",
         "#_______L___U__________#",
@@ -514,14 +464,25 @@
         {
           "monster": "mon_berserk_apostle_count",
           "x": 12,
-          "y": 18,
-          "one_or_none": true
+          "y": 11
         },
         {
           "monster": "mon_berserk_count_servant",
           "x": 4,
           "y": 4,
           "one_or_none": true
+        }
+      ],
+      "place_furniture": [
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 11,
+          "y": 19
+        },
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 13,
+          "y": 19
         }
       ]
     }
