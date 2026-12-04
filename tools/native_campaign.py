@@ -27,7 +27,8 @@ TESTS = {
         ("forge-marked", "early Guts has an active mission to the woodland forge"),
         ("rescue-pending", "normal rescue pending, safe arrival unconfirmed"),
         ("rescue-complete", "normal rescue pending, safe arrival confirmed"),
-        ("hollow-after-rescue", "normal rescue assigns the first hunt at a valid hollow"),
+        ("hollow-after-rescue", "first hunt is absent after rescue, before accepting Godo's order"),
+        ("hollow-after-godo", "Godo assigns the first hunt at a valid hollow"),
         ("flora-escaped", "active siege, outside boundary at 29 seconds"),
         ("flora-ruins", "escape complete, fire timer aged to 600 seconds"),
         ("breach-retry", "ashen seal commit on a tile without closed furniture"),
@@ -38,8 +39,10 @@ TESTS = {
         ("alternate-complete", "ordinary survivor, route 2 refusal, safe surface landing confirmed"),
     ),
     "late": (("late-start", "new world, late Guts, base STR/DEX 12/12"),
-             ("hollow-at-start", "late Guts starts with the first hunt at a valid hollow")),
-    "compact": (("compact-hollow", "the second placement variant assigns the first hunt"),),
+             ("hollow-at-start", "late Guts starts without the first hunt"),
+             ("late-hollow-after-godo", "Godo assigns late Guts the first hunt at a valid hollow")),
+    "compact": (("compact-before-godo", "late Guts has not yet accepted the first hunt"),
+                ("compact-hollow", "Godo's order assigns the first hunt using the second placement variant")),
 }
 
 
@@ -73,9 +76,17 @@ def target(name, terrain, special):
     }}
 
 
-def hollow_marked(label):
+def hollow_unassigned(label):
+    return probe(label, {"not": {"u_has_mission": HOLLOW[0]}},
+                 "u_berserk_godo_road_first != 1", "u_berserk_first_hunt_marked != 1",
+                 {"test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"})
+
+
+def hollow_marked(label, *conditions):
     return probe(label, {"u_has_mission": HOLLOW[0]}, "u_berserk_first_hunt_marked == 1",
-                 {"overmap_at_point": HOLLOW[1], "point": {"u_val": "berserk_first_hunt_location"}})
+                 "u_berserk_godo_road_first == 1",
+                 {"overmap_at_point": HOLLOW[1], "point": {"u_val": "berserk_first_hunt_location"}},
+                 *conditions)
 
 
 def suite():
@@ -95,7 +106,9 @@ def suite():
         probe("rescue-complete", "u_berserk_eclipse_rescue_state == 2",
               "u_berserk_eclipse_trial_active == 0", "u_berserk_hand_recipes_learned == 1",
               {"u_has_bionics": "bio_berserk_brand_of_sacrifice"}),
-        hollow_marked("hollow-after-rescue"),
+        hollow_unassigned("hollow-after-rescue"),
+        invoke("GODO_HUNT_TAKE_FIRST"),
+        hollow_marked("hollow-after-godo"),
         {"u_location_variable": location("berserk_flora_location")},
         {"u_location_variable": location("berserk_flora_center"), "x_adjust": -40},
         math("berserk_flora_treehouse_layout = 4"), math("berserk_flora_siege_state = 2"),
@@ -139,15 +152,19 @@ def late():
         probe("late-start", {"u_profession": "berserk"}, {"u_has_item": "true_guts_sword"},
               "u_val('strength') == 12", "u_val('dexterity') == 12", "berserk_eclipse_era == 1",
               "u_berserk_eclipse_rescue_state == 2", {"u_has_bionics": "bio_berserk_arm_cannon"}),
-        hollow_marked("hollow-at-start"),
+        hollow_unassigned("hollow-at-start"),
+        invoke("GODO_HUNT_TAKE_FIRST"),
+        hollow_marked("late-hollow-after-godo"),
     ]
 
 
 def compact():
     return [
-        math("berserk_eclipse_era = 1"), math("u_berserk_eclipse_rescue_state = 2"),
+        hollow_unassigned("compact-before-godo"),
+        # Skip the standard placement attempt, then accept Godo's actual order.
         math("u_berserk_first_hunt_placement_v34 = 1"), math("u_berserk_first_hunt_search_attempts = 1"),
-        invoke("FIRST_HUNT_REQUEST"), hollow_marked("compact-hollow"),
+        invoke("GODO_HUNT_TAKE_FIRST"),
+        hollow_marked("compact-hollow", "u_berserk_first_hunt_search_attempts == 2"),
     ]
 
 
@@ -195,7 +212,7 @@ def prepare(user, mode):
     probe_dir = user / "mods" / "BerserkCIProbe"
     probe_dir.mkdir()
     give_probe = [{"u_spawn_item": "berserk_ci_probe"}]
-    if mode == "late":
+    if mode in ("late", "compact"):
         give_probe.insert(0, {"u_spawn_item": "backpack", "force_equip": True, "suppress_message": True})
     test_effects = {"suite": suite, "alternate": alternate, "late": late, "compact": compact}
     records = [
@@ -351,7 +368,7 @@ def run_campaign(game, mode, seed):
         prepare(user, mode)
         terminal = Terminal(game, user, seed)
         try:
-            terminal.start({"alternate": "survivor", "compact": "survivor", "late": "late"}.get(mode, "early"))
+            terminal.start({"alternate": "survivor", "compact": "late", "late": "late"}.get(mode, "early"))
             if mode not in TESTS and "Safe: On" in terminal.screen_text():
                 terminal.send("!")  # Prevent safe mode from stopping the timed wait.
             terminal.use_probe()
