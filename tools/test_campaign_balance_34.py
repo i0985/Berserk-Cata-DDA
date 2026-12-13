@@ -106,10 +106,11 @@ class CampaignBalanceTests(unittest.TestCase):
     def test_first_hunt_shelter_can_be_closed_off_the_western_retreat(self):
         site = load("mapgen/first_hunt.json")[0]["object"]
         rows = site["rows"]
-        bundle = next(obj for obj in site["place_furniture"] if obj["furn"] == "f_berserk_location_hunt_shelter")
-        stash = bundle["x"], bundle["y"]
+        (stash,) = [(x, y) for y, row in enumerate(rows) for x, symbol in enumerate(row)
+                    if site["furniture"].get(symbol) == "f_berserk_location_hunt_shelter"]
+        terrain = site["terrain"]
         entrance = stash[0] - 1, stash[1]
-        self.assertEqual(site["terrain"][rows[entrance[1]][entrance[0]]], "t_door_o")
+        self.assertEqual(terrain[rows[entrance[1]][entrance[0]]], "t_door_o")
 
         interior = {stash}
         pending = deque(interior)
@@ -118,11 +119,11 @@ class CampaignBalanceTests(unittest.TestCase):
             for nx, ny in ((x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
                 if not (0 <= ny < len(rows) and 0 <= nx < len(rows[ny])):
                     self.fail("the shelter can be reached without using its door")
-                if (nx, ny) not in interior and rows[ny][nx] not in "#D":
+                if (nx, ny) not in interior and terrain[rows[ny][nx]] not in {"t_rock", "t_door_o"}:
                     interior.add((nx, ny))
                     pending.append((nx, ny))
         self.assertEqual(len(interior), 4)
-        self.assertTrue(all(rows[y][entrance[0] - 1] == "d" for y in range(11, 17)))
+        self.assertTrue(all(terrain[rows[y][entrance[0] - 1]] == "t_dirt" for y in range(11, 17)))
 
     def test_world_seeding_uses_target_not_the_entered_tile(self):
         condition = EOCS["EOC_BERSERK_ECLIPSE_ERA_SCRIPTED_TARGET"]["condition"]

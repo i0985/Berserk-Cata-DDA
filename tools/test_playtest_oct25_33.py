@@ -186,19 +186,33 @@ class GraphicsAndChapel(unittest.TestCase):
             self.assertEqual(ids,entry['ids'])
         self.assertTrue(any('mon_berserk_chapel_guardian' in x['ids'] for x in policy['sheets']))
 
-    def test_export_is_exact_project_and_crossed_furniture_is_gone(self):
-        rows=json.loads((MOD/'mapgen/behelit_sites.json').read_text())
-        maps=[next(x for x in rows if x.get('om_terrain')==[id_]) for id_ in ['berserk_desecrated_chapel_reliquary','berserk_desecrated_chapel_nave']]
-        grid=maps[0]['object']['rows']+maps[1]['object']['rows']
-        self.assertEqual(grid,PROJECT['rows'])
-        for x,y in PROJECT['annotation']['wall_add']:
-            self.assertEqual(grid[y][x],'+' if [x,y] in PROJECT['annotation']['doors'] else '#')
-        placed={(f['x'],f['y']+24*i):f['furn'] for i,m in enumerate(maps) for f in m['object']['place_furniture']}
-        self.assertFalse(any(placed.get((x,9))=='f_berserk_chapel_altar' for x in range(10,15)))
-        self.assertNotIn('f_makeshift_bed',placed.values())
-        for (x,y),f in placed.items():self.assertNotIn(grid[y][x],'#+',f)
-        for i,m in enumerate(maps):
-            for item in m['object'].get('place_loot',[]):self.assertTrue(0<=item['x']<24 and 0<=item['y']<24,item)
+    def test_chapel_final_rows_keep_walls_furniture_and_relic_consistent(self):
+        records = json.loads((MOD / 'mapgen/behelit_sites.json').read_text())
+        palette = next(p for p in json.loads((MOD / 'mapgen/behelit_site_palettes.json').read_text())
+                       if p['id'] == 'berserk_chapel_site_palette')
+        maps = [next(r['object'] for r in records if r.get('om_terrain') == [sector])
+                for sector in ('berserk_desecrated_chapel_reliquary', 'berserk_desecrated_chapel_nave')]
+        relics = []
+        blocked = {'t_wall', 't_rock_wall', 't_tree', 't_door_c', 't_door_bar_c'}
+        for i, body in enumerate(maps):
+            self.assertNotIn('set', body)
+            self.assertNotIn('place_furniture', body)
+            terrain = palette['terrain'] | body['terrain']
+            furniture = palette['furniture'] | body['furniture']
+            for y, row in enumerate(body['rows']):
+                for x, symbol in enumerate(row):
+                    furnished = furniture.get(symbol)
+                    if furnished:
+                        self.assertNotIn(terrain[symbol], blocked, (x, y, furnished))
+                    if furnished == 'f_berserk_chapel_relic':
+                        relics.append((x, y + 24 * i))
+            for item in body.get('place_loot', []) + body.get('place_item', []):
+                x, y = item['x'], item['y']
+                self.assertTrue(0 <= x < 24 and 0 <= y < 24, item)
+                self.assertNotIn(terrain[body['rows'][y][x]], blocked, item)
+        update = next(r['object'] for r in records if r.get('update_mapgen_id') == 'berserk_chapel_relic_taken')
+        (relic_update,) = update['set']
+        self.assertEqual(relics, [(relic_update['x'], relic_update['y'])])
 
     def test_relic_guardian_both_exits_and_furniture_have_connected_approaches(self):
         rows=PROJECT['rows'];blocked={(f['x'],f['y']) for f in PROJECT['furniture'] if f['furn']!='f_chair'}

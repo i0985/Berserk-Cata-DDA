@@ -41,10 +41,14 @@ class Discovery(unittest.TestCase):
      if (x,y)!=(0,0):self.assertEqual(parts[x,y,0]['locations'],['forest'])
  def test_paper_is_alone_on_a_real_table_instead_of_buried_under_forge_tools(self):
   m=next(o['object'] for o in load('mapgen/godo_workshop.json') if o.get('om_terrain')=='berserk_godo_workshop')
-  paper=next(x for x in m['place_item'] if x['item']=='berserk_forge_woodland_sketch')
-  self.assertEqual((paper['x'],paper['y'],paper['chance']),(10,17,100))
-  self.assertEqual([x['item'] for x in m['place_item'] if (x['x'],x['y'])==(10,17)],['berserk_forge_woodland_sketch'])
-  self.assertIn({'furn':'f_table','x':10,'y':17},m['place_furniture'])
+  (paper,) = [x for x in m['place_item'] if x['item']=='berserk_forge_woodland_sketch']
+  pos = paper['x'], paper['y']
+  self.assertEqual(paper.get('chance', 100), 100)
+  self.assertEqual(paper['amount'], 1)
+  self.assertEqual([item for item in m['place_item'] if (item['x'], item['y']) == pos], [paper])
+  symbol = m['rows'][pos[1]][pos[0]]
+  self.assertEqual(m['terrain'][symbol], 't_floor')
+  self.assertEqual(m['furniture'][symbol], 'f_table')
  def test_woodland_route_is_bounded_checks_real_success_and_keeps_previous_target(self):
   for k in ['OAK','CAVE']:
    o=EOCS[F+'FIND_'+k]['effect'];self.assertEqual(o['target_params']['search_range'],80);self.assertTrue(o['target_params']['random'])

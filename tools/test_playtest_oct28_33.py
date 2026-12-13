@@ -66,9 +66,15 @@ class Regression(unittest.TestCase):
    if o['type']=='overmap_special':
     self.assertEqual(o['locations'],['forest']);self.assertGreaterEqual(o['city_distance'][0],10);self.assertEqual(o['occurrences'],[4,100])
   for o in load('mapgen/road_stories.json'):
-   rows=o['object']['rows'];self.assertTrue(all(len(r)==24 for r in rows))
-   self.assertTrue(all(c in 'Tup' for c in rows[0]+rows[-1]))
-   self.assertTrue(all(r[0] in 'Tu' and r[-1] in 'Tu' for r in rows))
+   body = o['object']
+   rows = body['rows']
+   self.assertEqual(len(rows), 24)
+   self.assertTrue(all(len(row) == 24 for row in rows))
+   self.assertNotIn('set', body)
+   perimeter = rows[0] + rows[-1] + ''.join(row[0] + row[-1] for row in rows[1:-1])
+   natural_ground = {'t_tree', 't_tree_maple', 't_underbrush', 't_dirt', 't_grass'}
+   self.assertTrue(all(body['terrain'][symbol] in natural_ground for symbol in perimeter))
+   self.assertTrue(all(symbol not in body.get('furniture', {}) for symbol in perimeter))
  def test_forest_routes_have_one_saved_choice_and_one_mission(self):
   read=EOCS[P+'BEHELIT_LEAD_READ'];choice=read['effect'][1]['else'][0]
   self.assertEqual(choice['if'],{'math':['u_berserk_forge_behelit_choice == 0']})
