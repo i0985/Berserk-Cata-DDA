@@ -20,7 +20,8 @@ PACKAGES = ("Berserk", "Berserk_chibi_tileset")
 START_POPUPS = ("You begin after the Eclipse:", "The Skull Knight waits nearby.", "Achievement completed!")
 FORGE = ("MISSION_BERSERK_GODO", "berserk_godo_workshop")
 HOLLOW = ("MISSION_BERSERK_FIRST_HUNT", "berserk_first_hunt_lair")
-MISSION_TARGETS = {"suite": (FORGE, HOLLOW), "late": (HOLLOW,), "compact": (HOLLOW,)}
+COUNT = ("MISSION_BERSERK_COUNT", "berserk_count_hall")
+MISSION_TARGETS = {"suite": (FORGE, HOLLOW), "late": (HOLLOW,), "compact": (HOLLOW,), "count": (COUNT,)}
 TESTS = {
     "suite": (
         ("early-start", "new world, early Guts, base STR/DEX 10/10"),
@@ -43,6 +44,9 @@ TESTS = {
              ("late-hollow-after-godo", "Godo assigns late Guts the first hunt at a valid hollow")),
     "compact": (("compact-before-godo", "late Guts has not yet accepted the first hunt"),
                 ("compact-hollow", "Godo's order assigns the first hunt using the second placement variant")),
+    "count": (("count-before-godo", "sealed breach leaves a journal lead for late Guts"),
+              ("count-marked", "Godot's order locates the actual execution hall"),
+              ("count-back-at-forge", "avatar reached the generated forge")),
 }
 
 
@@ -168,6 +172,35 @@ def compact():
     ]
 
 
+def count():
+    marked = {"test_eoc": "EOC_BERSERK_JOURNAL_VALID_COUNT"}
+    return [{
+        "if": math("u_berserk_probe_count_prepared == 1"),
+        "then": [
+            invoke("GODO_HUNT_TAKE_COUNT"),
+            probe("count-reloaded", marked, {"u_has_mission": COUNT[0]},
+                  "distance(berserk_hunt_count_location, berserk_probe_count_target) == 0",
+                  "u_berserk_site_count_tries == 1"),
+        ],
+        "else": [
+            invoke("GODO_HUNT_TAKE_FIRST"),
+            math("u_berserk_first_hunt_done = 1"), invoke("GODO_HUNT_TAKE_BREACH"),
+            math("u_berserk_breach_sealed = 1"), math("berserk_hunt_first_breach_state = 4"),
+            invoke("JOURNAL_LEARN_NAMED"), invoke("JOURNAL_LOCATE_COUNT"),
+            probe("count-before-godo", {"not": {"u_has_mission": COUNT[0]}},
+                  {"test_eoc": "EOC_BERSERK_JOURNAL_RETURN_TO_GODO_FOR_COUNT"}),
+            invoke("GODO_HUNT_TAKE_COUNT"),
+            probe("count-marked", marked, {"u_has_mission": COUNT[0]},
+                  "u_berserk_site_count_tries == 1"),
+            {"copy_var": location("berserk_hunt_count_location"),
+             "target_var": location("berserk_probe_count_target")},
+            {"u_teleport": location("berserk_godo_location"), "force_safe": True},
+            probe("count-back-at-forge", {"u_at_om_location": FORGE[1]}),
+            math("u_berserk_probe_count_prepared = 1"),
+        ],
+    }]
+
+
 def benchmark(scene):
     position = location("probe_bench_position")
     effects = []
@@ -212,9 +245,9 @@ def prepare(user, mode):
     probe_dir = user / "mods" / "BerserkCIProbe"
     probe_dir.mkdir()
     give_probe = [{"u_spawn_item": "berserk_ci_probe"}]
-    if mode in ("late", "compact"):
+    if mode in ("late", "compact", "count"):
         give_probe.insert(0, {"u_spawn_item": "backpack", "force_equip": True, "suppress_message": True})
-    test_effects = {"suite": suite, "alternate": alternate, "late": late, "compact": compact}
+    test_effects = {"suite": suite, "alternate": alternate, "late": late, "compact": compact, "count": count}
     records = [
         {"type": "MOD_INFO", "id": "BerserkCIProbe", "name": "Berserk CI Probe",
          "description": "Isolated native test fixture", "category": "content", "dependencies": ["Berserk"]},
@@ -321,6 +354,13 @@ class Terminal:
         self.wait("campaign probe")
         self.send("\r")
 
+    def reload_saved_world(self):
+        # After saving, the main menu defaults to Load with the last world selected.
+        self.send("\r")
+        self.wait(f'Load character from "{WORLD}"')
+        self.send("\r")
+        self.wait("Wield:", 90, dismiss=START_POPUPS)
+
     def cpu_seconds(self):
         fields = Path(f"/proc/{self.child.pid}/stat").read_text().rsplit(")", 1)[1].split()
         return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
@@ -341,6 +381,7 @@ def read_save(path):
 def check_saved_targets(world, expected):
     # CDDA 0.I-1 stores surface tiles in layer 10 of each 180×180 overmap.
     missions = read_save(world / "master.gsav")["active_missions"]
+    targets = {}
     for mission_id, expected_terrain in expected:
         (mission,) = [entry for entry in missions if entry["type_id"] == mission_id]
         x, y, z = mission["target"]
@@ -355,10 +396,12 @@ def check_saved_targets(world, expected):
                 if terrain != expected_terrain:
                     raise RuntimeError(f"{mission_id} points to {terrain}, expected {expected_terrain}")
                 print(f"PASS saved-mission-target: {mission_id} -> {expected_terrain} at {(x, y, z)}", flush=True)
+                targets[mission_id] = (x, y, z)
                 break
             tile_index -= count
         else:
             raise RuntimeError(f"{mission_id} target is outside its saved overmap")
+    return targets
 
 
 def run_campaign(game, mode, seed):
@@ -368,7 +411,8 @@ def run_campaign(game, mode, seed):
         prepare(user, mode)
         terminal = Terminal(game, user, seed)
         try:
-            terminal.start({"alternate": "survivor", "compact": "late", "late": "late"}.get(mode, "early"))
+            terminal.start({"alternate": "survivor", "compact": "late", "late": "late",
+                            "count": "late"}.get(mode, "early"))
             if mode not in TESTS and "Safe: On" in terminal.screen_text():
                 terminal.send("!")  # Prevent safe mode from stopping the timed wait.
             terminal.use_probe()
@@ -382,7 +426,17 @@ def run_campaign(game, mode, seed):
                     terminal.send(" ")
                 if mode in MISSION_TARGETS:
                     terminal.save_and_quit()
-                    check_saved_targets(user / "save" / WORLD, MISSION_TARGETS[mode])
+                    world = user / "save" / WORLD
+                    targets = check_saved_targets(world, MISSION_TARGETS[mode])
+                    if mode == "count":
+                        terminal.reload_saved_world()
+                        terminal.use_probe()
+                        terminal.wait("PASS count-reloaded", 45)
+                        terminal.send(" ")
+                        terminal.save_and_quit()
+                        if check_saved_targets(world, (COUNT,)) != targets:
+                            raise RuntimeError("The Count's mission target changed after reload")
+                        print("PASS count-reloaded: Godot retains one mission at the same hall", flush=True)
             else:
                 if mode != "normal":
                     terminal.wait("PASS benchmark-" + mode, 75, width=125)

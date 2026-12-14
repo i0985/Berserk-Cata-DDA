@@ -71,33 +71,11 @@
       },
       {
         "if": {
-          "and": [
-            {
-              "math": [
-                "has_var(berserk_hunt_count_location)"
-              ]
-            },
-            {
-              "math": [
-                "berserk_hunt_count_state >= 1"
-              ]
-            }
-          ]
+          "test_eoc": "EOC_BERSERK_JOURNAL_VALID_COUNT"
         },
-        "then": [
-          {
-            "reveal_map": {
-              "global_val": "berserk_hunt_count_location"
-            },
-            "radius": 1
-          },
-          {
-            "run_eocs": "EOC_BERSERK_DIALOGUE_NOTICE_COUNT"
-          },
-          {
-            "run_eocs": "EOC_BERSERK_MISSIONS_SYNC"
-          }
-        ],
+        "then": {
+          "run_eocs": "EOC_BERSERK_COUNT_FOUND"
+        },
         "else": {
           "run_eocs": "EOC_BERSERK_COUNT_FIND"
         }
@@ -111,7 +89,7 @@
       {
         "if": {
           "math": [
-            "u_berserk_site_count_locator_schema != 2"
+            "u_berserk_site_count_locator_schema != 3"
           ]
         },
         "then": [
@@ -122,7 +100,7 @@
           },
           {
             "math": [
-              "u_berserk_site_count_locator_schema = 2"
+              "u_berserk_site_count_locator_schema = 3"
             ]
           }
         ]
@@ -132,17 +110,12 @@
           "or": [
             {
               "math": [
-                "u_berserk_site_count_placement_v31 != 1"
-              ]
-            },
-            {
-              "math": [
                 "has_var(u_berserk_site_count_search_origin) == 0"
               ]
             },
             {
               "math": [
-                "distance('u', u_berserk_site_count_search_origin) >= 24"
+                "distance('u', u_berserk_site_count_search_origin) >= 192"
               ]
             }
           ]
@@ -151,11 +124,6 @@
           {
             "math": [
               "u_berserk_site_count_tries = 0"
-            ]
-          },
-          {
-            "math": [
-              "u_berserk_site_count_placement_v31 = 1"
             ]
           },
           {
@@ -168,13 +136,13 @@
       {
         "if": {
           "math": [
-            "u_berserk_site_count_tries < 2"
+            "u_berserk_site_count_tries == 0"
           ]
         },
         "then": [
           {
             "math": [
-              "u_berserk_site_count_tries = u_berserk_site_count_tries + 1"
+              "u_berserk_site_count_tries = 1"
             ]
           },
           {
@@ -187,13 +155,13 @@
               "min_distance": 0,
               "z": 0,
               "om_special": "berserk_count_residence_special",
-              "search_range": 208
+              "search_range": 140
             },
             "true_eocs": [
               "EOC_BERSERK_SITE_COUNT_VALIDATE"
             ],
             "false_eocs": [
-              "EOC_BERSERK_SITE_COUNT_FAILED"
+              "EOC_BERSERK_SITE_COUNT_MESSAGE"
             ]
           }
         ],

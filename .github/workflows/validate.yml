@@ -51,6 +51,9 @@ jobs:
       - name: Check alternate return in a fresh world
         shell: bash
         run: python -u tools/native_campaign.py "$CDDA_ENGINE" --mode alternate 2>&1 | tee native-alternate.log
+      - name: Check the Count's mission target and reload
+        shell: bash
+        run: python -u tools/native_campaign.py "$CDDA_ENGINE" --mode count 2>&1 | tee native-count.log
       - name: Sample 100 turns in each scene
         if: github.event_name == 'workflow_dispatch'
         shell: bash

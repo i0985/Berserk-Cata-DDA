@@ -170,5 +170,27 @@
         "u_berserk_flora_fire_summary_seen != 1"
       ]
     }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BERSERK_JOURNAL_RETURN_TO_GODO_FOR_COUNT",
+    "condition": {
+      "and": [
+        {
+          "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+        },
+        {
+          "math": [
+            "u_berserk_godo_road_count != 1"
+          ]
+        },
+        {
+          "math": [
+            "berserk_hunt_count_state < 4"
+          ]
+        }
+      ]
+    },
+    "effect": []
   }
 ]

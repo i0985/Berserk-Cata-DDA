@@ -157,6 +157,18 @@
     "id": "EOC_BERSERK_GRUNBELD_FIND",
     "effect": [
       {
+        "if": {
+          "math": [
+            "has_var(u_berserk_grunbeld_area02) == 0"
+          ]
+        },
+        "then": {
+          "u_location_variable": {
+            "u_val": "berserk_grunbeld_area02"
+          }
+        }
+      },
+      {
         "math": [
           "u_berserk_grunbeld_retry_at = time('now') + time('30 minutes')"
         ]

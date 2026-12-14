@@ -264,32 +264,29 @@
     },
     "effect": [
       {
-        "math": [
-          "u_berserk_godo_road_grunbeld = 1"
-        ]
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_berserk_godo_road_grunbeld != 1"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_grunbeld_attempts02 == 0"
+              ]
+            }
+          ]
+        },
+        "then": {
+          "math": [
+            "u_berserk_grunbeld_search_after = 0"
+          ]
+        }
       },
       {
-        "if": {
-          "not": {
-            "test_eoc": "EOC_BERSERK_JOURNAL_VALID_GRUNBELD"
-          }
-        },
-        "then": [
-          {
-            "math": [
-              "u_berserk_grunbeld_search_after = 0"
-            ]
-          },
-          {
-            "math": [
-              "u_berserk_grunbeld_retry_at = 0"
-            ]
-          },
-          {
-            "math": [
-              "u_berserk_grunbeld_attempts02 = 0"
-            ]
-          }
+        "math": [
+          "u_berserk_godo_road_grunbeld = 1"
         ]
       },
       {
@@ -297,6 +294,44 @@
       },
       {
         "run_eocs": "EOC_BERSERK_JOURNAL_LOCATE_GRUNBELD"
+      },
+      {
+        "if": {
+          "not": {
+            "test_eoc": "EOC_BERSERK_JOURNAL_VALID_GRUNBELD"
+          }
+        },
+        "then": {
+          "if": {
+            "math": [
+              "u_berserk_grunbeld_attempts02 >= 3"
+            ]
+          },
+          "then": {
+            "u_message": "The local leads are exhausted. Travel at least 48 overmap tiles from where the search began and check the trail again.",
+            "type": "info",
+            "popup": false
+          },
+          "else": {
+            "if": {
+              "math": [
+                "time('now') < max(u_berserk_grunbeld_search_after, u_berserk_grunbeld_retry_at)"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_berserk_grunbeld_wait_minutes = ceil((max(u_berserk_grunbeld_search_after, u_berserk_grunbeld_retry_at) - time('now')) / 60)"
+                ]
+              },
+              {
+                "u_message": "The stronghold's location is still unknown. Wait before trying again. Minutes remaining: <context_val:berserk_grunbeld_wait_minutes>.",
+                "type": "info",
+                "popup": false
+              }
+            ]
+          }
+        }
       }
     ]
   }

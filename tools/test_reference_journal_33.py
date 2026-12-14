@@ -194,6 +194,20 @@ class Book:
 
 
 class ReferenceBook(unittest.TestCase):
+    def test_sealed_breach_shows_the_next_step_for_the_current_character(self):
+        book = Book()
+        book.values.update(u_berserk_breach_sealed=1, u_berserk_ref_breach_directions=1)
+        book.sync()
+        for topic in ('TALK_BERSERK_JOURNAL_PLACE_BREACH', 'TALK_BERSERK_JOURNAL_INFO_BREACH'):
+            book.guts = False
+            self.assertIn('Граф', book.line(topic))
+            self.assertNotIn('к Годо в кузню', book.line(topic))
+            book.guts = True
+            self.assertIn('к Годо в кузню', book.line(topic))
+            book.values['u_berserk_godo_road_count'] = 1
+            self.assertNotIn('к Годо в кузню', book.line(topic))
+            book.values['u_berserk_godo_road_count'] = 0
+
     def test_blank_book_has_only_close_and_no_spoilers(self):
         f = Book(); f.sync()
         self.assertEqual([r['topic'] for r in f.available('ROOT')], ['TALK_DONE'])

@@ -67,7 +67,7 @@
       0
     ],
     "rotate": false,
-    "//": "Story placement after the Eclipse only. Existing sites and coordinates are retained.",
+    "//": "Story placement on forest or clear ground. Keep one special ID for discovery and placement in existing worlds.",
     "overmaps": [
       {
         "point": [
@@ -77,7 +77,7 @@
         ],
         "overmap": "berserk_count_prison",
         "locations": [
-          "forest"
+          "wilderness"
         ]
       },
       {
@@ -88,7 +88,7 @@
         ],
         "overmap": "berserk_count_hall",
         "locations": [
-          "forest"
+          "wilderness"
         ]
       },
       {
@@ -99,7 +99,7 @@
         ],
         "overmap": "berserk_count_west_yard",
         "locations": [
-          "forest"
+          "wilderness"
         ]
       },
       {
@@ -110,7 +110,7 @@
         ],
         "overmap": "berserk_count_east_yard",
         "locations": [
-          "forest"
+          "wilderness"
         ]
       },
       {
@@ -130,7 +130,7 @@
       "SAFE_AT_WORLDGEN"
     ],
     "locations": [
-      "forest"
+      "wilderness"
     ],
     "spawns": {
       "group": "GROUP_BERSERK_STORY_PLACEMENT_BUFFER",
@@ -139,12 +139,12 @@
         0
       ],
       "radius": [
-        64,
-        64
+        32,
+        32
       ]
     },
     "city_distance": [
-      10,
+      8,
       -1
     ]
   }

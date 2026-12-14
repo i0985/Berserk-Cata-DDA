@@ -113,23 +113,6 @@
         }
       ],
       "else": {
-        "run_eocs": "EOC_BERSERK_SITE_COUNT_FAILED"
-      }
-    }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_BERSERK_SITE_COUNT_FAILED",
-    "effect": {
-      "if": {
-        "math": [
-          "u_berserk_site_count_tries < 2"
-        ]
-      },
-      "then": {
-        "run_eocs": "EOC_BERSERK_COUNT_FIND"
-      },
-      "else": {
         "run_eocs": "EOC_BERSERK_SITE_COUNT_MESSAGE"
       }
     }
@@ -302,7 +285,7 @@
     "type": "effect_on_condition",
     "id": "EOC_BERSERK_SITE_COUNT_MESSAGE",
     "effect": {
-      "u_message": "These directions do not yet reveal the road. The record has been kept.",
+      "u_message": "The Count's residence could not be located from here. Travel at least eight overmap tiles away, then ask for the directions again or check the trail in your journal.",
       "type": "info",
       "popup": false
     }
