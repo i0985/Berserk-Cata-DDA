@@ -19,6 +19,10 @@ MODS_DIR = ROOT / "mods"
 CONTENT_MOD_ID = "Berserk"
 GRAPHICS_MOD_ID = "Berserk_chibi_tileset"
 BASE_TILESET_IDS = ["UltimateCataclysm"]
+OVERMAP_TILESETS = {
+    "berserk_overmap_ultica.json": ("UltimateCataclysm", 1.0),
+    "berserk_overmap_larwick.json": ("Larwick Overmap", 0.5),
+}
 LOCALES = ("ru", "zh_CN")
 
 
@@ -639,6 +643,28 @@ def validate_tileset(
     return checked_sheets, checked_tiles
 
 
+def validate_overmap_sheet(
+    path: Path, sheets: list[dict[str, Any]], scale: float, terrain_ids: set[str]
+) -> dict[str, int]:
+    if len(sheets) != 1:
+        raise ValidationError(f"{path.name}: expected a single overmap atlas")
+    sheet = sheets[0]
+    if (sheet["sprite_width"], sheet["sprite_height"]) != (32, 32) or (
+        sheet.get("pixelscale", 1.0) != scale
+        or sheet["file"] != "tileset/berserk_overmap.png"
+    ):
+        raise ValidationError(f"{path.name}: incorrect overmap atlas or scale")
+    bindings = {}
+    for tile in sheet["tiles"]:
+        if not isinstance(tile["id"], str) or type(tile.get("fg")) is not int:
+            raise ValidationError(f"{path.name}: expected one sprite index per terrain ID")
+        bindings[tile["id"]] = tile["fg"]
+    if (bindings.keys() != terrain_ids or len(bindings) != len(sheet["tiles"])
+            or set(bindings.values()) != set(range(len(terrain_ids)))):
+        raise ValidationError(f"{path.name}: expected one frame per overmap terrain")
+    return bindings
+
+
 def validate_repository(root: Path = ROOT) -> dict[str, int]:
     global ROOT, MODS_DIR
     ROOT = root.resolve()
@@ -745,16 +771,36 @@ def validate_repository(root: Path = ROOT) -> dict[str, int]:
         authored_policy = read_json(ROOT / 'tools/fixtures/authored-common-sprites-2026-10-25.json')
         authored_defs = {x['definition'] for x in authored_policy['sheets']}
         bound_images: set[Path] = set()
+        overmap_bindings = {}
+        if mod_id == CONTENT_MOD_ID:
+            terrain_ids = {
+                obj["id"] for objects in objects_by_file.values() for obj in objects
+                if obj.get("type") == "overmap_terrain"
+            }
         for path, objects in objects_by_file.items():
             for entry in objects:
                 if entry.get("type") == "mod_tileset":
-                    sheets, tiles = validate_tileset(
-                        package, path, entry, (authored_policy['compatibility'] if mod_id == CONTENT_MOD_ID and path.name in authored_defs else expected), known_ids
-                    )
+                    compatibility = expected
+                    if mod_id == CONTENT_MOD_ID and path.name in authored_defs:
+                        compatibility = authored_policy["compatibility"]
+                    overmap = OVERMAP_TILESETS.get(path.name) if mod_id == CONTENT_MOD_ID else None
+                    if overmap:
+                        compatibility = [overmap[0]]
+                    sheets, tiles = validate_tileset(package, path, entry, compatibility, known_ids)
+                    if overmap:
+                        overmap_bindings[path.name] = validate_overmap_sheet(
+                            path, entry["tiles-new"], overmap[1], terrain_ids
+                        )
                     bound_images.update((package / sheet["file"]).resolve() for sheet in entry["tiles-new"])
                     tileset_count += 1
                     sheet_count += sheets
                     tile_count += tiles
+        if mod_id == CONTENT_MOD_ID:
+            if overmap_bindings.keys() != OVERMAP_TILESETS.keys():
+                raise ValidationError("Missing overmap tileset definition")
+            first = next(iter(overmap_bindings.values()))
+            if any(mapping != first for mapping in overmap_bindings.values()):
+                raise ValidationError("Overmap tilesets must use identical sprite indices")
         unbound = sorted(p.relative_to(package).as_posix() for p in package.rglob("*.png")
                          if p.resolve() not in bound_images)
         if unbound:

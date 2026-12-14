@@ -37,4 +37,6 @@ python tools/package_release.py
 
 ## Графика UltiCa
 
+Для глобальной карты включите графическое отображение и выберите UltiCa или Larwick Overmap в настройках карты. Основной мод содержит 73 тайла по 32 × 32 пикселя. Для Larwick Overmap игра уменьшает их до размера клетки 16 × 16.
+
 Авторы исходных спрайтов — участники UltiCa. Источники и лицензии приведены отдельно для [слоёв мутаций](docs/apostol-native-overlays-attribution.md) и [мебели](docs/flora-native-furniture-2026-11-02.md).
