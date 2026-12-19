@@ -1,0 +1,766 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "tileset/berserk_sites.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "t_berserk_eclipse_open_flesh",
+            "fg": [
+              {
+                "sprite": 76,
+                "weight": 1
+              },
+              {
+                "sprite": 77,
+                "weight": 1
+              },
+              {
+                "sprite": 78,
+                "weight": 1
+              },
+              {
+                "sprite": 79,
+                "weight": 1
+              },
+              {
+                "sprite": 80,
+                "weight": 1
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_luminous_flesh",
+            "fg": [
+              {
+                "sprite": 76,
+                "weight": 1
+              },
+              {
+                "sprite": 77,
+                "weight": 1
+              },
+              {
+                "sprite": 78,
+                "weight": 1
+              },
+              {
+                "sprite": 79,
+                "weight": 1
+              },
+              {
+                "sprite": 80,
+                "weight": 1
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_trampled_flesh",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_ashen_flesh",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_breach_ash",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_sinew_ground",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_dim_vein",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_pulsing_vein",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_vein_north",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_vein_feast",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_vein_ceremony",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_open_chasm",
+            "fg": 4,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_body_heap_low",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_body_heap_high",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_bone_spur",
+            "fg": 6,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_one",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_two",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_three",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_apostol_circle",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_ceremony_warning",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_ceremony_warned",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_cart_wreck",
+            "fg": 9,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_supply_wreck",
+            "fg": 9,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_escape_rift",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_breach",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_breach",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_breach",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_return_seal",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_breach_sealed",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_breach_sealed",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_breach_sealed",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_living_roots",
+            "fg": 12,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_flora_living_wall",
+            "fg": 13,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_armor_stand",
+            "fg": 14,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_manuscript",
+            "fg": 75,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_scene",
+            "fg": 75,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon_sealed",
+            "fg": 21,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon_inhabited",
+            "fg": 22,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon_watchful",
+            "fg": 23,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon_waking",
+            "fg": 24,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon",
+            "fg": 25,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_cocoon_destroyed",
+            "fg": 26,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_shell_material",
+            "fg": 27,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_shell_material_empty",
+            "fg": 27,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_missing_trace",
+            "fg": 28,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_root_wall",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_low_roots",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_visitor_remains",
+            "fg": 38,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_echo_cave_glow",
+            "fg": 39,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_claw_marks",
+            "fg": 42,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_altar",
+            "fg": 43,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_scene",
+            "fg": 46,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_stone_pillar",
+            "fg": 47,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_torn_canvas",
+            "fg": 48,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_scene",
+            "fg": 49,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_hunt_hollow",
+            "fg": 52,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_hunt_victims",
+            "fg": 53,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_hunt_obscured_trail",
+            "fg": 54,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_hunt_revealed_trail",
+            "fg": 55,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_breach_wound",
+            "fg": 56,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_open_breach",
+            "fg": 56,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_breach_scar",
+            "fg": 57,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_sealed_breach",
+            "fg": 57,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_breach_failed_line",
+            "fg": 58,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_count_breach",
+            "fg": 59,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_count_breach_sealed",
+            "fg": 60,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_count_execution_record",
+            "fg": 61,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_count_property",
+            "fg": 62,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_wagon_wreck",
+            "fg": 63,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_charge_obstacle",
+            "fg": 64,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_punishment_post",
+            "fg": 65,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_scene",
+            "fg": 66,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_wagon_wreck",
+            "fg": 67,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_broken_mantlet",
+            "fg": 68,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_quarry_hoist",
+            "fg": 69,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_scene",
+            "fg": 70,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_caravan",
+            "fg": 71,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_scout",
+            "fg": 72,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_scout_bundle",
+            "fg": 72,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_camp",
+            "fg": 73,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_shelter_ward",
+            "fg": 74,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_relic_empty",
+            "fg": 36,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_relic",
+            "fg": 37,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_relic_empty",
+            "fg": 40,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_relic",
+            "fg": 41,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_relic_empty",
+            "fg": 44,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_relic",
+            "fg": 45,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_relic_empty",
+            "fg": 50,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_relic",
+            "fg": 51,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_nw",
+            "fg": 29,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_n",
+            "fg": 31,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_ne",
+            "fg": 33,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_w",
+            "fg": 30,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_great_trunk",
+            "fg": 32,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_e",
+            "fg": 34,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_sw",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_trunk_se",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_a1",
+            "fg": 15,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_b1",
+            "fg": 17,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_c1",
+            "fg": 19,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_a2",
+            "fg": 16,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_b2",
+            "fg": 18,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk_c2",
+            "fg": 20,
+            "rotates": false,
+            "bg": 35
+          },
+          {
+            "id": "t_berserk_rosine_giant_trunk",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_rosine_root_screen",
+            "fg": 35,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00000010",
+            "fg": 81,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00001000",
+            "fg": 82,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00001000_1",
+            "fg": 83,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00001000_2",
+            "fg": 84,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00001000_3",
+            "fg": 85,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00001010",
+            "fg": 86,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00010000",
+            "fg": 87,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00010000_1",
+            "fg": 88,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00010000_2",
+            "fg": 89,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00010000_3",
+            "fg": 90,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_00010010",
+            "fg": 91,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_01001000",
+            "fg": 92,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_01010000",
+            "fg": 93,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_01011000",
+            "fg": 94,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_bark_10100000",
+            "fg": 95,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_heart",
+            "fg": 96,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00000001",
+            "fg": 97,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00000010",
+            "fg": 98,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00000100",
+            "fg": 99,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00001000",
+            "fg": 100,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00001000_1",
+            "fg": 101,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00001000_2",
+            "fg": 102,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00001000_3",
+            "fg": 103,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00001010",
+            "fg": 104,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00010000",
+            "fg": 105,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00010000_1",
+            "fg": 106,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00010000_2",
+            "fg": 107,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00010000_3",
+            "fg": 108,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00010010",
+            "fg": 109,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_00100000",
+            "fg": 110,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_01000000",
+            "fg": 111,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_01001000",
+            "fg": 112,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_01010000",
+            "fg": 113,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk_rim_10000000",
+            "fg": 114,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_spiritual_trunk",
+            "fg": 96,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]
