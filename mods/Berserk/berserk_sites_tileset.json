@@ -64,22 +64,90 @@
           },
           {
             "id": "t_berserk_eclipse_trampled_flesh",
-            "fg": 0,
+            "fg": [
+              {
+                "sprite": 0,
+                "weight": 1
+              },
+              {
+                "sprite": 115,
+                "weight": 1
+              },
+              {
+                "sprite": 116,
+                "weight": 1
+              },
+              {
+                "sprite": 117,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "t_berserk_eclipse_ashen_flesh",
-            "fg": 1,
+            "fg": [
+              {
+                "sprite": 138,
+                "weight": 1
+              },
+              {
+                "sprite": 139,
+                "weight": 1
+              },
+              {
+                "sprite": 140,
+                "weight": 1
+              },
+              {
+                "sprite": 141,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "t_berserk_breach_ash",
-            "fg": 1,
+            "fg": [
+              {
+                "sprite": 1,
+                "weight": 1
+              },
+              {
+                "sprite": 118,
+                "weight": 1
+              },
+              {
+                "sprite": 119,
+                "weight": 1
+              },
+              {
+                "sprite": 120,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "t_berserk_eclipse_sinew_ground",
-            "fg": 2,
+            "fg": [
+              {
+                "sprite": 2,
+                "weight": 1
+              },
+              {
+                "sprite": 121,
+                "weight": 1
+              },
+              {
+                "sprite": 122,
+                "weight": 1
+              },
+              {
+                "sprite": 123,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -114,12 +182,21 @@
           },
           {
             "id": "f_berserk_eclipse_body_heap_low",
-            "fg": 5,
+            "fg": [
+              {
+                "sprite": 5,
+                "weight": 1
+              },
+              {
+                "sprite": 152,
+                "weight": 3
+              }
+            ],
             "rotates": false
           },
           {
             "id": "f_berserk_eclipse_body_heap_high",
-            "fg": 5,
+            "fg": 153,
             "rotates": false
           },
           {
@@ -210,13 +287,57 @@
           {
             "id": "t_berserk_flora_living_roots",
             "fg": 12,
-            "rotates": false,
-            "bg": 35
+            "rotates": false
           },
           {
             "id": "t_berserk_flora_living_wall",
-            "fg": 13,
-            "rotates": false
+            "fg": 137,
+            "rotates": true,
+            "multitile": true,
+            "additional_tiles": [
+              {
+                "id": "center",
+                "fg": 124
+              },
+              {
+                "id": "corner",
+                "fg": [
+                  126,
+                  128,
+                  127,
+                  125
+                ]
+              },
+              {
+                "id": "t_connection",
+                "fg": [
+                  134,
+                  136,
+                  135,
+                  133
+                ]
+              },
+              {
+                "id": "edge",
+                "fg": [
+                  31,
+                  13
+                ]
+              },
+              {
+                "id": "end_piece",
+                "fg": [
+                  130,
+                  132,
+                  131,
+                  129
+                ]
+              },
+              {
+                "id": "unconnected",
+                "fg": 137
+              }
+            ]
           },
           {
             "id": "f_berserk_flora_armor_stand",
@@ -280,12 +401,38 @@
           },
           {
             "id": "f_berserk_oak_root_wall",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "f_berserk_oak_low_roots",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -319,18 +466,30 @@
             "rotates": false
           },
           {
-            "id": "f_berserk_expedition_torn_canvas",
-            "fg": 48,
-            "rotates": false
-          },
-          {
             "id": "f_berserk_expedition_scene",
             "fg": 49,
             "rotates": false
           },
           {
             "id": "t_berserk_hunt_hollow",
-            "fg": 52,
+            "fg": [
+              {
+                "sprite": 52,
+                "weight": 1
+              },
+              {
+                "sprite": 144,
+                "weight": 1
+              },
+              {
+                "sprite": 145,
+                "weight": 1
+              },
+              {
+                "sprite": 48,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -445,7 +604,7 @@
           },
           {
             "id": "f_berserk_road_scout_bundle",
-            "fg": 72,
+            "fg": 148,
             "rotates": false
           },
           {
@@ -504,11 +663,6 @@
             "rotates": false
           },
           {
-            "id": "f_berserk_oak_trunk_n",
-            "fg": 31,
-            "rotates": false
-          },
-          {
             "id": "f_berserk_oak_trunk_ne",
             "fg": 33,
             "rotates": false
@@ -530,12 +684,38 @@
           },
           {
             "id": "f_berserk_oak_trunk_sw",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "f_berserk_oak_trunk_se",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -576,12 +756,38 @@
           },
           {
             "id": "t_berserk_rosine_giant_trunk",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
             "id": "t_berserk_rosine_root_screen",
-            "fg": 35,
+            "fg": [
+              {
+                "sprite": 35,
+                "weight": 1
+              },
+              {
+                "sprite": 142,
+                "weight": 1
+              },
+              {
+                "sprite": 143,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -757,6 +963,1519 @@
           {
             "id": "t_berserk_flora_spiritual_trunk",
             "fg": 96,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_caravan_provisions",
+            "fg": 146,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_caravan_iron",
+            "fg": 147,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_scout_pack",
+            "fg": 149,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_camp_bed",
+            "fg": 150,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_road_camp_blanket",
+            "fg": 151,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_face_boundary",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 154,
+                "weight": 1
+              },
+              {
+                "sprite": 195,
+                "weight": 1
+              },
+              {
+                "sprite": 196,
+                "weight": 1
+              },
+              {
+                "sprite": 197,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "t_berserk_eclipse_body_boundary",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 155,
+                "weight": 1
+              },
+              {
+                "sprite": 198,
+                "weight": 1
+              },
+              {
+                "sprite": 199,
+                "weight": 1
+              },
+              {
+                "sprite": 200,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "f_berserk_eclipse_shortcut_block",
+            "rotates": false,
+            "fg": 156
+          },
+          {
+            "id": "f_berserk_eclipse_shortcut_opened",
+            "rotates": false,
+            "fg": 157
+          },
+          {
+            "id": "f_berserk_eclipse_judeau_remains",
+            "rotates": false,
+            "fg": 158
+          },
+          {
+            "id": "f_berserk_eclipse_pippin_remains",
+            "rotates": false,
+            "fg": 159
+          },
+          {
+            "id": "f_berserk_eclipse_corkus_remains",
+            "rotates": false,
+            "fg": 160
+          },
+          {
+            "id": "f_berserk_eclipse_gaston_remains",
+            "rotates": false,
+            "fg": 161
+          },
+          {
+            "id": "t_berserk_flora_charred_trunk",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 162,
+                "weight": 1
+              },
+              {
+                "sprite": 201,
+                "weight": 1
+              },
+              {
+                "sprite": 202,
+                "weight": 1
+              },
+              {
+                "sprite": 203,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "t_berserk_flora_charred_roots",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 163,
+                "weight": 1
+              },
+              {
+                "sprite": 204,
+                "weight": 1
+              },
+              {
+                "sprite": 205,
+                "weight": 1
+              },
+              {
+                "sprite": 206,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "t_berserk_flora_charred_timber",
+            "rotates": true,
+            "fg": 164,
+            "multitile": true,
+            "additional_tiles": [
+              {
+                "id": "center",
+                "fg": 180
+              },
+              {
+                "id": "corner",
+                "fg": [
+                  182,
+                  184,
+                  183,
+                  181
+                ]
+              },
+              {
+                "id": "t_connection",
+                "fg": [
+                  192,
+                  194,
+                  193,
+                  191
+                ]
+              },
+              {
+                "id": "edge",
+                "fg": [
+                  186,
+                  185
+                ]
+              },
+              {
+                "id": "end_piece",
+                "fg": [
+                  188,
+                  190,
+                  189,
+                  187
+                ]
+              },
+              {
+                "id": "unconnected",
+                "fg": 164
+              }
+            ]
+          },
+          {
+            "id": "t_berserk_flora_scorched_root_path",
+            "rotates": false,
+            "fg": 165
+          },
+          {
+            "id": "t_berserk_flora_ash_floor",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 166,
+                "weight": 1
+              },
+              {
+                "sprite": 207,
+                "weight": 1
+              },
+              {
+                "sprite": 208,
+                "weight": 1
+              },
+              {
+                "sprite": 209,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "f_berserk_flora_fallen_bough",
+            "rotates": false,
+            "fg": 167
+          },
+          {
+            "id": "f_berserk_flora_charred_bedroom",
+            "rotates": false,
+            "fg": 168
+          },
+          {
+            "id": "f_berserk_flora_charred_books",
+            "rotates": false,
+            "fg": 169
+          },
+          {
+            "id": "f_berserk_flora_held_embers",
+            "rotates": false,
+            "fg": 170
+          },
+          {
+            "id": "f_berserk_flora_ruined_ward",
+            "rotates": false,
+            "fg": 171
+          },
+          {
+            "id": "t_berserk_count_boss_gate_c",
+            "rotates": false,
+            "fg": 172
+          },
+          {
+            "id": "f_berserk_count_notice",
+            "rotates": false,
+            "fg": 173
+          },
+          {
+            "id": "f_berserk_location_count_clerk",
+            "rotates": false,
+            "fg": 174
+          },
+          {
+            "id": "f_berserk_location_count_physician",
+            "rotates": false,
+            "fg": 175
+          },
+          {
+            "id": "f_berserk_location_count_family",
+            "rotates": false,
+            "fg": 176
+          },
+          {
+            "id": "f_berserk_location_count_pantry",
+            "rotates": false,
+            "fg": 177
+          },
+          {
+            "id": "f_berserk_location_count_armory",
+            "rotates": false,
+            "fg": 178
+          },
+          {
+            "id": "f_berserk_location_count_property_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "f_berserk_location_count_clerk_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "f_berserk_location_count_physician_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "f_berserk_location_count_pantry_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "f_berserk_location_count_armory_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "f_berserk_location_count_family_empty",
+            "rotates": false,
+            "fg": 179
+          },
+          {
+            "id": "t_berserk_eclipse_ridge",
+            "rotates": false,
+            "fg": [
+              {
+                "sprite": 210,
+                "weight": 1
+              },
+              {
+                "sprite": 220,
+                "weight": 1
+              },
+              {
+                "sprite": 221,
+                "weight": 1
+              },
+              {
+                "sprite": 222,
+                "weight": 1
+              },
+              {
+                "sprite": 223,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "f_berserk_eclipse_braided_flesh",
+            "rotates": false,
+            "fg": 211
+          },
+          {
+            "id": "f_berserk_eclipse_torn_shield",
+            "rotates": false,
+            "fg": 212
+          },
+          {
+            "id": "f_berserk_eclipse_congealed_vein",
+            "rotates": false,
+            "fg": 213
+          },
+          {
+            "id": "f_berserk_eclipse_shield_barricade",
+            "rotates": false,
+            "fg": 214
+          },
+          {
+            "id": "f_berserk_eclipse_cart_tally",
+            "rotates": false,
+            "fg": 215
+          },
+          {
+            "id": "f_berserk_eclipse_held_gap",
+            "rotates": false,
+            "fg": 216
+          },
+          {
+            "id": "f_berserk_eclipse_last_retreat",
+            "rotates": false,
+            "fg": 217
+          },
+          {
+            "id": "f_berserk_eclipse_arrival_scar",
+            "rotates": false,
+            "fg": 218
+          },
+          {
+            "id": "f_berserk_eclipse_final_warning",
+            "rotates": false,
+            "fg": 219
+          },
+          {
+            "id": "t_berserk_eclipse_bruised_flesh",
+            "fg": [
+              {
+                "sprite": 224,
+                "weight": 1
+              },
+              {
+                "sprite": 239,
+                "weight": 1
+              },
+              {
+                "sprite": 240,
+                "weight": 1
+              },
+              {
+                "sprite": 241,
+                "weight": 1
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_chasm_lip",
+            "fg": 225,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_godhand_presence",
+            "fg": 226,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_cover_open",
+            "fg": 227,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_eclipse_cover_closed",
+            "fg": 228,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_side_hunter",
+            "fg": 229,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_side_hunter_spent",
+            "fg": 230,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_cache_one",
+            "fg": 231,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_cache_one_spent",
+            "fg": 232,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_shortcut_edge",
+            "fg": 233,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_broken_crossing",
+            "fg": 234,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_chase_scene",
+            "fg": 235,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_scene",
+            "fg": 236,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_one_spent",
+            "fg": 237,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_cache_two",
+            "fg": 238,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_cache_two_spent",
+            "fg": 242,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_two_spent",
+            "fg": 243,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_eclipse_feast_three_spent",
+            "fg": 244,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_siege_orders",
+            "fg": 245,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_garrison_roll",
+            "fg": 246,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_quarry_note",
+            "fg": 247,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_soldier_letter",
+            "fg": 248,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_dresser_note",
+            "fg": 249,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_smith_note",
+            "fg": 250,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_inner_warning",
+            "fg": 251,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_last_warning",
+            "fg": 252,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_anvil_stump",
+            "fg": 253,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_quarry_rope",
+            "fg": 254,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_standard_keepsake",
+            "fg": 255,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_record",
+            "fg": 256,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_broken_support",
+            "fg": 257,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_return_brace",
+            "fg": 258,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_return_marks",
+            "fg": 259,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_return_release",
+            "fg": 260,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_return_release_opened",
+            "fg": 261,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_cave_lamp",
+            "fg": 262,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_cave_lamp_empty",
+            "fg": 263,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_cave_scout",
+            "fg": 264,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_cave_scout_empty",
+            "fg": 265,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_noisemaker",
+            "fg": 266,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_noisemaker_armed",
+            "fg": 267,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_record",
+            "fg": 268,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_record_v2",
+            "fg": 268,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_record_v3",
+            "fg": 268,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_count_family_door",
+            "fg": 269,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_record",
+            "fg": 270,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_sample_diagram",
+            "fg": 271,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_first_hunt_scene",
+            "fg": 272,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_garden_arch",
+            "fg": 273,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_rain_basin",
+            "fg": 274,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_reading_lamp",
+            "fg": 275,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_treehouse_threshold",
+            "fg": 276,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_treehouse_threshold_v2",
+            "fg": 276,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_treehouse_threshold_v3",
+            "fg": 276,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_treehouse_threshold_v4",
+            "fg": 276,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_ward",
+            "fg": 277,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_hunt_arena_tracks",
+            "fg": 278,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_hunt_warning",
+            "fg": 279,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_hunt_reward",
+            "fg": 280,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_hunt_reward_empty",
+            "fg": 281,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_hunt_shelter",
+            "fg": 282,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_hunt_shelter_empty",
+            "fg": 283,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_medieval_bundle",
+            "fg": 284,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_medieval_bundle_empty",
+            "fg": 285,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_camp",
+            "fg": 286,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_camp_empty",
+            "fg": 287,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_cart",
+            "fg": 288,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_cart_empty",
+            "fg": 289,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_ward",
+            "fg": 290,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_oak_ward_empty",
+            "fg": 291,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_cart_tracks",
+            "fg": 292,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_keepsake",
+            "fg": 293,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_keepsake_empty",
+            "fg": 294,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_travelers",
+            "fg": 295,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_travelers_empty",
+            "fg": 296,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_waycamp",
+            "fg": 297,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_rosine_waycamp_empty",
+            "fg": 298,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_nest_warning",
+            "fg": 299,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_record",
+            "fg": 300,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_scene",
+            "fg": 301,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_prisoner_trace",
+            "fg": 302,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_record",
+            "fg": 303,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_ring_warning",
+            "fg": 304,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_apostol_threshold",
+            "fg": 305,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_breach_scene",
+            "fg": 306,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_campaign_palisade",
+            "fg": 307,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_cage_gate",
+            "fg": 308,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_cage_gate_open",
+            "fg": 309,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_noisemaker",
+            "fg": 310,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_noisemaker",
+            "fg": 310,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_noisemaker_armed",
+            "fg": 311,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_oak_noisemaker_armed",
+            "fg": 312,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_apostol_presence_conrad",
+            "fg": 313,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_apostol_presence_femto",
+            "fg": 314,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_apostol_presence_slan",
+            "fg": 315,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_apostol_presence_ubik",
+            "fg": 316,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_apostol_presence_void",
+            "fg": 317,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_breach_beam_end",
+            "fg": 318,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_breach_beam_moved",
+            "fg": 319,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_breach_fallen_beam",
+            "fg": 320,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_breach_defenders",
+            "fg": 321,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_breach_defenders_empty",
+            "fg": 322,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_campaign_bedding",
+            "fg": 323,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_campaign_mat",
+            "fg": 324,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_noisemaker",
+            "fg": 325,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_noisemaker_armed",
+            "fg": 326,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_cave_rockfall_spent",
+            "fg": 327,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_cave_scree",
+            "fg": [
+              {
+                "sprite": 328,
+                "weight": 4
+              },
+              {
+                "sprite": 329,
+                "weight": 3
+              },
+              {
+                "sprite": 330,
+                "weight": 3
+              },
+              {
+                "sprite": 331,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_chapel_vigil",
+            "fg": 332,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_chapel_aid",
+            "fg": 333,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_chapel_aid_empty",
+            "fg": 334,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_chapel_pantry",
+            "fg": 335,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_chapel_pantry_empty",
+            "fg": 336,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_expedition_approach_note",
+            "fg": 337,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_expedition_medical",
+            "fg": 338,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_expedition_medical_empty",
+            "fg": 339,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_expedition_tools",
+            "fg": 340,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_expedition_tools_empty",
+            "fg": 341,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_lost",
+            "fg": 342,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_pantry",
+            "fg": 343,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_pantry_empty",
+            "fg": 344,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_ward",
+            "fg": 345,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_ward_empty",
+            "fg": 346,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_workshop",
+            "fg": 347,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_aid_workshop_empty",
+            "fg": 348,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_banked_hearth",
+            "fg": 349,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_charred_archive",
+            "fg": 350,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_charred_fittings",
+            "fg": 351,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_drying_herbs",
+            "fg": 352,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_gallery_record",
+            "fg": 353,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_garden_record",
+            "fg": 354,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_guest_record",
+            "fg": 355,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_herb_bed",
+            "fg": 356,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_house_rules",
+            "fg": 357,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_linen_armchair",
+            "fg": 358,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_linen_bed",
+            "fg": 359,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_low_table",
+            "fg": 360,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_manuscript_taken",
+            "fg": 361,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_pegged_table",
+            "fg": 362,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_root_niche",
+            "fg": 363,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_ruin_keepsake",
+            "fg": 364,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_ruin_keepsake_empty",
+            "fg": 365,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_saved_archive",
+            "fg": 366,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_south_sign",
+            "fg": 367,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_west_sign",
+            "fg": 368,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_wooden_bench",
+            "fg": 369,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_wooden_chair",
+            "fg": 370,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_wooden_rack",
+            "fg": 371,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_flora_wooden_worktop",
+            "fg": 372,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_charred_wall",
+            "fg": 373,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_escape_path",
+            "fg": 374,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_root_window",
+            "fg": 375,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_wood_floor",
+            "fg": [
+              {
+                "sprite": 376,
+                "weight": 4
+              },
+              {
+                "sprite": 377,
+                "weight": 3
+              },
+              {
+                "sprite": 378,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_flora_woven_rug",
+            "fg": 379,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_dressing_store",
+            "fg": 380,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_dressing_store_empty",
+            "fg": 381,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_evacuated_cart",
+            "fg": 382,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_evacuated_cart_empty",
+            "fg": 383,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_fallen_garrison",
+            "fg": 384,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_forge_store",
+            "fg": 385,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_forge_store_empty",
+            "fg": 386,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_heat_clothing",
+            "fg": 387,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_heat_clothing_empty",
+            "fg": 388,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_quarry_rope_empty",
+            "fg": 389,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_ration_store",
+            "fg": 390,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_ration_store_empty",
+            "fg": 391,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_repair_store",
+            "fg": 392,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_repair_store_empty",
+            "fg": 393,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_split_spears",
+            "fg": 394,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_grunbeld_standard_keepsake_empty",
+            "fg": 395,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_cover",
+            "fg": 396,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_flagstones",
+            "fg": [
+              {
+                "sprite": 397,
+                "weight": 4
+              },
+              {
+                "sprite": 398,
+                "weight": 3
+              },
+              {
+                "sprite": 399,
+                "weight": 3
+              },
+              {
+                "sprite": 400,
+                "weight": 3
+              },
+              {
+                "sprite": 401,
+                "weight": 3
+              },
+              {
+                "sprite": 402,
+                "weight": 3
+              },
+              {
+                "sprite": 403,
+                "weight": 3
+              },
+              {
+                "sprite": 404,
+                "weight": 3
+              },
+              {
+                "sprite": 405,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_quarry_floor",
+            "fg": [
+              {
+                "sprite": 406,
+                "weight": 4
+              },
+              {
+                "sprite": 407,
+                "weight": 3
+              },
+              {
+                "sprite": 408,
+                "weight": 3
+              },
+              {
+                "sprite": 409,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_scorched_court",
+            "fg": [
+              {
+                "sprite": 410,
+                "weight": 4
+              },
+              {
+                "sprite": 411,
+                "weight": 3
+              },
+              {
+                "sprite": 412,
+                "weight": 3
+              },
+              {
+                "sprite": 413,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_scorched_inside",
+            "fg": [
+              {
+                "sprite": 414,
+                "weight": 4
+              },
+              {
+                "sprite": 415,
+                "weight": 3
+              },
+              {
+                "sprite": 416,
+                "weight": 3
+              },
+              {
+                "sprite": 417,
+                "weight": 3
+              },
+              {
+                "sprite": 418,
+                "weight": 3
+              },
+              {
+                "sprite": 419,
+                "weight": 3
+              },
+              {
+                "sprite": 420,
+                "weight": 3
+              },
+              {
+                "sprite": 421,
+                "weight": 3
+              },
+              {
+                "sprite": 422,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_grunbeld_wall",
+            "fg": 423,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_mistvale_gully",
+            "fg": 424,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_mistvale_petals",
+            "fg": [
+              {
+                "sprite": 425,
+                "weight": 4
+              },
+              {
+                "sprite": 426,
+                "weight": 3
+              },
+              {
+                "sprite": 427,
+                "weight": 3
+              },
+              {
+                "sprite": 428,
+                "weight": 3
+              }
+            ],
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_rosine_story_cocoon",
+            "fg": 429,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_baggage",
+            "fg": 430,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_baggage_empty",
+            "fg": 431,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_command",
+            "fg": 432,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_command_empty",
+            "fg": 433,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_kitchen",
+            "fg": 434,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_kitchen_empty",
+            "fg": 435,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_prisoners",
+            "fg": 436,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_prisoners_empty",
+            "fg": 437,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_repair",
+            "fg": 438,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_location_wyald_repair_empty",
+            "fg": 439,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_wagon_chime",
+            "fg": 440,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_wagon_chime_armed",
+            "fg": 441,
+            "rotates": false
+          },
+          {
+            "id": "f_berserk_wyald_wagon_chime_spent",
+            "fg": 442,
             "rotates": false
           }
         ]
