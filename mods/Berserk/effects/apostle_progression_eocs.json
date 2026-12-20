@@ -224,9 +224,9 @@
           "test_eoc": "EOC_BERSERK_APOSTOL_COUNT_FLESH_OLD_REMAIN_SEALED"
         },
         "then": {
-          "u_message": "The breach is sealed. Something remains in its folds; examine the mark again.",
-          "type": "good",
-          "popup": false
+          "u_message": "The breach is sealed. A relic remains inside. Examine the scar again to collect it.",
+          "type": "info",
+          "popup": true
         },
         "else": {
           "u_message": "The breach is sealed. There is nothing else to recover from the mark.",

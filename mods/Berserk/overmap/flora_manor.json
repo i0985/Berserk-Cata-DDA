@@ -55,7 +55,8 @@
       0
     ],
     "flags": [
-      "GLOBALLY_UNIQUE"
+      "GLOBALLY_UNIQUE",
+      "SAFE_AT_WORLDGEN"
     ],
     "rotate": false,
     "//": "Story-only unique 2x2 house, surrounded by four OMT of existing unvisited forest. No urban-edge placement; existing registered coordinates, rooms and NPCs are never rebuilt or moved.",
@@ -1160,6 +1161,17 @@
           "forest"
         ]
       }
-    ]
+    ],
+    "spawns": {
+      "group": "GROUP_BERSERK_STORY_PLACEMENT_BUFFER",
+      "population": [
+        0,
+        0
+      ],
+      "radius": [
+        40,
+        40
+      ]
+    }
   }
 ]

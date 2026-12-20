@@ -75,17 +75,31 @@
   {
     "type": "MONSTER",
     "id": "mon_berserk_count_servant",
-    "vision_night": 10,
-    "vision_day": 12,
-    "looks_like": "",
     "name": {
       "str": "the Count's twisted servant",
       "str_pl": "the Count's twisted servants"
     },
     "description": "A human servant remade with the Count's flesh. A second jaw splits its chest, but beneath the deformity its body is still vulnerable. Shreds of a household uniform cling to its twisted limbs.",
+    "looks_like": "mon_feral_human_crowbar",
+    "default_faction": "berserk_count_household",
+    "bodytype": "humanoid",
+    "species": [
+      "NETHER",
+      "BERSERK_COUNT_PAWN_HOUSEHOLD"
+    ],
+    "material": [
+      "flesh",
+      "bone"
+    ],
+    "volume": "70 L",
+    "weight": "79 kg",
+    "symbol": "s",
+    "color": "brown",
     "hp": 160,
-    "speed": 92,
-    "melee_skill": 4,
+    "speed": 100,
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 5,
     "melee_dice": 1,
     "melee_dice_sides": 6,
     "melee_damage": [
@@ -98,37 +112,34 @@
       "bash": 2,
       "cut": 3
     },
-    "regenerates": 0,
-    "special_attacks": [],
-    "aggression": 100,
-    "morale": 100,
-    "fear_triggers": [],
-    "default_faction": "berserk_count_household",
-    "bodytype": "human",
-    "material": [
-      "flesh"
-    ],
-    "species": [
-      "BERSERK_COUNT_PAWN_HOUSEHOLD"
-    ],
-    "symbol": "s",
-    "color": "brown",
+    "dodge": 1,
+    "vision_day": 30,
+    "vision_night": 25,
     "anger_triggers": [
       "PLAYER_CLOSE",
-      "HURT"
+      "HURT",
+      "PLAYER_WEAK"
     ],
     "flags": [
       "SEES",
       "HEARS",
-      "BASHES"
+      "SMELLS",
+      "WARM",
+      "BASHES",
+      "PATH_AVOID_DANGER"
     ],
     "path_settings": {
-      "max_dist": 40,
-      "max_length": 100
+      "max_dist": 50,
+      "max_length": 120,
+      "bash_strength": 12
     },
-    "volume": "70 L",
-    "weight": "79 kg",
-    "dodge": 1
+    "special_attacks": [
+      {
+        "type": "leap",
+        "cooldown": 18,
+        "max_range": 2
+      }
+    ]
   },
   {
     "type": "MONSTER",

@@ -286,7 +286,20 @@
           },
           {
             "id": "t_berserk_flora_living_roots",
-            "fg": 12,
+            "fg": [
+              {
+                "sprite": 12,
+                "weight": 1
+              },
+              {
+                "sprite": 446,
+                "weight": 1
+              },
+              {
+                "sprite": 447,
+                "weight": 1
+              }
+            ],
             "rotates": false
           },
           {
@@ -514,7 +527,7 @@
           },
           {
             "id": "f_berserk_open_breach",
-            "fg": 56,
+            "fg": 448,
             "rotates": false
           },
           {
@@ -524,7 +537,7 @@
           },
           {
             "id": "f_berserk_sealed_breach",
-            "fg": 57,
+            "fg": 449,
             "rotates": false
           },
           {
@@ -684,38 +697,12 @@
           },
           {
             "id": "f_berserk_oak_trunk_sw",
-            "fg": [
-              {
-                "sprite": 35,
-                "weight": 1
-              },
-              {
-                "sprite": 142,
-                "weight": 1
-              },
-              {
-                "sprite": 143,
-                "weight": 1
-              }
-            ],
+            "fg": 443,
             "rotates": false
           },
           {
             "id": "f_berserk_oak_trunk_se",
-            "fg": [
-              {
-                "sprite": 35,
-                "weight": 1
-              },
-              {
-                "sprite": 142,
-                "weight": 1
-              },
-              {
-                "sprite": 143,
-                "weight": 1
-              }
-            ],
+            "fg": 444,
             "rotates": false
           },
           {
@@ -756,38 +743,12 @@
           },
           {
             "id": "t_berserk_rosine_giant_trunk",
-            "fg": [
-              {
-                "sprite": 35,
-                "weight": 1
-              },
-              {
-                "sprite": 142,
-                "weight": 1
-              },
-              {
-                "sprite": 143,
-                "weight": 1
-              }
-            ],
+            "fg": 445,
             "rotates": false
           },
           {
             "id": "t_berserk_rosine_root_screen",
-            "fg": [
-              {
-                "sprite": 35,
-                "weight": 1
-              },
-              {
-                "sprite": 142,
-                "weight": 1
-              },
-              {
-                "sprite": 143,
-                "weight": 1
-              }
-            ],
+            "fg": 445,
             "rotates": false
           },
           {
@@ -2476,6 +2437,28 @@
           {
             "id": "f_berserk_wyald_wagon_chime_spent",
             "fg": 442,
+            "rotates": false
+          },
+          {
+            "id": "t_berserk_breach_rock",
+            "fg": [
+              {
+                "sprite": 1,
+                "weight": 1
+              },
+              {
+                "sprite": 118,
+                "weight": 1
+              },
+              {
+                "sprite": 119,
+                "weight": 1
+              },
+              {
+                "sprite": 120,
+                "weight": 1
+              }
+            ],
             "rotates": false
           }
         ]

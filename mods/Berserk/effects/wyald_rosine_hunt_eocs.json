@@ -737,8 +737,8 @@
         "run_eocs": "EOC_BERSERK_HUNT_GIVE_JOURNAL"
       },
       {
-        "u_message": "Wyald has fallen. Examine the exposed breach at the north end of the clearing.",
-        "type": "good",
+        "u_message": "Wyald has fallen. Search the body. Close the breach north of the clearing. Examine the sealed scar again for any remaining relics.",
+        "type": "info",
         "popup": true
       }
     ]
@@ -874,9 +874,9 @@
           ]
         },
         "then": {
-          "u_message": "The breach is sealed. Something remains in the cooled scar; examine it again.",
-          "type": "good",
-          "popup": false
+          "u_message": "The breach is sealed. A relic remains inside. Examine the scar again to collect it.",
+          "type": "info",
+          "popup": true
         },
         "else": {
           "u_message": "The breach is sealed. Its mark holds no further find.",
@@ -886,13 +886,49 @@
       },
       {
         "if": {
-          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+          "and": [
+            {
+              "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+            },
+            {
+              "math": [
+                "u_berserk_report_wyald == 0"
+              ]
+            }
+          ]
         },
-        "then": {
-          "u_message": "Back to the forge. Godot may have heard about the next breach.",
-          "type": "info",
-          "popup": false
-        }
+        "then": [
+          {
+            "math": [
+              "u_berserk_report_wyald = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_godo_news_at = time('now') + time('24 hours')"
+            ]
+          },
+          {
+            "if": {
+              "test_eoc": "EOC_BERSERK_GODO_KNOWN"
+            },
+            "then": [
+              {
+                "reveal_map": {
+                  "global_val": "berserk_godo_location"
+                },
+                "radius": 1
+              },
+              {
+                "assign_mission": "MISSION_BERSERK_REPORT_WYALD"
+              }
+            ]
+          },
+          {
+            "u_message": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+            "type": "info"
+          }
+        ]
       }
     ],
     "false_effect": {
@@ -1769,8 +1805,8 @@
         "run_eocs": "EOC_BERSERK_HUNT_GIVE_JOURNAL"
       },
       {
-        "u_message": "Rosine has fallen. Examine the exposed wound north of her nest.",
-        "type": "good",
+        "u_message": "Rosine has fallen. Search the body. Close the breach north of the nest. Examine the sealed scar again for any remaining relics.",
+        "type": "info",
         "popup": true
       }
     ]
@@ -1906,9 +1942,9 @@
           ]
         },
         "then": {
-          "u_message": "The breach is sealed. Something remains in the cooled scar; examine it again.",
-          "type": "good",
-          "popup": false
+          "u_message": "The breach is sealed. A relic remains inside. Examine the scar again to collect it.",
+          "type": "info",
+          "popup": true
         },
         "else": {
           "u_message": "The breach is sealed. Its mark holds no further find.",
@@ -1918,13 +1954,49 @@
       },
       {
         "if": {
-          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+          "and": [
+            {
+              "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+            },
+            {
+              "math": [
+                "u_berserk_report_rosine == 0"
+              ]
+            }
+          ]
         },
-        "then": {
-          "u_message": "Back to the forge. Godot may have heard about the next breach.",
-          "type": "info",
-          "popup": false
-        }
+        "then": [
+          {
+            "math": [
+              "u_berserk_report_rosine = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_godo_news_at = time('now') + time('24 hours')"
+            ]
+          },
+          {
+            "if": {
+              "test_eoc": "EOC_BERSERK_GODO_KNOWN"
+            },
+            "then": [
+              {
+                "reveal_map": {
+                  "global_val": "berserk_godo_location"
+                },
+                "radius": 1
+              },
+              {
+                "assign_mission": "MISSION_BERSERK_REPORT_ROSINE"
+              }
+            ]
+          },
+          {
+            "u_message": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+            "type": "info"
+          }
+        ]
       }
     ],
     "false_effect": {

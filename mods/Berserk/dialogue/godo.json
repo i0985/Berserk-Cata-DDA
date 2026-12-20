@@ -13781,10 +13781,10 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_FIX28_GODO_SKETCH",
-    "dynamic_line": "People leave all kinds of nonsense with their orders. Someone drew this and never returned for it. Take it if you must. I would spend the daylight on a sound blade.",
+    "dynamic_line": "A fellow left me a sketch of the woods with his order. Never came back. Look on the table just inside the west doors, on your right as you walk in. Take it.",
     "responses": [
       {
-        "text": "Take the sketch with me.",
+        "text": "I can’t find it. Could you make me a copy?",
         "topic": "TALK_BERSERK_GODO",
         "condition": {
           "and": [
@@ -13825,8 +13825,8 @@
         ]
       },
       {
-        "text": "I will look at it later.",
-        "topic": "TALK_BERSERK_NOV02B_GODO_LOCAL"
+        "text": "I’ll check the table by the door.",
+        "topic": "TALK_BERSERK_GODO"
       }
     ]
   },
@@ -14851,7 +14851,13 @@
   {
     "type": "talk_topic",
     "id": "TALK_BERSERK_GODO_HUNT_BOARD",
-    "dynamic_line": "People talk when they bring iron in to mend. I take down what more than one mouth can swear to. Finish the trail you are on, then come back. If word has reached me, I will give you the road.",
+    "dynamic_line": {
+      "math": [
+        "time('now') < u_berserk_godo_news_at"
+      ],
+      "yes": "I heard you. Give it a day from the end of the last job. A carter has to get here before I can tell you what he saw.",
+      "no": "People talk when they bring iron in to mend. I take down what more than one mouth can swear to. Finish the trail you are on, then come back. If word has reached me, I will give you the road."
+    },
     "responses": [
       {
         "text": "Tell me about the miners.",
@@ -14869,6 +14875,11 @@
                   "u_berserk_first_hunt_done == 1"
                 ]
               }
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
             }
           ]
         }
@@ -14917,6 +14928,11 @@
             {
               "math": [
                 "u_berserk_first_hunt_done == 1"
+              ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
               ]
             }
           ]
@@ -14967,6 +14983,11 @@
               "math": [
                 "u_berserk_breach_sealed == 1"
               ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
             }
           ]
         }
@@ -15015,6 +15036,11 @@
             {
               "math": [
                 "berserk_hunt_count_state >= 4"
+              ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
               ]
             }
           ]
@@ -15065,6 +15091,11 @@
               "math": [
                 "berserk_hunt_wyald_state >= 4"
               ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
             }
           ]
         }
@@ -15114,6 +15145,11 @@
               "math": [
                 "berserk_hunt_rosine_state >= 4"
               ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
             }
           ]
         }
@@ -15162,6 +15198,11 @@
             {
               "math": [
                 "u_berserk_flora_escaped == 1"
+              ]
+            },
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
               ]
             }
           ]

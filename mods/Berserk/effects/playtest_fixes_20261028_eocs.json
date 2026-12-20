@@ -1251,6 +1251,68 @@
       },
       {
         "run_eocs": "EOC_BERSERK_FIX28_CHAPEL_UPGRADE"
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "or": [
+                {
+                  "u_at_om_location": "berserk_count_prison"
+                },
+                {
+                  "u_at_om_location": "berserk_count_hall"
+                },
+                {
+                  "u_at_om_location": "berserk_count_west_yard"
+                },
+                {
+                  "u_at_om_location": "berserk_count_east_yard"
+                },
+                {
+                  "u_at_om_location": "berserk_count_dungeon"
+                }
+              ]
+            },
+            {
+              "not": {
+                "test_eoc": "EOC_BERSERK_APOSTOL_COUNT_PAWN_LOYAL"
+              }
+            },
+            {
+              "or": [
+                {
+                  "test_eoc": "EOC_BERSERK_FORGE_GUTS"
+                },
+                {
+                  "math": [
+                    "berserk_apostol_count_pawn_encounter == 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "math": [
+                "berserk_apostol_count_pawn_encounter != 1"
+              ]
+            },
+            {
+              "math": [
+                "berserk_apostol_count_pawn_encounter != 3"
+              ]
+            }
+          ]
+        },
+        "then": {
+          "u_run_monster_eocs": [
+            "EOC_BERSERK_FIX28_COUNT_ALERT"
+          ],
+          "mtype_ids": [
+            "mon_berserk_count_servant"
+          ],
+          "monster_range": 30,
+          "monster_must_see": true
+        }
       }
     ],
     "eoc_type": "EVENT",

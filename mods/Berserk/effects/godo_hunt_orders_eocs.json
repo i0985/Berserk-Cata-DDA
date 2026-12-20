@@ -41,6 +41,20 @@
               "u_berserk_first_hunt_done == 1"
             ]
           }
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_first == 1"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -73,6 +87,20 @@
         {
           "math": [
             "u_berserk_first_hunt_done == 1"
+          ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_breach == 1"
+              ]
+            }
           ]
         }
       ]
@@ -110,6 +138,20 @@
           "math": [
             "u_berserk_breach_sealed == 1"
           ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_count == 1"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -145,6 +187,20 @@
         {
           "math": [
             "berserk_hunt_count_state >= 4"
+          ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_wyald == 1"
+              ]
+            }
           ]
         }
       ]
@@ -182,6 +238,20 @@
           "math": [
             "berserk_hunt_wyald_state >= 4"
           ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_rosine == 1"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -217,6 +287,20 @@
         {
           "math": [
             "berserk_hunt_rosine_state >= 4"
+          ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_flora == 1"
+              ]
+            }
           ]
         }
       ]
@@ -258,6 +342,20 @@
         {
           "math": [
             "u_berserk_flora_escaped == 1"
+          ]
+        },
+        {
+          "or": [
+            {
+              "math": [
+                "time('now') >= u_berserk_godo_news_at"
+              ]
+            },
+            {
+              "math": [
+                "u_berserk_godo_road_grunbeld == 1"
+              ]
+            }
           ]
         }
       ]

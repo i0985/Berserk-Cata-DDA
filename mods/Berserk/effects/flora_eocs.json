@@ -305,7 +305,7 @@
               "target_params": {
                 "om_terrain": "berserk_flora_manor_west",
                 "random": true,
-                "min_distance": 0,
+                "min_distance": 20,
                 "z": 0,
                 "om_special": "berserk_flora_manor_special",
                 "search_range": 140
@@ -324,7 +324,7 @@
               "target_params": {
                 "om_terrain": "berserk_flora_manor_west",
                 "random": true,
-                "min_distance": 0,
+                "min_distance": 20,
                 "z": 0,
                 "om_special": "berserk_flora_manor_special",
                 "search_range": 180
@@ -558,6 +558,11 @@
       },
       {
         "run_eocs": "EOC_BERSERK_FLORA33_QUEUE"
+      },
+      {
+        "u_message": "The Berserker Armor takes control at 75 curse tension while you wear the breastplate. The rush lasts 150 seconds and sustains stamina. At 30 seconds remaining, start withdrawing. The final ten seconds count down individually. When the rush ends, you lose blood and stamina. Removing the last piece ends the rush early.",
+        "type": "info",
+        "popup": true
       }
     ]
   },

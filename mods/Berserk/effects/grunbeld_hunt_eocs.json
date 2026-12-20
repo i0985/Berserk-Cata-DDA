@@ -187,7 +187,8 @@
           "random": true,
           "z": 0,
           "om_special": "berserk_grunbeld_stronghold_special",
-          "search_range": 150
+          "search_range": 150,
+          "min_distance": 24
         },
         "true_eocs": [
           "EOC_BERSERK_SITE_GRUNBELD_VALIDATE"
@@ -811,8 +812,8 @@
         "run_eocs": "EOC_BERSERK_HUNT_GIVE_JOURNAL"
       },
       {
-        "u_message": "Grunbeld has fallen in his final form. Examine the exposed breach north of the crucible, then examine its sealed mark for the Flaming Carapace Shard. This closes only this stronghold's local wound; the Brand and existing demons remain.",
-        "type": "good",
+        "u_message": "Grunbeld has fallen. End of chapter. Your road may continue.\n\nClose the breach north of the crucible, then examine the seal again for the Flaming Carapace Shard. The Brand remains.",
+        "type": "info",
         "popup": true
       }
     ]
@@ -1033,9 +1034,9 @@
           ]
         },
         "then": {
-          "u_message": "The breach is sealed. Something remains in the cooled scar; examine it again.",
-          "type": "good",
-          "popup": false
+          "u_message": "The breach is sealed. A relic remains inside. Examine the scar again to collect it.",
+          "type": "info",
+          "popup": true
         },
         "else": {
           "u_message": "The breach is sealed. Its mark holds no further find.",

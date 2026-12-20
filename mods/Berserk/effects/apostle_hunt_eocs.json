@@ -349,8 +349,8 @@
         "radius": 1
       },
       {
-        "u_message": "Search the Count’s remains, then examine the exposed breach at the north end of the dungeon.",
-        "type": "good",
+        "u_message": "The Count has fallen. Take the iron seal from his body. Close the breach at the north end of the dungeon. Examine the sealed scar again for any remaining relics.",
+        "type": "info",
         "popup": true
       }
     ]
@@ -440,13 +440,49 @@
       },
       {
         "if": {
-          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+          "and": [
+            {
+              "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+            },
+            {
+              "math": [
+                "u_berserk_report_count == 0"
+              ]
+            }
+          ]
         },
-        "then": {
-          "u_message": "Back to the forge. Godot may have heard about the next breach.",
-          "type": "info",
-          "popup": false
-        }
+        "then": [
+          {
+            "math": [
+              "u_berserk_report_count = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_godo_news_at = time('now') + time('24 hours')"
+            ]
+          },
+          {
+            "if": {
+              "test_eoc": "EOC_BERSERK_GODO_KNOWN"
+            },
+            "then": [
+              {
+                "reveal_map": {
+                  "global_val": "berserk_godo_location"
+                },
+                "radius": 1
+              },
+              {
+                "assign_mission": "MISSION_BERSERK_REPORT_COUNT"
+              }
+            ]
+          },
+          {
+            "u_message": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+            "type": "info"
+          }
+        ]
       }
     ]
   },

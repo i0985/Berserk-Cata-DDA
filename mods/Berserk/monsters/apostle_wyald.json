@@ -3,7 +3,7 @@
     "type": "MONSTER",
     "id": "mon_berserk_apostle_wyald",
     "copy-from": "mon_berserk_eclipse_butcher",
-    "looks_like": "",
+    "looks_like": "mon_berserk_eclipse_butcher",
     "name": {
       "str_sp": "Wyald"
     },
@@ -138,8 +138,9 @@
   {
     "type": "MONSTER",
     "id": "mon_berserk_black_dog_thrall",
-    "copy-from": "mon_berserk_count_servant",
-    "looks_like": "",
+    "vision_night": 10,
+    "vision_day": 12,
+    "looks_like": "mon_feral_human_axe",
     "name": {
       "str": "Black Dog thrall",
       "str_pl": "Black Dog thralls"
@@ -147,8 +148,6 @@
     "description": "A marauder remade by the Black Dogs' apostle. Its warped body still wears scraps of campaign gear. It guards the camp but is mortal and will not be replaced.",
     "hp": 150,
     "speed": 95,
-    "vision_day": 12,
-    "vision_night": 10,
     "melee_skill": 4,
     "melee_dice": 1,
     "melee_dice_sides": 6,
@@ -162,11 +161,38 @@
       "bash": 2,
       "cut": 3
     },
-    "death_drops": "berserk_eclipse_demon_drops",
+    "regenerates": 0,
     "special_attacks": [],
+    "aggression": 100,
+    "morale": 100,
+    "fear_triggers": [],
+    "default_faction": "berserk_count_household",
+    "bodytype": "human",
+    "material": [
+      "flesh"
+    ],
     "species": [
       "NETHER",
       "BERSERK_WYALD_PAWN_HOUSEHOLD"
-    ]
+    ],
+    "symbol": "s",
+    "color": "brown",
+    "anger_triggers": [
+      "PLAYER_CLOSE",
+      "HURT"
+    ],
+    "flags": [
+      "SEES",
+      "HEARS",
+      "BASHES"
+    ],
+    "path_settings": {
+      "max_dist": 40,
+      "max_length": 100
+    },
+    "volume": "70 L",
+    "weight": "79 kg",
+    "dodge": 1,
+    "death_drops": "berserk_eclipse_demon_drops"
   }
 ]

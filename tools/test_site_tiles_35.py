@@ -28,7 +28,7 @@ class SiteTiles(unittest.TestCase):
             for part in tile.get("additional_tiles", []):
                 part_fg = part["fg"]
                 frames.update(part_fg if isinstance(part_fg, list) else [part_fg])
-        self.assertEqual(frames, set(range(443)))
+        self.assertEqual(frames, set(range(450)))
         wall = next(t for t in sheet["tiles"] if t["id"] == "t_berserk_flora_living_wall")
         self.assertTrue(wall["multitile"])
         self.assertEqual({p["id"] for p in wall["additional_tiles"]},
@@ -93,7 +93,7 @@ class SiteTiles(unittest.TestCase):
     def test_environment_bindings(self):
         bindings = {}
         for name, width, height, count in (
-            ("berserk_sites", 32, 32, 376),
+            ("berserk_sites", 32, 32, 377),
             ("berserk_sites_48", 32, 48, 1),
             ("berserk_sites_64", 32, 64, 10),
             ("berserk_oak", 224, 192, 1),
@@ -108,6 +108,61 @@ class SiteTiles(unittest.TestCase):
             for tile in sheet["tiles"]:
                 self.assertNotIn(tile["id"], bindings)
                 bindings[tile["id"]] = tile["fg"]
-        self.assertEqual(len(bindings), 395)
+        self.assertEqual(len(bindings), 396)
         floor = bindings["t_berserk_grunbeld_scorched_inside"]
         self.assertEqual(len({entry["sprite"] for entry in floor}), 9)
+
+    def test_rescue_against_both_workshop_levels(self):
+        maps = [sector["object"] for sector in read("mapgen/godo_workshop.json")]
+        events = {entry["id"]: entry for entry in read("effects/godo_eocs.json")}
+        trial = events["EOC_BERSERK_FORGE_RESCUE_TRY_ROOM"]["effect"]
+        x, y = [int(a["math"][0].split()[-1]) for a in trial[2:4]]
+        symbol = maps[0]["rows"][y][x]
+        self.assertEqual(maps[0]["terrain"][symbol], "t_floor")
+        self.assertNotIn(symbol, maps[0]["furniture"])
+        self.assertNotIn((x, y), {(a["x"], a["y"]) for a in maps[0]["place_furniture"]})
+        checks = events["EOC_BERSERK_FORGE_RESCUE_CHECK_ROOM"]["effect"]
+        examined = set()
+        for index, step in enumerate(checks):
+            if "map_terrain_id" not in str(step) or "godo_tile" not in str(step):
+                continue
+            x, y, z = [int(a["math"][0].split()[-1]) for a in checks[index-3:index]]
+            level = maps[z]
+            symbol = level["rows"][y][x]
+            furniture = level["furniture"].get(symbol, "f_null")
+            for placed in level.get("place_furniture", []):
+                if (placed["x"], placed["y"]) == (x, y):
+                    furniture = placed["furn"]
+            examined.add(z)
+            rules = step["if"]["not"]["and"]
+            self.assertIn(level["terrain"][symbol], [a["map_terrain_id"] for a in rules[0]["or"]])
+            self.assertIn(furniture, [a["map_furniture_id"] for a in rules[1].get("or", [rules[1]])])
+            self.assertIn("fd_fire", str(rules))
+        self.assertEqual(examined, {0, 1})
+
+    def test_reports_have_targets_and_can_be_closed(self):
+        reports = {m["id"]: m for m in read("missions/godo.json")
+                   if m["id"].startswith("MISSION_BERSERK_REPORT_")}
+        self.assertEqual(len(reports), 6)
+        dialogue = read("effects/godo_dialogue_33_eocs.json")
+        sync = next(e for e in dialogue if e["id"] == "EOC_BERSERK_GODO_DIALOGUE_SYNC")
+        for mid, mission in reports.items():
+            target = mission["start"]["assign_mission_target"]
+            self.assertEqual(target["var"]["global_val"], "berserk_godo_location")
+            self.assertIn('"finish_mission": "' + mid + '"', json.dumps(sync))
+        board = next(t for t in read("dialogue/godo.json") if t["id"] == "TALK_BERSERK_GODO_HUNT_BOARD")
+        for first, again in zip(board["responses"][::2], board["responses"][1::2]):
+            self.assertIn("u_berserk_godo_news_at", str(first))
+            self.assertNotIn("u_berserk_godo_news_at", str(again))
+
+    def test_servants_alert_in_all_sectors(self):
+        maps = read("mapgen/apostle_count.json")
+        hook = next(o for o in read("effects/playtest_fixes_20261028_eocs.json")
+                    if o["id"] == "EOC_BERSERK_FIX28_MOVE")["effect"][-1]
+        self.assertEqual(hook["then"]["mtype_ids"], ["mon_berserk_count_servant"])
+        self.assertIn("APOSTOL_COUNT_PAWN_LOYAL", str(hook["if"]))
+        for sector in maps:
+            for monster in sector["object"].get("place_monster", []):
+                if monster["monster"] == "mon_berserk_count_servant":
+                    self.assertIn(sector["om_terrain"][0], str(hook["if"]))
+                    self.assertEqual(monster["chance"], 100)

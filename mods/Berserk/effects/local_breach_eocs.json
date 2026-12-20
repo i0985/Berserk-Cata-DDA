@@ -421,13 +421,49 @@
       },
       {
         "if": {
-          "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+          "and": [
+            {
+              "test_eoc": "EOC_BERSERK_GODO_HUNT_ROAD_READY"
+            },
+            {
+              "math": [
+                "u_berserk_report_ash == 0"
+              ]
+            }
+          ]
         },
-        "then": {
-          "u_message": "Return to Godot at the forge and ask what he has heard about the Count.",
-          "type": "info",
-          "popup": false
-        }
+        "then": [
+          {
+            "math": [
+              "u_berserk_report_ash = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_berserk_godo_news_at = time('now') + time('24 hours')"
+            ]
+          },
+          {
+            "if": {
+              "test_eoc": "EOC_BERSERK_GODO_KNOWN"
+            },
+            "then": [
+              {
+                "reveal_map": {
+                  "global_val": "berserk_godo_location"
+                },
+                "radius": 1
+              },
+              {
+                "assign_mission": "MISSION_BERSERK_REPORT_ASH"
+              }
+            ]
+          },
+          {
+            "u_message": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+            "type": "info"
+          }
+        ]
       }
     ],
     "false_effect": {

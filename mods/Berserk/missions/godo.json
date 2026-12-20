@@ -248,5 +248,173 @@
         "reveal_radius": 0
       }
     }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_FIRST",
+    "name": "Report to Godot — first hunt",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_first == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_ASH",
+    "name": "Report to Godot — ashen breach",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_ash == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_COUNT",
+    "name": "Report to Godot — the Count",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_count == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_WYALD",
+    "name": "Report to Godot — Wyald",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_wyald == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_ROSINE",
+    "name": "Report to Godot — Rosine",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_rosine == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_BERSERK_REPORT_FLORA",
+    "name": "Report to Godot — Flora’s manor",
+    "description": "Return to the woodland forge and tell Godot what happened. Fresh news takes a day to reach the forge after a hunt.",
+    "goal": "MGOAL_CONDITION",
+    "goal_condition": {
+      "math": [
+        "u_berserk_report_flora == 2"
+      ]
+    },
+    "difficulty": 3,
+    "value": 0,
+    "origins": [
+      "ORIGIN_GAME_START"
+    ],
+    "has_generic_rewards": false,
+    "invisible_on_complete": false,
+    "start": {
+      "assign_mission_target": {
+        "om_terrain": "berserk_godo_workshop",
+        "var": {
+          "global_val": "berserk_godo_location"
+        },
+        "reveal_radius": 0
+      }
+    }
   }
 ]

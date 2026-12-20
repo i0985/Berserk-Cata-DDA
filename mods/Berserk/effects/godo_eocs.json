@@ -4218,10 +4218,20 @@
                 ]
               },
               {
-                "map_furniture_id": "f_null",
-                "loc": {
-                  "context_val": "godo_tile"
-                }
+                "or": [
+                  {
+                    "map_furniture_id": "f_null",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_furniture_id": "f_table",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  }
+                ]
               },
               {
                 "and": [
@@ -4314,10 +4324,20 @@
                 ]
               },
               {
-                "map_furniture_id": "f_null",
-                "loc": {
-                  "context_val": "godo_tile"
-                }
+                "or": [
+                  {
+                    "map_furniture_id": "f_null",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_furniture_id": "f_rack_wood",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  }
+                ]
               },
               {
                 "and": [
@@ -4794,10 +4814,20 @@
                 ]
               },
               {
-                "map_furniture_id": "f_null",
-                "loc": {
-                  "context_val": "godo_tile"
-                }
+                "or": [
+                  {
+                    "map_furniture_id": "f_null",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_furniture_id": "f_chest",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  }
+                ]
               },
               {
                 "and": [
@@ -4883,6 +4913,12 @@
                 "or": [
                   {
                     "map_terrain_id": "t_floor",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_wall_wood",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -5558,6 +5594,12 @@
                     "loc": {
                       "context_val": "godo_tile"
                     }
+                  },
+                  {
+                    "map_terrain_id": "t_wall_wood",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
                   }
                 ]
               },
@@ -5843,6 +5885,12 @@
                 "or": [
                   {
                     "map_terrain_id": "t_floor",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_wall_wood",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -6848,6 +6896,12 @@
                     "loc": {
                       "context_val": "godo_tile"
                     }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
                   }
                 ]
               },
@@ -7151,6 +7205,12 @@
                   },
                   {
                     "map_terrain_id": "t_window",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -7661,6 +7721,12 @@
                   },
                   {
                     "map_terrain_id": "t_window",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -8681,6 +8747,12 @@
                   },
                   {
                     "map_terrain_id": "t_window",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -9704,6 +9776,12 @@
                     "loc": {
                       "context_val": "godo_tile"
                     }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
                   }
                 ]
               },
@@ -10007,6 +10085,12 @@
                   },
                   {
                     "map_terrain_id": "t_window",
+                    "loc": {
+                      "context_val": "godo_tile"
+                    }
+                  },
+                  {
+                    "map_terrain_id": "t_window_boarded",
                     "loc": {
                       "context_val": "godo_tile"
                     }
@@ -10978,7 +11062,7 @@
       },
       {
         "math": [
-          "u_berserk_godo_rescue_point.x = u_berserk_godo_rescue_point.x + 9"
+          "u_berserk_godo_rescue_point.x = u_berserk_godo_rescue_point.x + 10"
         ]
       },
       {
