@@ -28,7 +28,7 @@ class SiteTiles(unittest.TestCase):
             for part in tile.get("additional_tiles", []):
                 part_fg = part["fg"]
                 frames.update(part_fg if isinstance(part_fg, list) else [part_fg])
-        self.assertEqual(frames, set(range(450)))
+        self.assertEqual(frames, set(range(476)))
         wall = next(t for t in sheet["tiles"] if t["id"] == "t_berserk_flora_living_wall")
         self.assertTrue(wall["multitile"])
         self.assertEqual({p["id"] for p in wall["additional_tiles"]},
@@ -50,7 +50,7 @@ class SiteTiles(unittest.TestCase):
             used.update(p["id"] for p in points)
             count += len(points)
         self.assertEqual(count, 60)
-        self.assertEqual(len(used), 34)
+        self.assertEqual(len(used), 60)
         self.assertEqual(used, parts)
         burned = set()
         for transform in read("effects/flora_treehouse_eocs.json"):
@@ -93,7 +93,7 @@ class SiteTiles(unittest.TestCase):
     def test_environment_bindings(self):
         bindings = {}
         for name, width, height, count in (
-            ("berserk_sites", 32, 32, 377),
+            ("berserk_sites", 32, 32, 405),
             ("berserk_sites_48", 32, 48, 1),
             ("berserk_sites_64", 32, 64, 10),
             ("berserk_oak", 224, 192, 1),
@@ -108,7 +108,7 @@ class SiteTiles(unittest.TestCase):
             for tile in sheet["tiles"]:
                 self.assertNotIn(tile["id"], bindings)
                 bindings[tile["id"]] = tile["fg"]
-        self.assertEqual(len(bindings), 396)
+        self.assertEqual(len(bindings), 424)
         floor = bindings["t_berserk_grunbeld_scorched_inside"]
         self.assertEqual(len({entry["sprite"] for entry in floor}), 9)
 
@@ -166,3 +166,18 @@ class SiteTiles(unittest.TestCase):
                 if monster["monster"] == "mon_berserk_count_servant":
                     self.assertIn(sector["om_terrain"][0], str(hook["if"]))
                     self.assertEqual(monster["chance"], 100)
+
+    def test_low_roots_are_crossable_before_and_after_fire(self):
+        palette = read("mapgen/flora_treehouse_palette.json")[0]
+        self.assertEqual(palette["terrain"]["R"], "t_grass")
+        self.assertEqual(palette["terrain"]["#"], "t_berserk_flora_living_wall")
+        live = palette["furniture"]["R"]
+        ash = next(rule["result"] for event in read("effects/flora_treehouse_eocs.json")
+                   for rule in event.get("furniture", []) if live in rule["valid_furniture"])
+        data = {x["id"]: x for path in ["00_flora_treehouse_details.json",
+                "furniture/location_interactions.json", "furniture/behelit_adventure_details.json"]
+                for x in read(path)}
+        for id_ in (live, ash, "f_berserk_oak_root_wall", "f_berserk_oak_low_roots"):
+            self.assertEqual(data[id_]["move_cost_mod"], 2)
+            self.assertTrue({"TRANSPARENT", "SHORT"} <= set(data[id_]["flags"]))
+        self.assertEqual(data["f_berserk_oak_great_trunk"]["move_cost_mod"], -1)

@@ -42,10 +42,11 @@
   {
     "type": "terrain",
     "id": "t_berserk_flora_living_roots",
-    "copy-from": "t_tree",
+    "copy-from": "t_grass",
     "name": "spiritual tree roots",
-    "description": "Heavy roots link the tree to the house and the garden. The western road and southern walk pass around them.",
-    "looks_like": ""
+    "description": "Roots twist above the soil like knotted ropes. They slow a crossing but leave the way open on either side.",
+    "looks_like": "",
+    "move_cost": 4
   },
   {
     "type": "terrain",
@@ -67,11 +68,12 @@
   {
     "type": "terrain",
     "id": "t_berserk_flora_charred_roots",
-    "copy-from": "t_tree",
+    "copy-from": "t_grass",
     "name": "charred spiritual roots",
     "description": "Black roots trace the former garden and the foundations of the house.",
     "looks_like": "t_stump",
-    "color": "dark_gray"
+    "color": "dark_gray",
+    "move_cost": 4
   },
   {
     "type": "terrain",
@@ -1041,5 +1043,69 @@
         }
       ]
     }
+  },
+  {
+    "type": "furniture",
+    "id": "f_berserk_flora_low_roots",
+    "name": "spiritual tree roots",
+    "description": "Roots twist above the soil like knotted ropes. They slow a crossing but leave the way open on either side.",
+    "looks_like": "f_rubble",
+    "symbol": ":",
+    "color": "brown",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "SHORT"
+    ],
+    "bash": {
+      "str_min": 6,
+      "str_max": 20,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "splinter",
+          "count": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    "coverage": 35
+  },
+  {
+    "type": "furniture",
+    "id": "f_berserk_flora_low_roots_burnt",
+    "name": "charred spiritual roots",
+    "description": "Black roots trace the former garden and the foundations of the house.",
+    "looks_like": "f_rubble",
+    "symbol": ":",
+    "color": "brown",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "SHORT"
+    ],
+    "bash": {
+      "str_min": 6,
+      "str_max": 20,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "splinter",
+          "count": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    "coverage": 35
   }
 ]

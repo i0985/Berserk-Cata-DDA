@@ -166,12 +166,14 @@
     "type": "furniture",
     "id": "f_berserk_oak_root_wall",
     "name": "knotted oak roots",
-    "description": "Thick roots rise into a barrier. Gaps between the clusters lead around the center.",
-    "symbol": "#",
+    "description": "Roots twist above the soil like knotted ropes. They slow a crossing but leave the way open on either side.",
+    "symbol": ":",
     "color": "brown",
-    "move_cost_mod": -1,
+    "move_cost_mod": 2,
     "required_str": -1,
     "flags": [
+      "SHORT",
+      "TRANSPARENT",
       "FLAMMABLE_HARD"
     ],
     "bash": {
@@ -195,7 +197,8 @@
           ]
         }
       ]
-    }
+    },
+    "coverage": 35
   },
   {
     "type": "furniture",
