@@ -91,10 +91,12 @@ class Regression(unittest.TestCase):
   self.assertNotIn('human',TOPICS['TALK_BERSERK_APOSTOL_ROSINE_PAWN_LEAVE_MORE']['dynamic_line'])
   rs=TOPICS['TALK_BERSERK_APOSTOL_ROSINE_PAWN_DECISION']['responses']
   self.assertFalse(any('human' in r['text'] for r in rs))
- def test_actual_hall_stair_entrances_are_bars(self):
+ def test_hall_stair_has_solid_exterior_wall(self):
   hall=next(o for o in load('mapgen/apostle_count.json') if o.get('om_terrain')==['berserk_count_hall'])
-  cells={(s['x'],s['y']):s['id'] for s in hall['object']['set']}
-  self.assertEqual(cells[12,21],'t_door_bar_locked');self.assertEqual(cells[13,21],'t_door_bar_locked')
+  palette=load('mapgen/apostle_count_palettes.json')[0]['terrain']
+  for x in (12,13):
+   self.assertEqual(palette[hall['object']['rows'][21][x]],'t_stone_masonry_wall_whitewashed')
+  self.assertEqual(palette[hall['object']['rows'][20][12]],'t_stairs_down')
  def test_chapel_owner_red_square_and_shelves(self):
   p=json.loads((MOD.parents[1]/'tools/fixtures/location_projects/chapel-3.3-03.json').read_text())
   self.assertEqual(p['project_id'],'chapel-3.3-03');self.assertEqual(p['layout_version'],3)
