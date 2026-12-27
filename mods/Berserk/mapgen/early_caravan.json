@@ -10,54 +10,48 @@
         "T": "t_tree",
         "u": "t_underbrush",
         "#": "t_rock",
-        "s": "t_dirt"
+        "s": "t_dirt",
+        "Y": "t_tree_pine",
+        "B": "t_tree_birch",
+        "h": "t_shrub",
+        "O": "t_stump"
       },
       "rows": [
-        "uTTTTuTTTTuuuTTuTTTTuTTT",
-        "TTuTTTTuTTTuuTTTTuTTTTuT",
-        "TTTTuTTTTuTTTTuTTTTuTTTT",
-        "TuTTTTuTTTTuTTTTuTTTTuTT",
-        "TTTuTTTTuTTTTuTTTTuTTTTu",
-        "uTTTTuTTTT.....uTTTTuTTT",
-        "TTuTTTTu.........uTTTTuT",
-        "TTTTuTT...........TuTTTT",
-        "TuTTTT.............TTuTT",
-        "TTTuT...............TTTu",
-        "uTTTT...............uTTT",
-        "TTuTT...............TTuT",
-        "TTTT.................TTT",
-        "TuTTT...............TuTT",
-        "TTTuT...............TTTu",
-        "uTTTT...............uTTT",
-        "TTuTTT.............TTTuT",
-        "TTTTuTT....pp.....TuTTTT",
-        "TuTTTTuT...pp....TTTTuTT",
-        "TTTuTTTTuT.pp..TTTuTTTTu",
-        "uTTTTuTTTTuppTTuTTTTuTTT",
-        "TTuTTTTuTTTppTTTTuTTTTuT",
-        "TTTTuTTTTuTppTuTTTTuTTTT",
-        "TuTTTTuTTTTppTTTuTTTTuTT"
+        "TTuYT.TuT..T.BYTuTY.T.TT",
+        "Y.T..BYT..h...TT.Y.uTB.u",
+        "T..Y.T.h..p..T.hT..TB..T",
+        ".uT..h...p.p...B..Y....T",
+        ".T.B..T..pph....T..uY.T.",
+        "TY..Y...h.p.p.hh.T.T..uY",
+        "...T....B.pp.pO.Y....T..",
+        "Th..u.h..h.p.p...Th...BT",
+        ".Y.T..Bh...pp..p...hY...",
+        "T...Th...h.p.ppppp....uT",
+        ".uY.......ppp.ppp...T..Y",
+        "T..h..pp..pp.p.ppp....T.",
+        ".T...pppp.ppp.pp.p..h..T",
+        "Y..TO.pp.p.pppp......Y..",
+        "..Y....ph..pp...h..T...B",
+        "T..u.....p.ppp....Y..uT.",
+        ".Y..h..T.pp.p....hh.T..Y",
+        "..T..Y...pp.p..T...Y.uT.",
+        "T.B.....h.ppp.h..T....T.",
+        ".T.uT.B...p.ppY...B.T..Y",
+        "Bu..Y....hpp.p....T.uT..",
+        ".T.Y..T.u..p.p.hY.T..Y.T",
+        "Y.T..Y.h.T.p.pT..T.uT..Y",
+        ".TT.uTT.Y..pppuY.T..B.TT"
       ],
       "place_furniture": [
-        {
-          "furn": "f_rubble",
-          "x": 15,
-          "y": 9
-        },
-        {
-          "furn": "f_rubble",
-          "x": 16,
-          "y": 9
-        },
-        {
-          "furn": "f_rubble",
-          "x": 15,
-          "y": 10
-        },
         {
           "furn": "f_berserk_road_caravan",
           "x": 16,
           "y": 10
+        },
+        {
+          "furn": "f_berserk_wyald_wagon_wreck",
+          "x": 15,
+          "y": 9
         },
         {
           "furn": "f_crate_o",
@@ -65,9 +59,119 @@
           "y": 9
         },
         {
+          "furn": "f_crate_c",
+          "x": 17,
+          "y": 8
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 18,
+          "y": 11
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "furn": "f_rubble",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "furn": "f_rubble",
+          "x": 17,
+          "y": 12
+        },
+        {
           "furn": "f_firering",
           "x": 6,
           "y": 12
+        },
+        {
+          "furn": "f_logstool",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "furn": "f_logstool",
+          "x": 7,
+          "y": 13
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 19,
+          "y": 7
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 6,
+          "y": 18
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 4,
+          "y": 14
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 19,
+          "y": 12
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 15,
+          "y": 18
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 7,
+          "y": 19
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 9,
+          "y": 16
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 14,
+          "y": 20
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 5,
+          "y": 15
         }
       ],
       "place_item": [
@@ -82,6 +186,34 @@
           "x": 16,
           "y": 10,
           "amount": 1
+        },
+        {
+          "item": "splinter",
+          "x": 14,
+          "y": 10,
+          "amount": 2
+        },
+        {
+          "item": "splinter",
+          "x": 16,
+          "y": 9,
+          "amount": 1
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 10,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 12,
+          "intensity": 1,
+          "age": 0
         }
       ]
     }

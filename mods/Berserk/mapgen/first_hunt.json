@@ -6,30 +6,30 @@
     ],
     "object": {
       "rows": [
-        "..................T.....",
-        "..TT...h.......hT.......",
-        ".......h..####hh..h.h...",
-        ".....T#h...u.##...h##...",
-        ".....#hh............a##.",
-        ".u.T.#hhu#hh..####....#.",
-        "......hu##hhhhhhu#....h.",
-        ".......##h..#hhh....T...",
-        "T..##.hhhhh#u..hhhh....#",
-        ".u##uhhhhhh#TThhhu#h..u#",
-        ".hdu.hbhh.hhhhhhT##h...#",
-        ".hd.chh#h.hhhhhhT#..#.hh",
-        ".hd######Thhehhhhh.h#...",
-        ".hdDf.#h#Thhhhghhh.h#...",
-        "..d#..#h#ThhhihhT#hh#dT.",
-        ".#d####h.Thhhhh.T#hh.d..",
-        ".#d..#.hhhhhh....##...#.",
-        ".#h..##hhhhTTThh.h....#.",
-        ".##..u##hhd###.h......#.",
-        "..hjkku#dd.#u.....#...#.",
-        "..h.l.m...##h..T.u#.....",
-        ".uhh.....hhh....###.....",
-        "TT.hh#...T...........T..",
-        ".T...##.....###........."
+        "TT..TST..TTTddTT.S.TT..T",
+        "T.S..T..ST..dd..T..T..TS",
+        ".S..SP....P.dd.BS.T..T..",
+        "T...B.T##..Shd.T......PT",
+        ".PS...#.S.B.hhB####Pa..T",
+        ".T.......hhhhh........S.",
+        "T....Thh.Bhhhhhhhh.SS.PT",
+        ".S..BShhh..#..hhhh...T..",
+        "..PBS..hh..##.hS.#B..S.T",
+        "T.BS.PhBh..hhhh.P#.....S",
+        ".Sdd..bP#.hhhhhh..SP..T.",
+        "ddddc..h##hhhhhhhhhhdddd",
+        "..d####.h.hehhhhhhhhdddd",
+        "T.dDfv#hhhhhhhgh...S..S.",
+        "S.d#vv#hShhhhihh##..T...",
+        "..d####h..#Bhh.hS#.P.SB.",
+        "TBdd..h.h.##hhh..hBS...T",
+        "SPdddhhhhddhhhhhhh...P..",
+        "..dd.ddhdhhh...........S",
+        "..kdddhdhdh.S##..SS....T",
+        ".S.dldmddd.S##S.P...B...",
+        "T.jdddddd.S..T.BST.S..T.",
+        "SP...Sdd..P.B..T....STP.",
+        "TT..S.ddP..T.T...T.T...T"
       ],
       "terrain": {
         ".": "t_grass",
@@ -39,17 +39,21 @@
         "u": "t_underbrush",
         "h": "t_berserk_hunt_hollow",
         "d": "t_dirt",
-        "a": "t_underbrush",
+        "a": "t_grass",
         "b": "t_berserk_hunt_hollow",
-        "c": "t_grass",
+        "c": "t_berserk_hunt_hollow",
         "e": "t_berserk_hunt_hollow",
-        "f": "t_grass",
+        "f": "t_rock_floor",
         "g": "t_berserk_hunt_hollow",
         "i": "t_berserk_hunt_hollow",
         "j": "t_grass",
         "k": "t_berserk_hunt_hollow",
         "l": "t_berserk_hunt_hollow",
-        "m": "t_grass"
+        "m": "t_grass",
+        "S": "t_shrub",
+        "v": "t_rock_floor",
+        "P": "t_tree_pine",
+        "B": "t_tree_birch"
       },
       "place_monster": [
         {
@@ -126,7 +130,169 @@
         "k": "f_rubble",
         "l": "f_berserk_hunt_victims",
         "m": "f_crate_o"
-      }
+      },
+      "place_furniture": [
+        {
+          "furn": "f_firering",
+          "x": 4,
+          "y": 18
+        },
+        {
+          "furn": "f_logstool",
+          "x": 3,
+          "y": 18
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 6,
+          "y": 21
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 15,
+          "y": 19
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 19,
+          "y": 9
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 18,
+          "y": 15
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 20,
+          "y": 17
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 14,
+          "y": 18
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 19,
+          "y": 7
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 20,
+          "y": 16
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 8,
+          "y": 15
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 2,
+          "y": 17
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 21,
+          "y": 13
+        },
+        {
+          "furn": "f_leaves_pile",
+          "x": 12,
+          "y": 21
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 16,
+          "y": 8
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 16,
+          "y": 18
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 17,
+          "y": 13
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 20,
+          "y": 19
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 21,
+          "y": 14
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 4,
+          "y": 16
+        },
+        {
+          "furn": "f_crate_c",
+          "x": 2,
+          "y": 20
+        },
+        {
+          "furn": "f_logstool",
+          "x": 5,
+          "y": 18
+        }
+      ]
     }
   }
 ]

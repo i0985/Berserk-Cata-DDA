@@ -29,7 +29,7 @@ class SiteTiles(unittest.TestCase):
                 part_fg = part["fg"]
                 frames.update(part_fg if isinstance(part_fg, list) else [part_fg])
         # Keep obsolete stone and palisade frames unused to preserve other indices.
-        self.assertEqual(frames, set(range(476)) - {307, 396, 423})
+        self.assertEqual(frames, set(range(478)) - {307, 396, 423})
         fence = next(o for o in read("00_hunt_location_details.json") if o["id"] == "t_berserk_campaign_palisade")
         self.assertNotIn(fence["id"], ids)
         self.assertEqual(fence["looks_like"], "t_palisade")
@@ -103,7 +103,7 @@ class SiteTiles(unittest.TestCase):
     def test_environment_bindings(self):
         bindings = {}
         for name, width, height, count in (
-            ("berserk_sites", 32, 32, 402),
+            ("berserk_sites", 32, 32, 404),
             ("berserk_sites_48", 32, 48, 1),
             ("berserk_sites_64", 32, 64, 10),
             ("berserk_oak", 224, 192, 1),
@@ -118,7 +118,7 @@ class SiteTiles(unittest.TestCase):
             for tile in sheet["tiles"]:
                 self.assertNotIn(tile["id"], bindings)
                 bindings[tile["id"]] = tile["fg"]
-        self.assertEqual(len(bindings), 421)
+        self.assertEqual(len(bindings), 423)
         floor = bindings["t_berserk_grunbeld_scorched_inside"]
         self.assertEqual(len({entry["sprite"] for entry in floor}), 9)
 

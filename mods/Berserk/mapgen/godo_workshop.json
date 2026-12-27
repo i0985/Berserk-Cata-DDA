@@ -5,32 +5,40 @@
     "object": {
       "fill_ter": "t_grass",
       "rows": [
-        "........................",
-        "........................",
-        ".T...................T..",
-        "..T.....................",
-        ".....T............T...T.",
-        ".......T................",
-        "........................",
-        "........##a####a##......",
-        ".T......#d,eAF#,,#......",
-        "....T...#b,,,,,,c#..T...",
-        "........#b,,,,,,r#....T.",
-        "......T.#,,,bb,,c#......",
-        "..pp....##,,##,,,#..pp..",
-        "..pp....at,,#,,,fa..pp..",
-        "..pp....#r,,,,,,f#..pp..",
+        ".TT..S.TT...TT...S..TT..",
+        "T...T....S....T...T....T",
+        "..S....T...T....T...S...",
+        ".T..T...S.....S.......T.",
+        "...S..S....T......T..S..",
+        ".T...Spp........S......T",
+        "...S..p............S.T..",
+        "..S..pp.##a####a##......",
+        "T...pp..#10234005#..T..S",
+        "..S.pp..#60000005#......",
+        "...ppuu.#60000007#...T..",
+        "...ppuO.#00000005#..S...",
+        "T..ppLL.##,,##,,##......",
+        "...pp...at,,#,,,fa....T.",
+        ".S.ppppp#r,,#,,,f#.pp...",
         "ppppppppD,,,,,,,,Dpppppp",
-        "ppppppppD,t,#,,,,Dpppppp",
-        "..pp....#####D####..pp..",
-        "..pp....a,,<#,,,,a..pp.T",
-        "..pp.T..#,,,,,,,,#..pp..",
-        "T.pp....##########..pp..",
-        "..pp...............Tpp..",
-        "..T....T.............T..",
-        "........................"
+        "ppppppppD,t,,,,,,Dpppppp",
+        "...ppp..#####D####.pp...",
+        "T.Sp.pW.a,,<,,,,,apppp.S",
+        ".....S..#,,,,,,,,#S.....",
+        "..S.....##########....T.",
+        ".T...T...........S......",
+        "...T...S..T..S.T...T..S.",
+        "T....T..T...T....T....TT"
       ],
       "terrain": {
+        "0": "t_rock_floor",
+        "1": "t_rock_floor",
+        "2": "t_rock_floor",
+        "3": "t_rock_floor",
+        "4": "t_rock_floor",
+        "5": "t_rock_floor",
+        "6": "t_rock_floor",
+        "7": "t_rock_floor",
         ".": "t_grass",
         "p": "t_dirt",
         "#": "t_wall_wood",
@@ -38,27 +46,27 @@
         "T": "t_tree",
         ",": "t_floor",
         "<": "t_stairs_up",
-        "F": "t_floor",
-        "A": "t_floor",
-        "b": "t_floor",
         "r": "t_floor",
-        "c": "t_floor",
         "t": "t_floor",
-        "a": "t_window_boarded",
-        "d": "t_floor",
-        "e": "t_floor",
-        "f": "t_floor"
+        "a": "t_window",
+        "f": "t_floor",
+        "S": "t_shrub",
+        "O": "t_stump",
+        "L": "t_trunk",
+        "W": "t_wooden_well",
+        "u": "t_woodchips"
       },
       "furniture": {
-        "F": "f_forge",
-        "A": "f_anvil",
-        "b": "f_workbench",
+        "1": "f_crate_o",
+        "2": "f_chest",
+        "3": "f_anvil",
+        "4": "f_forge",
+        "5": "f_berserk_flora_wooden_crate",
+        "6": "f_berserk_flora_wooden_worktop",
+        "7": "f_rack_wood",
         "r": "f_rack_wood",
-        "c": "f_crate_c",
         "t": "f_table",
-        "d": "f_crate_o",
-        "e": "f_chest",
-        "f": "f_rack"
+        "f": "f_berserk_flora_wooden_rack"
       },
       "place_monster": [
         {
@@ -159,17 +167,142 @@
       "place_furniture": [
         {
           "furn": "f_berserk_flora_reading_lamp",
-          "x": 10,
+          "x": 9,
+          "y": 11
+        },
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 14,
           "y": 8
         },
         {
           "furn": "f_berserk_flora_reading_lamp",
-          "x": 15,
-          "y": 14
+          "x": 12,
+          "y": 16
         },
         {
           "furn": "f_berserk_flora_reading_lamp",
+          "x": 13,
+          "y": 13
+        },
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 12,
+          "y": 19
+        },
+        {
+          "furn": "f_berserk_flora_wooden_worktop",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "furn": "f_berserk_flora_wooden_worktop",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "furn": "f_berserk_flora_rain_basin",
           "x": 15,
+          "y": 8
+        },
+        {
+          "furn": "f_berserk_flora_rain_basin",
+          "x": 18,
+          "y": 10
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 9,
+          "y": 19
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 15,
+          "y": 19
+        },
+        {
+          "furn": "f_rack_coat",
+          "x": 10,
+          "y": 19
+        },
+        {
+          "furn": "f_crate_c",
+          "x": 16,
+          "y": 19
+        },
+        {
+          "furn": "f_crate_c",
+          "x": 14,
+          "y": 19
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 19,
+          "y": 21
+        },
+        {
+          "furn": "f_boulder_small",
+          "x": 22,
+          "y": 10
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "furn": "f_boulder_medium",
+          "x": 11,
+          "y": 22
+        },
+        {
+          "furn": "f_crate_o",
+          "x": 19,
+          "y": 12
+        },
+        {
+          "furn": "f_crate_c",
+          "x": 19,
+          "y": 11
+        },
+        {
+          "furn": "f_crate_c",
+          "x": 18,
+          "y": 12
+        },
+        {
+          "furn": "f_logstool",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 6,
+          "y": 19
+        },
+        {
+          "furn": "f_berserk_flora_wooden_bench",
+          "x": 19,
+          "y": 19
+        },
+        {
+          "furn": "f_berserk_flora_wooden_bench",
+          "x": 20,
           "y": 19
         }
       ]
@@ -188,19 +321,19 @@
         "........................",
         "........................",
         "........................",
-        "........##aa###aa#......",
+        "........##aa###a##......",
         "........#s,,,#,,s#......",
-        "........#,,,,#,,,#......",
-        "........#sdd,#,ds#......",
-        "........####,#,###......",
-        "........#,,,,#,,e#......",
-        "........#k,,,#,,,#......",
-        "........#,,,,D,,,#......",
+        "........#s,,,#,,s#......",
+        "........#d,,,#,,d#......",
+        "........##D####D##......",
+        "........#,,,,,,,,#......",
+        "........a,,,,,,,,a......",
+        "........#,,,,,,,,#......",
         "........##D####D##......",
         "........#f,,,#c,,#......",
-        "........#,,,,#c,,#......",
-        "........#,,>,#,,,#......",
-        "........#c,,,#c,c#......",
+        "........#,,,,#,,,a......",
+        "........a,,>,#,,,#......",
+        "........#,,,,#c,c#......",
         "........##########......",
         "........................",
         "........................",
@@ -214,18 +347,14 @@
         ">": "t_stairs_down",
         "c": "t_floor",
         "s": "t_floor",
-        "k": "t_floor",
         "a": "t_window_no_curtains",
         "d": "t_floor",
-        "e": "t_floor",
         "f": "t_floor"
       },
       "furniture": {
         "c": "f_crate_c",
-        "s": "f_straw_bed",
-        "k": "f_fireplace_stone",
+        "s": "f_bed",
         "d": "f_chest",
-        "e": "f_bench_wooden",
         "f": "f_crate_o"
       },
       "place_item": [
@@ -287,12 +416,97 @@
         {
           "furn": "f_berserk_flora_reading_lamp",
           "x": 15,
-          "y": 12
+          "y": 8
+        },
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 12,
+          "y": 13
+        },
+        {
+          "furn": "f_berserk_flora_reading_lamp",
+          "x": 12,
+          "y": 19
         },
         {
           "furn": "f_berserk_flora_reading_lamp",
           "x": 16,
+          "y": 16
+        },
+        {
+          "furn": "f_wardrobe",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "furn": "f_wardrobe",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "furn": "f_rack_coat",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "furn": "f_rack_coat",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "furn": "f_berserk_flora_stone_hearth",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "furn": "f_berserk_flora_wooden_rack",
+          "x": 9,
+          "y": 14
+        },
+        {
+          "furn": "f_berserk_flora_wooden_rack",
+          "x": 16,
+          "y": 12
+        },
+        {
+          "furn": "f_berserk_flora_pegged_table",
+          "x": 13,
+          "y": 14
+        },
+        {
+          "furn": "f_berserk_flora_pegged_table",
+          "x": 14,
+          "y": 14
+        },
+        {
+          "furn": "f_berserk_flora_chair_south",
+          "x": 13,
+          "y": 13
+        },
+        {
+          "furn": "f_berserk_flora_chair_south",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "furn": "f_berserk_flora_wooden_worktop",
+          "x": 16,
+          "y": 14
+        },
+        {
+          "furn": "f_wood_keg",
+          "x": 9,
+          "y": 19
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 14,
           "y": 17
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 14,
+          "y": 18
         }
       ]
     }
