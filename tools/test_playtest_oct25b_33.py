@@ -66,7 +66,7 @@ class NativeSpecialPlacement(unittest.TestCase):
         self.assertEqual(f.missions['MISSION_BERSERK_FIRST_HUNT'],far)
         self.assertEqual(f.land[near],'forest')
         for id_, radius in [('berserk_first_hunt_special', 24), ('berserk_first_hunt_compact_special', 24),
-                            ('berserk_local_breach_special', 48)]:
+                            ('berserk_local_breach_special', 24)]:
             special=f.specials[id_]
             self.assertEqual(special['spawns']['population'],[0,0])
             self.assertEqual(special['spawns']['radius'],[radius, radius])
