@@ -8,27 +8,27 @@
       "rows": [
         "&&&&&%%%%%&&&&&%%%%%&&&&",
         "&&&&%%%%%&&&&&%%%%%&&&&&",
-        "&&,,,,,,,,,,,,......#...",
-        "&&,,,,,,,,,,,......###..",
-        "&%,,,,,,,,,,......#####.",
-        "%%,,,,,,,,,.......#####.",
-        "%%,,,,,,,,........#####.",
-        "%%,,,,,,..........#####.",
-        "%%.,,,............#####.",
-        "%&................#####.",
-        "&&.........a......#####.",
-        "&&........aaa.....#####.",
-        "&&.......aaSaa.....#####",
-        "&&........aaaaaaaa.#aaaa",
-        "&%.........a.aaaaaaaaaaa",
-        "%%............aaaaaaaaaa",
-        "%%.............raaaa####",
-        "%%.............rra.#####",
-        "%%............rrr..#####",
-        "%&........###rrr...#####",
-        "&&....#######rrr########",
-        "&&.#########rrr########;",
-        "&&#########rrr##########",
+        "&&#########,,,,########.",
+        "&&#########,,,,##,,,,#rr",
+        "&%#########,,,,##,,;;;rr",
+        "%%########,,,,,,;;;;;;#r",
+        "%%########,,...;;;;;####",
+        "%%#######,,,aaa;;,,,####",
+        "%%#####,,.aaaaa;;,,,####",
+        "%&####,,.aaaaaaa;.######",
+        "&&####.aa..a..aaa..#####",
+        "&&###.aa.......aa,,,####",
+        "&&###aaa...S...aa,,,####",
+        "&&##,,aa......aaaa,,,aaa",
+        "&%##,;aaa....aaaaaaaaaaa",
+        "%%##,;,aaaarrraaaaaaaaaa",
+        "%%###,,,.a.arrraaaaaaa,,",
+        "%%###,,,.....rr,,;;;####",
+        "%%########...rr;;;;;;;;;",
+        "%&########.rrr;;;;;;;;;;",
+        "&&#########rrrr;#,,,,,,;",
+        "&&#########rrr###,,,,,,,",
+        "&&#########rrr,#########",
         "&&#########rrr##########"
       ],
       "palettes": [
@@ -45,27 +45,27 @@
       "rows": [
         "&%%%%%&&&&&%%%%%&&&&&%%%",
         "%%%%%&&&&&%%%%%&&&&&%%%%",
-        "........,,,,,,,,,,,,,;;;",
-        "........,,,,,,,,,,,,;;;#",
-        "........,,,,,,,,,,,;;;##",
-        "....rrr.,,,,,,,,,,;;;###",
-        ".......rrr,,,,,,,#D#####",
-        "........rJr,,,,###;;####",
-        "........rrr,,;;;;#;;####",
-        ".........rrr;;;;;#######",
-        "........;rrr;;r;;;;;####",
-        "......a;;rrr;;r;rrrrrrrr",
-        "aaaaaaaaaaaarrrrrrrrrrrr",
-        "aaaaaaaaaaaaarrrrrrrrrrr",
-        "aaaaaaaaaaaaaarr;;;#####",
-        "aa.;;;a;;;aaaa;;;;#####;",
-        "a.;;;;r;;;;aaa;;;;#####.",
-        ".;;;;;r;;;;ava;;;;#####.",
-        ";;;;;;r;;;vvqaa;;;#####.",
-        ";;;;;;;;;;#aavv;;#####..",
-        ";;;;;;####aaaaa;;#####..",
-        ";;;########aaa;;;#####..",
-        "###########aaa;;;.#####.",
+        ",,,,,,,,,,####;,,,,,,;;;",
+        ",,,,,,,,,,#####,r,r,;;;#",
+        "r,,,,rrrrrrrrrrrrrr;;;##",
+        "rrrrrrrrrrrrrrrr,rrr;###",
+        "#,,,rrrrrrrrrrr,,#D#####",
+        "##,,rrrrrJrrrr####;;####",
+        "####rrrrrrrrrr#;;#;;####",
+        "####rrrrrrrrrr#;;#######",
+        "######.rrr,,###;;;######",
+        "#..##aaarrr,,;;;;rrrrrrr",
+        "#.aaaararrrrrrrrrrrrrrrr",
+        "aaaaarraarrrrrrrrr;;##rr",
+        "aaaaarr;;arrrrrr;;;#####",
+        "aaa,arr;;;;vaa;;v;#####;",
+        ",####r;;;;;vaaavv;#####.",
+        "#####r;;;;;vavvv;######.",
+        ";;;;#r;;;;;vqva;;######.",
+        ";;;##r;;;;;avv;;;######.",
+        ",####r;;;;;avv;;,######.",
+        ",#########aaav.,,######.",
+        "##########aaa...,######.",
         "##########aaa;;;..#####."
       ],
       "palettes": [
@@ -89,8 +89,18 @@
         }
       ],
       "place_item": [
-        { "item": "bandages", "x": 19, "y": 8, "amount": 1 },
-        { "item": "tourniquet_upper", "x": 19, "y": 8, "amount": 1 },
+        {
+          "item": "bandages",
+          "x": 19,
+          "y": 8,
+          "amount": 1
+        },
+        {
+          "item": "tourniquet_upper",
+          "x": 19,
+          "y": 8,
+          "amount": 1
+        },
         {
           "item": "berserk_eclipse_judeau_body",
           "x": 9,
@@ -259,26 +269,26 @@
       "rows": [
         "%%&&&&&%%%%%&&&&&%%%%%&&",
         "%&&&&&%%%%%&&&&&%%%%%&&&",
-        ";;;;;;;;;;;;;...,,,,,,&&",
-        ";;;;;;;;;;;;...,,,,,,,&&",
-        "#;;;;;;;;;;....,,,,,,,&%",
-        "##;;;;;;;;.....,,,,,,,%%",
-        "##;;;;;;;.......,,,,,,%%",
-        "#;;;;;;;...rrr...,,,,,%%",
-        "#;;;;;;....r#.....,,,.%%",
-        "#;;;;;.....r.####r....%&",
-        "#;;;;......r...rrXr...&&",
-        "rrrrr......rrrrr56r...&&",
-        "rrrrrrrrrrrrrrrrrrr...&&",
-        "rrrrrrrrrrrrrrr.rrr...&&",
-        ";....rrrrrrr....rrr...&%",
-        "................rrr...%%",
-        "................rrr...%%",
-        "................rrr...%%",
-        "....lllll.......rrr...%%",
-        "...lpppppl......rrr...%&",
-        "...lpppppl......rrr...&&",
-        "...lpppppl......rrr...&&",
+        ";;;;;;;;,,,,#######,,,&&",
+        ";;;;;;;;;.,,,########,&&",
+        "#;#;;;;;;;..,,,,######&%",
+        "#####;;;;##...,,,,,,##%%",
+        "#####;;.####...,,,,,,,%%",
+        "#;##aaa.#####...,,,,,,%%",
+        "#;#;aaaa.####.....,,,,%%",
+        "#;;aaaaa...##.rrr.r.,#%&",
+        "#;aaaaaaaa...rrr.X.r##&&",
+        "rrrrrrraaaarrrrr56.r##&&",
+        "rrrrrrrrrrrrrrrrrrr..#&&",
+        "rrrrrrrrrrrrrrrrrrr,,,&&",
+        ";.aaaaarrrrrrrrrrr,,,,&%",
+        "...aaarrrrrrrrrrrrr,,,%%",
+        "..;;;;;...rrrrrrr,,,,,%%",
+        "..;;;ll;;;;.rrrrr,,,,,%%",
+        "..;;lppl;;;#.rrrr,,,,,%%",
+        "..;lppppl;###..rrr,,,,%&",
+        "..;lpppppl###...rrr,,,&&",
+        "..;lpppppl.#....rrr,,,&&",
         "...lpppppl......rrr...&&",
         "...lpppppl......rrr...&&"
       ],
@@ -316,13 +326,13 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 9,
+          "x": 7,
           "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 11,
-          "y": 16
+          "x": 6,
+          "y": 15
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
@@ -336,43 +346,43 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 14,
-          "y": 15
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 15,
-          "y": 14
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
           "x": 16,
-          "y": 15
+          "y": 17
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
           "x": 17,
-          "y": 15
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 16,
           "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
           "x": 18,
+          "y": 17
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 19,
+          "y": 16
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 19,
+          "y": 17
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 20,
           "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 15,
-          "y": 15
+          "x": 17,
+          "y": 17
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 17,
-          "y": 14
+          "x": 20,
+          "y": 15
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -499,15 +509,8 @@
         },
         {
           "field": "fd_blood",
-          "x": 14,
-          "y": 16,
-          "intensity": 1,
-          "age": 0
-        },
-        {
-          "field": "fd_blood",
           "x": 16,
-          "y": 14,
+          "y": 17,
           "intensity": 1,
           "age": 0
         },
@@ -515,6 +518,13 @@
           "field": "fd_blood",
           "x": 18,
           "y": 15,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 20,
+          "y": 16,
           "intensity": 1,
           "age": 0
         },
@@ -564,27 +574,27 @@
     "object": {
       "rows": [
         "&%########rrr.##########",
-        "%%.###....rrr###.#######",
-        "%%........rrr###;#####;#",
-        "%%........rrr###;#####;;",
-        "%%........rrr.#######;;;",
-        "%&.......rrr.;#######;;;",
-        "&&.....,,rrr;;;######;;;",
-        "&&....,,,rrr,;;;;#####;;",
-        "&&....,rrrrr,,,;rrrrrrrr",
-        "&&....,,,rrrrrrrrrrrrrrr",
-        "&%...,,,,rrrrrrrrrrrrrrr",
-        "%%...,,,,rrrrrrr,,#####;",
-        "%%...,,,,rrr,,,,,,#####;",
-        "%%...;,,,rrr,,,,,,,#####",
-        "%%..;;,,,rrr,,,,,,,#####",
-        "%&.;;;,,,rrr,,,,,,,,####",
-        "&&;;;;rrrrrr,,,,,,,,####",
-        "&&;;;;;,,rIr,,,,,,,;####",
-        "&&;;;;;;,,rrr,,,,,,;;###",
-        "&&;;;;;;,,,rrrrrr,;;.###",
-        "&%;;;rrrrrrrrr,,,;;..###",
-        "%%;;;;;;;r##rrr#;;...###",
+        "%%#####...rrr###########",
+        "%%#####...rrr.########;#",
+        "%%####,,,,rrr;;#######;;",
+        "%%###,,,,rrr;;;;#####.;;",
+        "%&##,,,,rrr.;;;;;###..;;",
+        "&&,,,#,,rrr..;;;;;##..;;",
+        "&&,,##,rrr.....;;;;;;;;;",
+        "&&#,,,.rrraaaaa.;;rrrrrr",
+        "&&##,,..rrraaaaarrrrrrrr",
+        "&%###....rrraaaaarrrrrrr",
+        "%%####....rrraaaa..####;",
+        "%%###..#..rrraaa,.#####;",
+        "%%##..###.arrra,,#######",
+        "%%;;;;#rrrrrrr,##,######",
+        "%&;;;;rrrrrrrr.,##,#####",
+        "&&;;;;rrrrrrrrr.,##,####",
+        "&&;;;rrrrrIrrrrr.,#,,###",
+        "&&;;;rrrrrrrrrrrr.,,,,##",
+        "&&;;;;;;;rrrrrrrr.,,,,##",
+        "&%##;;;;;.rrrrrrr,,,,,##",
+        "%%#####;;;..rrrr##,,,,##",
         "%%;##########rrr##...###",
         "%%############rrr###.###"
       ],
@@ -786,29 +796,29 @@
     "object": {
       "rows": [
         "#########aaa;;;....#####",
-        "######;;;aaa;;##########",
-        "###;;;;;aaaa;###########",
-        ";;;;;;;aaaaa############",
-        ";;;;;;;;aaa..######r####",
-        ";;;;;;;;;aaa..#####r####",
-        ";;;;;;;;;aaa...,,,,r.###",
-        ";;;;;;;;..aaa.,,,,,r,###",
-        "rrrr;;;...aaaa,,,,,r,,##",
-        "rrrrrrrrrraaaaarrr,r,,##",
-        "rrrrrrrrrrraaarrrrrrrrrr",
-        ";;;;rrrrrrraaarrrrrrrrrr",
-        ";;;....r..aaa,,,,,rrrrrr",
-        ";;.....r.aaa.lllll,,,,##",
-        ";........aaalpppppl,,,##",
-        "#.......aaaaappppppl,,##",
-        "#.......aaaappppppppl,##",
-        "#......aaaapppppppppl,##",
-        "##.....aaalpppppppppl###",
-        "##.....aaalpppppppppl###",
-        "##....aaaalpppppppppl###",
-        "##....aaaaalpppppppl,r##",
-        "##.....aaa#.lpppppl.r###",
-        "##...##aaa##.lllll.r####"
+        "#######;;aaa;;##########",
+        "#####;;;;aaa;;##########",
+        ";##;;;;;;aaa;..#########",
+        ";;;;;;;;;aaaa,,,,#######",
+        ";;;;;##;;.aaa,,,,,,#####",
+        ";;;;####..aaaa,,,,,,,###",
+        ";;;;;###..aaaa.##,,,,,##",
+        "rrrrr....aaaaa.###,,,,,#",
+        "rrrrrrrraaaaaaa.##.,,,,#",
+        "rrrrrrrraaaaaaarrrrrrrrr",
+        ";;;rrrrr.aaaaaarrrrrrrrr",
+        ";;;;;.rrraaaaa...rrrrrrr",
+        ";;;;;;..aaaaalll,,,,rr,#",
+        ";.;;;;..aaaalpppll,rr,##",
+        "###;;;.aaaa.lppppplrr###",
+        "####;;.aaaalppppppplr###",
+        "#####.aaaa.lppppppplrr##",
+        "####..aaaalppppppplrrr##",
+        "####..aaaa.lpppppplrrr##",
+        "###....aaaalppppplrrr,##",
+        "###.....aaa.lpppl.rrr,##",
+        "##......aaa..llllrrr.###",
+        "##...##aaaa#.lllll.r####"
       ],
       "palettes": [
         "berserk_eclipse_flesh_palette"
@@ -840,29 +850,29 @@
     "object": {
       "rows": [
         "#####llll.......rrr...&%",
-        "#######.........rrr###%%",
-        "##########....##rrr###%%",
-        "################rrr###%%",
-        "#################rrr##%%",
-        "#....############rrr##%&",
-        "##.....###########rrr.&&",
-        "##........####....rrr,&&",
-        "###........##......rrr&&",
-        "###.......####.....rrr&&",
-        "rrrrrrrrrrr.######.rrr&%",
-        "rrrrrrrrrrrF..#####rrr%%",
-        "rrrrrrrrrrrr.....###rr%%",
-        "###...r...rr123...#rrr%%",
-        "###...r....rrr.....rrr%%",
-        "###........rrr.....rrr%&",
-        "###........rrr.....rrr&&",
-        "###.......r.rKr....rrr&&",
-        "##.......r...r..C..rrr&&",
-        "##......r........C.rrr&&",
-        "##.....v......C...rrr;&%",
-        "##...vvs.......C.rrr;;%%",
-        "##......vv......rrr;;;%%",
-        "#####..........rrr;;;;%%"
+        "#######;;;;;;;..rrr.##%%",
+        "##########;;;;;.rrr.##%%",
+        "###########;;;;;.rrr.#%%",
+        "##########;;###;.rrr.#%%",
+        "#######.;;;#####..rrr.%&",
+        "####,,,,,,;######.rrr.&&",
+        "###,,,,,,,,;####.rrrr.&&",
+        "##,,,,,,,,,,.##..rrr..&&",
+        "#.,,,,,,,,...##.rrr...&&",
+        "rrrrrrrrrrr...##rr....&%",
+        "rrrrrrrrrrrFr.rr##....%%",
+        "rrrrrrrrrrrrrrrrr##...%%",
+        "##;;;rrrrrrr123...#...%%",
+        "##;;;;.rrrrrrrr....rrr%%",
+        "###;;;;rrrrrrrrr..,rrr%&",
+        "###;;##;.rrrrrrr..rrr,&&",
+        "##..;###;.rrrKrrr.rrr,&&",
+        "#....;#;;;.raaaaC,rrr,&&",
+        "#......v..aaaar.,C,rr,&&",
+        "##....vvaaaaaaC,,,rrr,&%",
+        "###..vvs.aaarrrCrrrr,,%%",
+        "#####...vvaarrrrrr,,,,%%",
+        "#####........rrrrr;;;;%%"
       ],
       "palettes": [
         "berserk_eclipse_flesh_palette"
@@ -1064,73 +1074,73 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 10,
-          "y": 21
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 11,
+          "x": 5,
           "y": 20
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 12,
-          "y": 21
+          "x": 5,
+          "y": 19
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 13,
-          "y": 21
+          "x": 8,
+          "y": 17
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 12,
-          "y": 22
+          "x": 7,
+          "y": 18
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 14,
-          "y": 22
+          "x": 8,
+          "y": 18
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 9,
+          "y": 19
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 11,
-          "y": 21
+          "x": 6,
+          "y": 19
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 13,
-          "y": 20
+          "x": 9,
+          "y": 18
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 16,
-          "y": 22
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 17,
-          "y": 22
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 16,
-          "y": 23
+          "x": 20,
+          "y": 21
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
           "x": 18,
-          "y": 23
+          "y": 20
         },
         {
-          "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 15,
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 19,
           "y": 22
         },
         {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 20,
+          "y": 20
+        },
+        {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 17,
-          "y": 21
+          "x": 20,
+          "y": 17
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_high",
+          "x": 19,
+          "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -1265,43 +1275,43 @@
         },
         {
           "field": "fd_blood",
-          "x": 10,
-          "y": 22,
+          "x": 5,
+          "y": 18,
           "intensity": 1,
           "age": 0
         },
         {
           "field": "fd_blood",
-          "x": 12,
+          "x": 8,
+          "y": 18,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 19,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 19,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 20,
+          "y": 18,
+          "intensity": 1,
+          "age": 0
+        },
+        {
+          "field": "fd_blood",
+          "x": 19,
           "y": 20,
-          "intensity": 1,
-          "age": 0
-        },
-        {
-          "field": "fd_blood",
-          "x": 14,
-          "y": 21,
-          "intensity": 1,
-          "age": 0
-        },
-        {
-          "field": "fd_blood",
-          "x": 14,
-          "y": 23,
-          "intensity": 1,
-          "age": 0
-        },
-        {
-          "field": "fd_blood",
-          "x": 16,
-          "y": 21,
-          "intensity": 1,
-          "age": 0
-        },
-        {
-          "field": "fd_blood",
-          "x": 18,
-          "y": 22,
           "intensity": 1,
           "age": 0
         },
@@ -1330,28 +1340,28 @@
     "object": {
       "rows": [
         "%%############rrr#######",
-        "%&###########rrr########",
-        "&&;#######;;;rrr########",
-        "&&;;;;;;;;;;.rr#####rr##",
-        "&&;;;;;;;;;.rrr###.rrrrr",
-        "&&;;;rrrrrrrrrr###.rrrrr",
-        "&%;;;;;;;...rrr.##rrr#rr",
-        "%%;;;;;;...rrr..###r###r",
-        "%%;;;;;....rrr...#####rr",
-        "%%;;;;.....rrrH...####rr",
-        "%%;;;...lllrrr4....##rr#",
-        "%&;;...lppplrrr...rrrr##",
-        "&&;...lppppprrr..rrrr###",
-        "&&....lppppprrr.rrrr####",
-        "&&....lppppplrrrrr.#####",
-        "&&....lppppplrrrr..#####",
-        "&%....lppppplrrr...#####",
-        "%%.....lpppl.rrr....####",
-        "%%......lll.rrr.....####",
-        "%%..........rrr.....####",
-        "%%,,,,......rrrr....####",
-        "%&,,,,,....rrr..r...####",
-        "&&,,,,,,...rrr##########",
+        "%&##########..rrr#######",
+        "&&#######;;;;rrr.#######",
+        "&&##;;;;;;;;rrr.####rrrr",
+        "&&;;;;;;;;;;rrr.###rrrrr",
+        "&&;;;;;;;;;rrr..##rrrrrr",
+        "&%;;;;;;;..rrr,,,,rrrrrr",
+        "%%;;;;;;.##rrr.,##,rrr.r",
+        "%%##;;;;###rrr.,,##rrr.#",
+        "%%###;..##..rrH.,#rrrr##",
+        "%%###..lll..rr4.rrrrr###",
+        "%&##..lpppl.rrrrrrr.####",
+        "&&...lpppplrrraaaaa#####",
+        "&&#..lppppplrrraaaaa####",
+        "&&##..lpppplrrraaaaa.###",
+        "&&#,,.lpppplrrraaaaa.###",
+        "&%,,rr.lpplrrraaaa..####",
+        "%%,,rr,lll.rrr.a;;;;.###",
+        "%%,,rrrr,,rrr..;;;;;..##",
+        "%%,,,rrrrrrrr...;;;;;###",
+        "%%,,,,rrr,.rrr..;;;;####",
+        "%&,,##,,,..rrr.;;;######",
+        "&&,,,##,...rrr..########",
         "&&,,,,#####rrr##########"
       ],
       "palettes": [
@@ -1467,13 +1477,13 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 23,
-          "y": 5
+          "x": 20,
+          "y": 6
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 23,
-          "y": 6
+          "x": 21,
+          "y": 7
         },
         {
           "furn": "f_berserk_eclipse_bone_spur",
@@ -1497,7 +1507,7 @@
         },
         {
           "furn": "f_berserk_eclipse_bone_spur",
-          "x": 22,
+          "x": 21,
           "y": 8
         },
         {
@@ -1590,28 +1600,28 @@
     "object": {
       "rows": [
         "########aaa##....rr#####",
-        "#########aaa...#r#######",
-        "#########aaa..#r########",
-        "########.aaaa#r#########",
-        "#####.rrraaaaa######.###",
-        "r.rrrrrrrraaa..##.....##",
-        "rrrrrrrrrr.aaarrrr....##",
-        "rrrrrr.r...aaa........##",
-        "rr.....r.#..aaa.#..lll##",
-        "#..llllr.###aaaa#llppp##",
-        "..lppppr...#aaaa#ppppp##",
-        "..lpppppl..#.aaa#pppppl#",
-        ".lpppppppl.#.aaa#rrrrrrr",
-        ".lpppppppl...aaOBrrrrrrr",
-        ".lpppppppl..aaa.#rrrrrrr",
-        ".lpppppppl..aaa.#rrrrprr",
-        ".lpppppppl.aaaaa#r.rrrrr",
-        "#lpppppppl..aaa..r..rrrr",
-        "#lpppppppl.aaa...r...r;;",
-        "#.lpppppl..aaa...r..;;;;",
-        "#.lpppppl,,aaa.....;;;;;",
-        "#..lllll,,,aaa,...;;;;;;",
-        "#.....,,,,aaaaa,.;;;;;;#",
+        "#######.aaa...##########",
+        "#####,,,.aaa...#########",
+        "rrrrrr,,,aaa....########",
+        "rrrrrrrrrraaa....#######",
+        "rrrrrrrrrraaa,,,..##...#",
+        "r;;;rrrrrr.aaa,,,,.....#",
+        "r;;rrrrrr##.aaa,,,,;;;.#",
+        "r;;;;rrr.###aaa##,,lll.#",
+        "#.;;;;;...##aaa##llpppl#",
+        "..;;lll....#.aaa##ppppp#",
+        "...lpppl...#.aaa#llllll#",
+        "..lpppppl....aaa#rrrrrrr",
+        "..lpppppl....aaOBrrrrrrr",
+        "..lppppppl..aaa.#rrrrrrr",
+        "..lppppppl..aaa.##rrrrrr",
+        "...lppppl..aaa..###rrrrr",
+        "#,,lppppl..aaa...##rr;;r",
+        "#,,,lppl....aaaaaarr;;;;",
+        "#,,,,ll.....aaaaarrr;;;;",
+        "#,,,,,,,,..aaa....;;;;;;",
+        "#,,,,,,,,,.aaa...;;;;;;;",
+        "#.,,,,,,,,,aaa..;;;;;;;#",
         "##...,,,,,#aaa,,;;;;####"
       ],
       "palettes": [
@@ -1632,7 +1642,7 @@
       "place_furniture": [
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 0,
+          "x": 5,
           "y": 6
         },
         {
@@ -1642,7 +1652,7 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 0,
+          "x": 4,
           "y": 7
         },
         {
@@ -1652,12 +1662,12 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 6
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 0,
+          "x": 5,
           "y": 8
         },
         {
@@ -1751,28 +1761,28 @@
     "object": {
       "rows": [
         "#########.....rrr#####%%",
-        "#############rrr######%&",
-        "############rrr#######&&",
-        "###########rrr########&&",
-        "##...#######rrr#######&&",
-        "###......####rrr;;;;;;&&",
-        "###......;;;;;rrr;;;;;&%",
-        "###.....;;;;;;;rrr;;;;%%",
-        "###....;;;;;;;rrrGr;;;%%",
-        "###...;;;;;rrrrrrrr;;;%%",
-        "###..;;;;rrrrrrrrr;;;;%%",
-        "####;;;rrrrrrr;rrrrr;;%&",
-        "rrrrrrrrrrr;;;rrr;;;;;&&",
-        "rrrrrrrrr;;;;;rrr;;;;;&&",
-        "rrrrrrr;;;;;;rrr;;;;;;&&",
-        "rrrrr;;;;;;;;rrr;;;;;.&&",
-        "rr###;;;;;;;rrr;;;;;..&%",
-        "r####;;;;;;;rrr;;;;...%%",
-        "#####;;;;;;;rrr;;;....%%",
-        "#####;;;;;;rrr;;;.....%%",
-        "#####;;;;;;rrr;;,,,,,.%%",
-        "#######rrrrrrr,,,,,,,,%&",
-        "##########rrr,,,,,,,,,&&",
+        "###########..rrr..####%&",
+        "#########;;;rrr...####&&",
+        "#######;;;;;rrr,,,,###&&",
+        "####.;;;;##;;rrr,,,,##&&",
+        "###.;;;;;###rrrrrr,,,,&&",
+        "###;;;;;;;##rrrrrr,,,,&%",
+        "##;;;;;;;##.rrrrrrrr,,%%",
+        "#.;;;;;;;#..rrrrrGrr,,%%",
+        "#.;;;;;...rrrrrrrrrr,,%%",
+        "#........rrrrrrrrrr.##%%",
+        "#.rrrrrrrrrrrrrrr..###%&",
+        "rrrrrrrrrrrrrraaaa.###&&",
+        "rrrrrrrrrrrraaaaaa,,##&&",
+        "rrrrrrrrrr.aaaaaa,,,,,&&",
+        "r....;;;;;.aaaaa,##,,,&&",
+        "r###.;;;;;aaaaa,###,,,&%",
+        "r####;;;;;aaaa.,##,,,,%%",
+        "######;;;;aaaa.,,,,,,,%%",
+        "#######;;;aaaa..,,,,,,%%",
+        "#######.;;arrr...,,,,,%%",
+        "#########rrrrr....,,,,%&",
+        "##########rrr....,,,,,&&",
         "##########rrr####,,,,,&&"
       ],
       "palettes": [
@@ -1820,18 +1830,18 @@
       "place_furniture": [
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 12,
+          "x": 11,
           "y": 7
+        },
+        {
+          "furn": "f_berserk_eclipse_body_heap_low",
+          "x": 12,
+          "y": 5
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
           "x": 13,
-          "y": 6
-        },
-        {
-          "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 14,
-          "y": 7
+          "y": 5
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -1855,7 +1865,7 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 15,
+          "x": 12,
           "y": 6
         },
         {
@@ -2068,27 +2078,27 @@
     "object": {
       "rows": [
         "&&,,,######rrr##########",
-        "&&,,######rrr###########",
-        "&%,,,#####rrr###########",
-        "%%,,,,####rrr........###",
-        "%%,,,,,,,,rrr........###",
-        "%%,,,,,,,,rrr.........##",
-        "%%,,,,rrrrrrr.........##",
-        "%&,,,,,,,,rrr.........##",
-        "&&,,,,,,,,rrr..........#",
-        "&&,,,,,,,,rrr...........",
-        "&&.,,,,,,rrrr...........",
-        "&&...,,,,,rrrrr.........",
-        "&%........rrrrrrrrrrr...",
-        "%%.........rrrrrrrrrrrrr",
-        "%%...........r.rrrrrrrrr",
-        "%%...........r.......rrr",
-        "%%...........r.........;",
-        "%&...........r........;;",
-        "&&...................;;;",
-        "&&..................;;;;",
-        "&&.................;;;;;",
-        "&&................;;;;;;",
+        "&&,,######rrr.##########",
+        "&%,,,####.rrr.##########",
+        "%%,,,,##..rrr;;;########",
+        "%%,,,,,,,.rrr.;;;;######",
+        "%%,,,,,,rrrrrr.;;;;;####",
+        "%%,,,,rrrrrrrrr.;;;;;###",
+        "%&,,,rrrrrrrrrrr.;;;;.##",
+        "&&,,,,rrrrrrrrrrr.;;;..#",
+        "&&,,,,,,rrrrrrrrr.;;....",
+        "&&##,,,..rrrrrrr.aaaaaa.",
+        "&&###....rrrrrrraaaaaaa.",
+        "&%####....rrrrrrrraaaaa.",
+        "%%####;;;;.rrrrrrraaaaar",
+        "%%###;;;;;;.rrrrrrrraaar",
+        "%%##;;;;;;;;rrrrrrrrrrrr",
+        "%%..;;;;##;..rrrrrrrrrr;",
+        "%&...;;###..,,rrrrrrrrr;",
+        "&&....;##..,,,,rrr.;;;;;",
+        "&&##......,,,,,,..;;##;;",
+        "&&####....,,,,,..;;###;;",
+        "&&#####..,,,,,,.;;####;;",
         "&%%%%%&&&&&%%%%%&&&&&%%%",
         "%%%%%&&&&&%%%%%&&&&&%%%%"
       ],
@@ -2242,8 +2252,8 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 22,
-          "y": 14
+          "x": 19,
+          "y": 15
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
@@ -2253,12 +2263,12 @@
         {
           "furn": "f_berserk_eclipse_body_heap_high",
           "x": 21,
-          "y": 12
+          "y": 14
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 23,
-          "y": 14
+          "x": 20,
+          "y": 15
         },
         {
           "furn": "f_berserk_eclipse_shield_barricade",
@@ -2273,7 +2283,7 @@
         {
           "furn": "f_berserk_eclipse_shield_barricade",
           "x": 9,
-          "y": 12
+          "y": 11
         },
         {
           "furn": "f_berserk_eclipse_shield_barricade",
@@ -2287,7 +2297,7 @@
         },
         {
           "furn": "f_berserk_eclipse_shield_barricade",
-          "x": 17,
+          "x": 16,
           "y": 12
         },
         {
@@ -2312,8 +2322,8 @@
         },
         {
           "furn": "f_berserk_eclipse_torn_shield",
-          "x": 23,
-          "y": 13
+          "x": 18,
+          "y": 12
         },
         {
           "furn": "f_berserk_eclipse_last_retreat",
@@ -2403,27 +2413,27 @@
     "object": {
       "rows": [
         "##...,#####aaa,,,;;#####",
-        "##########aaa##,,;######",
-        "##########aaa#,,,,;#####",
-        "##########aaa,,,,,;;####",
-        "##########aaa,,,,,;;;;##",
-        "######,,,aaaaa,,,,,;;;##",
-        "###.##D#,,aaa,,,,,,;;;##",
-        "###.#..#,,aaa,,,,,,;;;##",
-        "##..#..#,rWaa,,,,,,;;;;#",
-        "#...####;aaa,,,,,,;;;;;;",
-        ".....;;;;aaa,,,,,,;;;;;;",
-        "....;;;;aaaaa,,a,;;;;aaa",
-        "...rrrrrraaaaaaaa;;;aaaa",
-        "rrrrrrrrrraaaaaaaaaaaaaa",
-        "rrrrrrrr;;r;;aaaaaaaaaa.",
-        "rrr;;;;;;;r;;;;a;aaaaa..",
-        ";;;;;;;;;;r;;;;;;;;;....",
-        ";;;;;;;;;;r;;;;;;;;.....",
-        ";;;;;;;;;;;;;;;;;;......",
-        ";;;;;;;;;;;;;;;;;.......",
-        ";;;;;;;;;;;;;;;;........",
-        ";;;;;;;;;;;;;;;.........",
+        "#########.aaa.....######",
+        "########..aaa,,,,,######",
+        "#######..aaa,,,,,,,#####",
+        "#####;;;;aaa,,,,,,,,####",
+        "####;;;;;aaa,,,,,,,,,###",
+        "###;##D#;;aaa,,,,##,..##",
+        "##;;#..#;;aaa,,,,###...#",
+        "#;;;#..#rrWaa.,,,,##...#",
+        "#;;;####;.aaa....;;;;;;;",
+        ".;;;;;;...aaaa..;;;;;;;;",
+        ".rrrrr....aaaaaa.;;;aaaa",
+        ".rrrrrrrr.aaaaaaaaaaaaaa",
+        "rrrrrrrrrrrraaaaaaaaaaaa",
+        "rrrrrrrrrrrr..aaaaaaaaa.",
+        "rrrrrrrrrrrr,,,,,aaaaaa.",
+        ";rrrrrr..rrr,,,##,,.....",
+        ";....##..rrr,,###,,,,...",
+        ";;;.####..rrrr##,,,,,,..",
+        ";;;####....rrrrr,,,,....",
+        ";.####;;;;..,rrrrrrrrrr.",
+        ";####;;;;;;...,,,rrrrrr.",
         "%%&&&&&%%%%%&&&&&%%%%%&&",
         "%&&&&&%%%%%&&&&&%%%%%&&&"
       ],
@@ -2480,8 +2490,8 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 0,
-          "y": 13
+          "x": 4,
+          "y": 15
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -2495,8 +2505,8 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 1,
-          "y": 15
+          "x": 2,
+          "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -2505,13 +2515,13 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 0,
-          "y": 14
+          "x": 3,
+          "y": 16
         },
         {
           "furn": "f_berserk_eclipse_body_heap_high",
-          "x": 2,
-          "y": 13
+          "x": 3,
+          "y": 12
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -2560,8 +2570,8 @@
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 23,
-          "y": 9
+          "x": 19,
+          "y": 10
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
@@ -2656,27 +2666,27 @@
     "object": {
       "rows": [
         "##########rrr######,,,&&",
-        "#########rrr########,,&&",
-        "#####;;;;rrr#########,&%",
-        "####;;;;;rrr,#######,,%%",
-        "###;;;;;.rrr,,,,,##,,,%%",
-        "###;;;;..rrr.,,,,,,,,,%%",
-        "###;;;....arr,,,,,,,,,%%",
-        "###;;....aaar.,,,,,,#,@&",
-        "##;a..aaaaa!a..,,,,###&&",
-        "#;aaaaaaaaaaa....,,###&&",
-        ";aaaaaaaa.aaa.....,###&&",
-        "aaaaar....aaa......###&&",
-        "aa.a#r#...aaa......###&%",
-        "a..##r...aaaaa.....###@%",
-        "...##r....aaa......###%%",
-        "..###r.....avaa....###%%",
-        ".###.r....vvtaaarrrr##%%",
-        ".###.........vvaa..###%&",
-        "..###..........a..###.@&",
-        "...###............###.&&",
-        "...###......R.....###.&&",
-        "....#..............#..&&",
+        "########..rrr.######..&&",
+        "######;;;.rrr..######.&%",
+        "####;;;;;.rrr,,,#####.%%",
+        "###;;;;;;.rrr,,,,,##..%%",
+        "##;;;;;;;;rrr.,,,,,,,,%%",
+        "#;;;;;;;;.rrr.,,,,,,,,%%",
+        "#;;;;;;..aaaa..,,,,,,,@&",
+        "#;;;;..aaaa!aa..,,,,##&&",
+        "#...aaaaaaaaaa...,,###&&",
+        ";aaaaaaaaaaaaa.....###&&",
+        "aaaaaaaaaaaaaa......##&&",
+        "aaaaarraaaaaaa......##&%",
+        "aaaaarraaaaaaa......##@%",
+        ".aa##rr.v;aaaa;;.v..##%%",
+        "..###rr;;vaavaa;v..###%%",
+        "..##.rr;;;vvtaav;rr###%%",
+        "..##.rr;;;aaavvaa;..##%&",
+        "...##.rrr;aaaaa;;,,,,,@&",
+        "....##.rrraaaaa;,,,,,,&&",
+        ".....##.rrraRa;,,,,,,,&&",
+        "...............,,,,,,,&&",
         "&&&%%%%%&&&&&%%%%%&&&@&%",
         "&&%%%%%&&&&&%%%%%&&&&&%%"
       ],
@@ -2698,8 +2708,8 @@
       "place_furniture": [
         {
           "furn": "f_berserk_eclipse_body_heap_low",
-          "x": 0,
-          "y": 10
+          "x": 3,
+          "y": 9
         },
         {
           "furn": "f_berserk_eclipse_body_heap_low",
