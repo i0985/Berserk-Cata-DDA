@@ -13,7 +13,7 @@ from test_godo_dialogue_33 import Conversation
 
 ROOT=Path(__file__).resolve().parents[1]
 MOD=ROOT/'mods/Berserk'
-PROJECT=json.loads((ROOT/'tools/fixtures/location_projects/flora-3.3-05.json').read_text())
+PROJECT=json.loads((ROOT/'tools/fixtures/location_projects/flora-3.7.json').read_text())
 
 
 def load(p):return json.loads((MOD/p).read_text())
@@ -56,6 +56,10 @@ class Oct23PlaytestFix(unittest.TestCase):
 
     def test_furniture_is_not_placed_in_new_walls_or_on_soil(self):
         rows=stitched()
+        actual = [[f["furn"], f["x"] + 24*(i%2), f["y"] + 24*(i//2)]
+                  for i, tile in enumerate(load("mapgen/flora_manor.json"))
+                  for f in tile["object"]["place_furniture"]]
+        self.assertCountEqual(actual, PROJECT["furniture"])
         for k,x,y in PROJECT['furniture']:
             self.assertNotIn(rows[y][x],'#WGRT+',k)
             if k in ['f_berserk_flora_aid_pantry','f_berserk_flora_manuscript']:

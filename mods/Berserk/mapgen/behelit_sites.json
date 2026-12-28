@@ -6,30 +6,30 @@
     ],
     "object": {
       "rows": [
-        "TT.T..TTT..T.TT.T....TTT",
-        "TT...TTTTT..T.T.T.T.T..T",
-        ".T...TTTT..TTT..T..TT.TT",
-        "......................TT",
-        "TT........T.........T.T.",
-        "ddddd.............TT.NT.",
-        "T...d.............T.d...",
-        "TT..d...RR..d...R.T.d..T",
-        "T....d..RdddddddRR..d..T",
-        ".T...d.RdddddddddR.Td...",
-        ".TT..dTRdddKKKdddRdTd...",
-        "..TT..ddRddKKKddRdd.d...",
-        ".T....ddRddKAKddddd.d...",
-        ".....T.ddddddddddd..d...",
-        "T......Rdddddddddd..d..T",
-        "..T.....dRdddddRd...d.TT",
-        ".TT...dd.RRdddRR....d.TT",
-        "TT...dT.W.TRd.R.....d.TT",
-        ".TT..d......T.......d...",
-        "TT...d..........d.dd..TT",
-        "TTT..Cddddd.....Fd.T..TT",
-        ".TT.ddd....ddddd........",
-        "T.TTd.T.T.TTT....TTT.TTT",
-        "T.TTdTT.T.TT..T.T......."
+        "sBTsTBTsBTTs.uTYYTTsBTuB",
+        "TTYsTuYsTBuTT.uYs.BTTsTY",
+        "uTTBBTsTTYYTTYBuTTTYTTuT",
+        "TBu.TTTYs.T.Tss.Y.uTssBT",
+        "BYTdTBu..........TTTTBTT",
+        "ddddd..........T...T.NTB",
+        "dddddd..Y..........sT.dd",
+        "YTTsddd....ddd......ddTB",
+        "YTTT.dd.d.....d.d...ddTT",
+        "T.ssBddd....d..R.s..ddBT",
+        "TTT..dd..RRKKKRR..dddsY.",
+        "TTYT.ddsRRdKKKRRd..ddT.T",
+        "YTB..ddddRRKAKRRd.Bdds.T",
+        "TT....dddRRRdRRdR..dd.Y.",
+        "T.T.T.ddRdRdddRdRR.ddTYT",
+        "..TT.s..d..ddd.R..ddd.T.",
+        "BBTY..ddd..d..dddddd..sB",
+        "TT.TT..dW.d.......dd.TTT",
+        "YYTYsY.ddd....s...d.TBBY",
+        "TYBT..ddds......d.o...ss",
+        "suT..Cdd.d...dd.FY.YT.TY",
+        "TYT.dd..dddddddT...TTTTB",
+        "BsT.dd..TddddTuTT.TTYT.Y",
+        "TYYYddTsBB.TBTTTTTYTuTuT"
       ],
       "palettes": [
         "berserk_oak_site_palette"
@@ -99,6 +99,61 @@
           "furn": "f_berserk_oak_low_roots",
           "x": 15,
           "y": 13
+        },
+        {
+          "x": 17,
+          "y": 21,
+          "furn": "f_logstool"
+        },
+        {
+          "x": 15,
+          "y": 19,
+          "furn": "f_logstool"
+        },
+        {
+          "x": 17,
+          "y": 18,
+          "furn": "f_crate_c"
+        },
+        {
+          "x": 7,
+          "y": 21,
+          "furn": "f_crate_c"
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "furn": "f_boulder_medium"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "furn": "f_boulder_small"
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "furn": "f_boulder_medium"
+        },
+        {
+          "x": 18,
+          "y": 8,
+          "furn": "f_boulder_small"
+        },
+        {
+          "x": 10,
+          "y": 16,
+          "furn": "f_leaves_pile"
+        },
+        {
+          "x": 14,
+          "y": 9,
+          "furn": "f_leaves_pile"
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "furn": "f_boulder_medium"
         }
       ],
       "place_loot": [
@@ -156,7 +211,14 @@
           "intensity": 1,
           "age": 0
         }
-      ]
+      ],
+      "terrain": {
+        "B": "t_tree_birch",
+        "Y": "t_tree_pine",
+        "s": "t_shrub",
+        "u": "t_underbrush",
+        "o": "t_stump"
+      }
     }
   },
   {
